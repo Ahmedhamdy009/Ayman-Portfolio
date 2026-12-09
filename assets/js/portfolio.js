@@ -7,35 +7,6 @@ import {
 } from './data-adapter.js';
 import { drawWeeklyCaseChart } from './charts.js';
 
-function buildMiniRoasSpark(weeklyTrend = []) {
-  if (!weeklyTrend.length) return '';
-  const vals = weeklyTrend.map((w) => Number(w.roas) || 0);
-  const ptsSource = vals.length === 1 ? [vals[0], vals[0]] : vals;
-  const min = Math.min(...ptsSource);
-  const max = Math.max(...ptsSource);
-  const range = max - min || 1;
-  const w = 78;
-  const h = 22;
-
-  const coords = ptsSource.map((v, i) => {
-    const x = (i / (ptsSource.length - 1)) * w;
-    const y = h - 3 - ((v - min) / range) * (h - 6);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  });
-
-  const first = vals[0]?.toFixed(1) || '0';
-  const last = vals[vals.length - 1]?.toFixed(1) || '0';
-
-  return `
-    <div class="case-mini-spark-bar">
-      <span style="font-size:0.74rem;color:var(--text-secondary);">مسار العائد: <strong class="num" style="color:var(--color-primary-bright)">${first}x → ${last}x</strong></span>
-      <svg style="width:${w}px;height:${h}px;" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-        <polyline fill="none" stroke="var(--color-primary-bright)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}" />
-      </svg>
-    </div>
-  `;
-}
-
 function parseNumericValue(str = '') {
   const cleaned = String(str).replace(/,/g, '').match(/-?\d+(\.\d+)?/);
   return cleaned ? Number(cleaned[0]) : 0;
@@ -71,11 +42,9 @@ function renderCaseCard(item, displayMode, currenciesMap) {
       <h3 class="case-title">${escapeHtml(item.title)}</h3>
       <p class="case-summary">${escapeHtml(item.summary)}</p>
 
-      ${buildMiniRoasSpark(item.weeklyTrend || [])}
-
       <div class="xray-switch" role="group" aria-label="مقارنة قبل وبعد">
         <button type="button" class="xray-btn is-active" data-xray="${escapeHtml(item.id)}" data-mode="after">بعد التحسين</button>
-        <button type="button" class="xray-btn" data-xray="${escapeHtml(item.id)}" data-mode="before">قبل استلام الحساب</button>
+        <button type="button" class="xray-btn" data-xray="${escapeHtml(item.id)}" data-mode="before">قبل الاستلام</button>
       </div>
 
       <div class="case-metrics-grid" data-metrics-box="${escapeHtml(item.id)}">
@@ -101,17 +70,16 @@ function renderCaseCard(item, displayMode, currenciesMap) {
 
       ${spendAfter.secondary ? `<div class="original-price-note">${escapeHtml(spendAfter.secondary)} • المبيعات ${escapeHtml(revAfter.secondary)}</div>` : ''}
 
-      <div style="font-size:0.78rem;color:var(--text-muted);">
-        المنصات: <span class="ltr-val">${escapeHtml(platforms)}</span>
-      </div>
-
       <div class="case-footer">
-        <button class="btn btn-secondary btn-sm" type="button" data-open-drawer="${escapeHtml(item.id)}">
-          فحص سريع X-Ray
-        </button>
-        <a class="btn btn-primary btn-sm" href="case-study.html?id=${encodeURIComponent(item.id)}">
-          الدراسة كاملة ←
-        </a>
+        <span class="ltr-val" style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(platforms)}</span>
+        <div style="display:flex;gap:0.45rem;">
+          <button class="btn btn-secondary btn-sm" type="button" data-open-drawer="${escapeHtml(item.id)}">
+            فحص X-Ray
+          </button>
+          <a class="btn btn-primary btn-sm" href="case-study.html?id=${encodeURIComponent(item.id)}">
+            التفاصيل ←
+          </a>
+        </div>
       </div>
     </article>
   `;
@@ -260,7 +228,8 @@ export function initFeaturedCases(siteData, getDisplayCurrency) {
   if (!grid) return;
   const currenciesMap = siteData.config?.currency?.currencies || {};
   const cases = siteData.campaigns?.caseStudies || [];
-  const featured = cases.filter((c) => c.featured).slice(0, 6);
+  // Keep clean 3-card flagship row on home page; full archive on portfolio.html
+  const featured = cases.filter((c) => c.featured).slice(0, 3);
 
   const render = () => {
     const displayMode = getDisplayCurrency();
@@ -397,7 +366,7 @@ export function initSingleCaseStudy(siteData, getDisplayCurrency) {
         <h1 class="section-title" style="margin-bottom:0.5rem;">${escapeHtml(item.title)}</h1>
         <p class="section-subtitle" style="margin-bottom:1.5rem;">${escapeHtml(item.clientType)}</p>
 
-        <div class="kpi-grid" style="margin-bottom:0;grid-template-columns:repeat(4,1fr);">
+        <div class="kpi-grid" style="margin-bottom:0;">
           <div class="kpi-card">
             <span class="kpi-title">الإنفاق</span>
             <strong class="kpi-number egp-val">${spendDual.primary}</strong>

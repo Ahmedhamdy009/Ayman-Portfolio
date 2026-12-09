@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Performance Cockpit v6: Donut HTML Legend (No Clipping), Sortable Table,
-   Live Exchange Rate Bar, Stacked Cost/Profit Bar & Simulator
+   Organized Performance Cockpit v7
+   2-Tier Toolbar + 3 Clean Workspace Tabs + 4 Focused KPIs
    ========================================================================== */
 
 .dashboard-shell {
@@ -8,17 +8,29 @@
   border: 1px solid var(--border-strong);
   border-top: 1px solid var(--border-top-sheen);
   border-radius: var(--radius-xl);
-  padding: clamp(1.2rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
   box-shadow: var(--shadow-lg);
 }
 
-.dashboard-toolbar {
+/* Tier 1: Workspace Tabs + Platform Pills */
+.dashboard-header-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding-bottom: 1.1rem;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Tier 2: Secondary Filters & Live FX Bar */
+.dashboard-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-block: 0.9rem 1.25rem;
   margin-bottom: 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -33,7 +45,7 @@
 .filter-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.38rem;
+  gap: 0.4rem;
 }
 
 .filter-select {
@@ -52,7 +64,7 @@
   background: var(--bg-input);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 0.34rem 0.7rem;
+  padding: 0.34rem 0.75rem;
   font-size: 0.78rem;
   color: var(--text-secondary);
 }
@@ -71,21 +83,23 @@
 
 .view-mode-switch {
   display: inline-flex;
+  flex-wrap: wrap;
   background: var(--bg-input);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 0.2rem;
-  gap: 0.2rem;
+  padding: 0.22rem;
+  gap: 0.22rem;
 }
 
 .view-mode-btn {
   border: 0;
   background: transparent;
   color: var(--text-secondary);
-  padding: 0.42rem 0.9rem;
+  padding: 0.44rem 0.95rem;
   border-radius: 7px;
   font-size: 0.8rem;
   font-weight: 800;
+  transition: all var(--transition-fast);
 }
 
 .view-mode-btn.is-active {
@@ -93,22 +107,22 @@
   color: var(--text-on-primary);
 }
 
-/* 6 Rich KPI Cards with SVG Sparklines */
+/* 4 Spacious High-Signal KPI Cards */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 0.82rem;
-  margin-bottom: 1.25rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.95rem;
+  margin-bottom: 1.35rem;
 }
 
 .kpi-card {
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 0.92rem;
+  padding: 1.05rem 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .kpi-head-row {
@@ -119,22 +133,22 @@
 }
 
 .kpi-title {
-  font-size: 0.73rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: var(--text-muted);
 }
 
 .kpi-delta-chip {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 800;
-  padding: 0.12rem 0.42rem;
+  padding: 0.14rem 0.48rem;
   border-radius: var(--radius-full);
   background: var(--color-primary-soft);
   color: var(--color-primary-bright);
 }
 
 .kpi-number {
-  font-size: 1.2rem;
+  font-size: 1.36rem;
   font-weight: 900;
 }
 
@@ -142,35 +156,42 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.4rem;
+  gap: 0.5rem;
   margin-top: 0.15rem;
 }
 
 .kpi-sub {
-  font-size: 0.71rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-secondary);
 }
 
 .kpi-spark-svg {
-  width: 60px;
-  height: 20px;
+  width: 68px;
+  height: 22px;
   flex-shrink: 0;
 }
 
-/* Charts + Crisp HTML Donut Legend */
+/* Tab Panels */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
 .charts-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 1.15rem;
-  margin-bottom: 1.15rem;
+  grid-template-columns: 1.48fr 1fr;
+  gap: 1.25rem;
 }
 
 .chart-panel {
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.15rem;
+  padding: 1.2rem;
   display: flex;
   flex-direction: column;
 }
@@ -180,21 +201,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
   flex-wrap: wrap;
 }
 
 .chart-panel-head h3 {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 800;
 }
 
 .chart-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  font-size: 0.75rem;
+  gap: 0.8rem;
+  font-size: 0.76rem;
   color: var(--text-secondary);
 }
 
@@ -213,7 +234,7 @@
 .chart-canvas-wrap {
   position: relative;
   width: 100%;
-  height: 260px;
+  height: 270px;
 }
 
 .chart-canvas-wrap canvas {
@@ -277,12 +298,13 @@
   opacity: 1;
 }
 
-/* Funnel Breakdown */
+/* Funnel + Proof inside Tab 3 */
 .funnel-panel {
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.15rem;
+  padding: 1.2rem;
+  margin-bottom: 1.25rem;
 }
 
 .funnel-steps {
@@ -320,7 +342,6 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow-x: auto;
-  margin-bottom: 1.15rem;
 }
 
 .ads-manager-table {
@@ -332,7 +353,7 @@
 
 .ads-manager-table th,
 .ads-manager-table td {
-  padding: 0.85rem 0.9rem;
+  padding: 0.88rem 0.92rem;
   text-align: right;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -481,7 +502,7 @@
   margin-bottom: 0.25rem;
 }
 
-/* Archive & Single Case Study */
+/* Archive & Case Study Detail */
 .archive-controls {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
@@ -583,9 +604,9 @@
   font-weight: 900;
 }
 
-@media (max-width: 1150px) {
+@media (max-width: 1120px) {
   .kpi-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
   .charts-grid,
   .simulator-shell,

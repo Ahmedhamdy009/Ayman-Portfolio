@@ -73,6 +73,28 @@ function initNavigation() {
       navToggle.setAttribute('aria-expanded', 'false');
     }
   });
+
+  // Scroll-Spy for active section highlight
+  const sectionLinks = [...navLinks.querySelectorAll('a[href^="#"]')];
+  if (sectionLinks.length && 'IntersectionObserver' in window) {
+    const map = new Map(
+      sectionLinks
+        .map((a) => [document.querySelector(a.getAttribute('href')), a])
+        .filter(([sec]) => Boolean(sec)),
+    );
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            sectionLinks.forEach((l) => l.classList.remove('is-active'));
+            map.get(entry.target)?.classList.add('is-active');
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' },
+    );
+    map.forEach((_, sec) => spy.observe(sec));
+  }
 }
 
 function initSpotlightTracking() {

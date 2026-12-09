@@ -25,8 +25,8 @@ function buildSparklineSvg(values = [], strokeColor = 'var(--color-primary-brigh
   const min = Math.min(...ptsSource);
   const max = Math.max(...ptsSource);
   const range = max - min || 1;
-  const w = 60;
-  const h = 20;
+  const w = 68;
+  const h = 22;
 
   const coords = ptsSource.map((v, i) => {
     const x = (i / (ptsSource.length - 1)) * w;
@@ -48,7 +48,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
     platform: 'all',
     niche: 'all',
     period: 'all',
-    viewMode: 'charts',
+    activeTab: 'overview',
     sortKey: 'roas',
     sortDir: 'desc',
   };
@@ -60,10 +60,14 @@ export function initDashboard(siteData, getDisplayCurrency) {
   const platformTooltip = document.getElementById('platform-chart-tooltip');
   const kpiGrid = document.getElementById('dashboard-kpi-grid');
   const funnelContainer = document.getElementById('dashboard-funnel-steps');
-  const chartsViewEl = document.getElementById('dashboard-charts-view');
-  const tableViewEl = document.getElementById('dashboard-table-view');
   const tableBodyEl = document.getElementById('ads-manager-tbody');
   const usdRateInput = document.getElementById('live-usd-rate');
+
+  const tabPanels = {
+    overview: document.getElementById('tab-panel-overview'),
+    table: document.getElementById('tab-panel-table'),
+    funnel: document.getElementById('tab-panel-funnel'),
+  };
 
   if (usdRateInput && currenciesMap.USD) {
     usdRateInput.value = currenciesMap.USD.rateToEgp;
@@ -125,7 +129,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
     const cpa = totals.conversions > 0 ? totals.spend / totals.conversions : 0;
     const cvr = totals.clicks > 0 ? (totals.conversions / totals.clicks) * 100 : 0;
 
-    // Update Hero Live Telemetry Widget (Always last 6 months)
+    // Hero Live Telemetry Widget (Last 6 months)
     const allConverted = convertSeries(campaigns.monthlySeries || [], totalCur);
     const l6 = allConverted.slice(-6);
     const l6Spend = l6.reduce((s, r) => s + r.convSpend, 0);
@@ -139,56 +143,41 @@ export function initDashboard(siteData, getDisplayCurrency) {
     if (hRev) hRev.textContent = formatMoney(l6Rev, totalCur, currenciesMap);
     if (hRoas) hRoas.textContent = formatRoas(l6Roas);
 
+    // 4 Clean High-Signal KPI Cards
     if (kpiGrid) {
       const spendSpark = series.map((s) => s.convSpend);
       const revSpark = series.map((s) => s.convRevenue);
       const roasSpark = series.map((s) => (s.convSpend > 0 ? s.convRevenue / s.convSpend : 0));
       const cpaSpark = series.map((s) => (s.conversions > 0 ? s.convSpend / s.conversions : 0));
-      const ctrSpark = series.map((s) => (s.impressions > 0 ? (s.clicks / s.impressions) * 100 : 0));
-      const convSpark = series.map((s) => s.conversions);
 
       const kpis = [
         {
           label: 'الإنفاق الموحد',
           value: formatMoney(totals.spend, totalCur, currenciesMap),
           chip: currenciesMap[totalCur]?.code || totalCur,
-          sub: 'Ad Spend',
+          sub: `${series.length} فترات نشطة`,
           spark: buildSparklineSvg(spendSpark, 'var(--color-secondary)'),
         },
         {
           label: 'المبيعات المحققة',
           value: formatMoney(totals.revenue, totalCur, currenciesMap),
-          chip: '+تحصيل',
-          sub: 'Revenue',
+          chip: `${formatCompactNumber(totals.conversions)} تحويل`,
+          sub: `CVR ${formatPercent(cvr)}`,
           spark: buildSparklineSvg(revSpark, 'var(--color-primary-bright)'),
         },
         {
-          label: 'العائد ROAS',
+          label: 'العائد الإجمالي (ROAS)',
           value: formatRoas(roas),
           chip: 'Blended',
-          sub: 'متوسط القنوات',
+          sub: `CTR ${formatPercent(ctr)}`,
           spark: buildSparklineSvg(roasSpark, 'var(--color-copper)'),
         },
         {
-          label: 'تكلفة النتيجة CPA',
+          label: 'تكلفة النتيجة (CPA)',
           value: formatMoney(cpa, totalCur, currenciesMap, 1),
           chip: 'محسّن',
-          sub: 'Cost / Action',
-          spark: buildSparklineSvg(cpaSpark, 'var(--color-primary-bright)'),
-        },
-        {
-          label: 'نسبة النقر CTR',
-          value: formatPercent(ctr),
-          chip: 'Click Rate',
           sub: `CPC ${formatMoney(cpc, totalCur, currenciesMap, 2)}`,
-          spark: buildSparklineSvg(ctrSpark, 'var(--color-secondary)'),
-        },
-        {
-          label: 'التحويلات المؤكدة',
-          value: formatCompactNumber(totals.conversions),
-          chip: `CVR ${formatPercent(cvr)}`,
-          sub: 'Orders / Leads',
-          spark: buildSparklineSvg(convSpark, 'var(--color-primary-bright)'),
+          spark: buildSparklineSvg(cpaSpark, 'var(--color-primary-bright)'),
         },
       ];
 
@@ -283,10 +272,10 @@ export function initDashboard(siteData, getDisplayCurrency) {
         .join('');
     }
 
-    if (chartsViewEl && tableViewEl) {
-      chartsViewEl.style.display = state.viewMode === 'charts' ? 'grid' : 'none';
-      tableViewEl.style.display = state.viewMode === 'table' ? 'block' : 'none';
-    }
+    // Activate selected tab panel
+    Object.entries(tabPanels).forEach(([key, panel]) => {
+      panel?.classList.toggle('is-active', key === state.activeTab);
+    });
 
     const nicheMatched = convertSeries(
       periodRows.filter((item) => state.niche === 'all' || item.niche === state.niche),
@@ -302,9 +291,11 @@ export function initDashboard(siteData, getDisplayCurrency) {
       };
     });
 
-    if (state.viewMode === 'charts') {
-      drawTrendChart(trendCanvas, trendTooltip, series, totalCur, currenciesMap);
-      drawPlatformChart(platformCanvas, platformLegend, platformTooltip, platformMap, totalCur, currenciesMap);
+    if (state.activeTab === 'overview') {
+      requestAnimationFrame(() => {
+        drawTrendChart(trendCanvas, trendTooltip, series, totalCur, currenciesMap);
+        drawPlatformChart(platformCanvas, platformLegend, platformTooltip, platformMap, totalCur, currenciesMap);
+      });
     }
   }
 
@@ -329,9 +320,9 @@ export function initDashboard(siteData, getDisplayCurrency) {
   });
 
   document.getElementById('dashboard-view-switch')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-view]');
+    const btn = e.target.closest('[data-tab]');
     if (!btn) return;
-    state.viewMode = btn.dataset.view;
+    state.activeTab = btn.dataset.tab;
     document.querySelectorAll('#dashboard-view-switch .view-mode-btn').forEach((el) => {
       el.classList.toggle('is-active', el === btn);
     });
