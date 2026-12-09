@@ -18,5 +18,43 @@
       "role": "مدير مبيعات — تطوير عقاري",
       "resultBadge": "67% تأهيل"
     }
+  ],
+  "snapshots": [
+    {
+      "platform": "Meta Ads Manager (EGP)",
+      "accountName": "حساب براند الستريت وير — القاهرة",
+      "period": "آخر 30 يوماً",
+      "rows": [
+        { "label": "Amount Spent", "value": "185,000 ج.م" },
+        { "label": "Purchases Value", "value": "1,073,000 ج.م" },
+        { "label": "Purchase ROAS", "value": "5.80x" },
+        { "label": "Cost per Purchase", "value": "98 ج.م" },
+        { "label": "COD Delivery Rate", "value": "86%" }
+      ]
+    },
+    {
+      "platform": "TikTok Ads Manager (EGP)",
+      "accountName": "حساب براند العناية بالبشرة — مصر",
+      "period": "آخر 30 يوماً",
+      "rows": [
+        { "label": "Total Cost", "value": "112,000 ج.م" },
+        { "label": "Payment Value", "value": "548,800 ج.م" },
+        { "label": "ROAS", "value": "4.90x" },
+        { "label": "Cost / Order", "value": "46 ج.م" },
+        { "label": "CTR", "value": "3.90%" }
+      ]
+    },
+    {
+      "platform": "Google + Meta (USD → EGP)",
+      "accountName": "حملة عقارات التجمع الخامس",
+      "period": "آخر 30 يوماً",
+      "rows": [
+        { "label": "Original Spend", "value": "$1,800 (90,000 ج.م)" },
+        { "label": "Qualified Leads", "value": "486 عميل" },
+        { "label": "Cost / Lead", "value": "$3.70 (185 ج.م)" },
+        { "label": "Search CTR", "value": "4.10%" },
+        { "label": "Estimated ROAS", "value": "5.50x" }
+      ]
+    }
   ]
 }

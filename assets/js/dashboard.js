@@ -19,14 +19,14 @@ const PLATFORM_NAMES = {
   snapchat: 'Snapchat Ads',
 };
 
-function buildSparklineSvg(values = [], strokeColor = 'var(--color-primary)') {
+function buildSparklineSvg(values = [], strokeColor = 'var(--color-primary-bright)') {
   if (!values.length) return '';
   const ptsSource = values.length === 1 ? [values[0], values[0]] : values;
   const min = Math.min(...ptsSource);
   const max = Math.max(...ptsSource);
   const range = max - min || 1;
-  const w = 72;
-  const h = 22;
+  const w = 64;
+  const h = 20;
 
   const coords = ptsSource.map((v, i) => {
     const x = (i / (ptsSource.length - 1)) * w;
@@ -55,6 +55,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
   const platformCanvas = document.getElementById('platform-chart-canvas');
   const platformTooltip = document.getElementById('platform-chart-tooltip');
   const kpiGrid = document.getElementById('dashboard-kpi-grid');
+  const funnelContainer = document.getElementById('dashboard-funnel-steps');
   const chartsViewEl = document.getElementById('dashboard-charts-view');
   const tableViewEl = document.getElementById('dashboard-table-view');
   const tableBodyEl = document.getElementById('ads-manager-tbody');
@@ -97,42 +98,74 @@ export function initDashboard(siteData, getDisplayCurrency) {
 
     const roas = totals.spend > 0 ? totals.revenue / totals.spend : 0;
     const ctr = totals.impressions > 0 ? (totals.clicks / totals.impressions) * 100 : 0;
+    const cpc = totals.clicks > 0 ? totals.spend / totals.clicks : 0;
     const cpa = totals.conversions > 0 ? totals.spend / totals.conversions : 0;
+    const cvr = totals.clicks > 0 ? (totals.conversions / totals.clicks) * 100 : 0;
+
+    // Update Hero Live Telemetry Widget
+    const allConverted = convertSeries(campaigns.monthlySeries || [], totalCur);
+    const l6 = allConverted.slice(-6);
+    const l6Spend = l6.reduce((s, r) => s + r.convSpend, 0);
+    const l6Rev = l6.reduce((s, r) => s + r.convRevenue, 0);
+    const l6Roas = l6Spend > 0 ? l6Rev / l6Spend : 0;
+
+    const hSpend = document.getElementById('hero-live-spend');
+    const hRev = document.getElementById('hero-live-rev');
+    const hRoas = document.getElementById('hero-live-roas');
+    if (hSpend) hSpend.textContent = formatMoney(l6Spend, totalCur, currenciesMap);
+    if (hRev) hRev.textContent = formatMoney(l6Rev, totalCur, currenciesMap);
+    if (hRoas) hRoas.textContent = formatRoas(l6Roas);
 
     if (kpiGrid) {
       const spendSpark = series.map((s) => s.convSpend);
       const revSpark = series.map((s) => s.convRevenue);
       const roasSpark = series.map((s) => (s.convSpend > 0 ? s.convRevenue / s.convSpend : 0));
       const cpaSpark = series.map((s) => (s.conversions > 0 ? s.convSpend / s.conversions : 0));
+      const ctrSpark = series.map((s) => (s.impressions > 0 ? (s.clicks / s.impressions) * 100 : 0));
+      const convSpark = series.map((s) => s.conversions);
 
       const kpis = [
         {
-          label: 'الإنفاق الإعلاني الموحد',
+          label: 'الإنفاق الموحد',
           value: formatMoney(totals.spend, totalCur, currenciesMap),
           chip: currenciesMap[totalCur]?.code || totalCur,
-          sub: `${series.length} فترات نشطة`,
+          sub: 'Ad Spend',
           spark: buildSparklineSvg(spendSpark, 'var(--color-secondary)'),
         },
         {
-          label: 'المبيعات / العائد المحقق',
+          label: 'المبيعات المحققة',
           value: formatMoney(totals.revenue, totalCur, currenciesMap),
-          chip: '+تحصيل مؤكد',
-          sub: `${formatCompactNumber(totals.conversions)} أوردر/عميل`,
-          spark: buildSparklineSvg(revSpark, 'var(--color-primary)'),
+          chip: '+تحصيل',
+          sub: 'Revenue',
+          spark: buildSparklineSvg(revSpark, 'var(--color-primary-bright)'),
         },
         {
-          label: 'متوسط العائد (ROAS)',
+          label: 'العائد ROAS',
           value: formatRoas(roas),
-          chip: 'عائد صافي',
-          sub: 'متوسط كافة القنوات',
+          chip: 'Blended',
+          sub: 'متوسط القنوات',
           spark: buildSparklineSvg(roasSpark, 'var(--color-copper)'),
         },
         {
-          label: 'متوسط تكلفة النتيجة (CPA)',
+          label: 'تكلفة النتيجة CPA',
           value: formatMoney(cpa, totalCur, currenciesMap, 1),
-          chip: `CTR ${formatPercent(ctr)}`,
-          sub: `${formatCompactNumber(totals.clicks)} نقرة مؤهلة`,
-          spark: buildSparklineSvg(cpaSpark, 'var(--color-primary)'),
+          chip: 'محسّن',
+          sub: 'Cost / Action',
+          spark: buildSparklineSvg(cpaSpark, 'var(--color-primary-bright)'),
+        },
+        {
+          label: 'نسبة النقر CTR',
+          value: formatPercent(ctr),
+          chip: 'Click Rate',
+          sub: `CPC ${formatMoney(cpc, totalCur, currenciesMap, 2)}`,
+          spark: buildSparklineSvg(ctrSpark, 'var(--color-secondary)'),
+        },
+        {
+          label: 'التحويلات المؤكدة',
+          value: formatCompactNumber(totals.conversions),
+          chip: `CVR ${formatPercent(cvr)}`,
+          sub: 'Orders / Leads',
+          spark: buildSparklineSvg(convSpark, 'var(--color-primary-bright)'),
         },
       ];
 
@@ -148,6 +181,30 @@ export function initDashboard(siteData, getDisplayCurrency) {
             <div class="kpi-spark-row">
               <span class="kpi-sub">${k.sub}</span>
               ${k.spark}
+            </div>
+          </div>`,
+        )
+        .join('');
+    }
+
+    if (funnelContainer) {
+      const engaged = Math.round(totals.conversions * 2.4);
+      const funnelData = [
+        { title: 'مرات الظهور', val: formatCompactNumber(totals.impressions), sub: '100% وصول إعلاني', pct: 100 },
+        { title: 'النقرات المؤهلة', val: formatCompactNumber(totals.clicks), sub: `CTR ${formatPercent(ctr)}`, pct: Math.min(100, Math.max(18, ctr * 14)) },
+        { title: 'إضافة للسلة / تفاعل', val: formatCompactNumber(engaged), sub: 'نية شرائية قوية', pct: Math.min(100, Math.max(14, cvr * 8)) },
+        { title: 'الأوردرات / العملاء', val: formatCompactNumber(totals.conversions), sub: `CVR ${formatPercent(cvr)}`, pct: Math.min(100, Math.max(8, cvr * 5.5)) },
+      ];
+
+      funnelContainer.innerHTML = funnelData
+        .map(
+          (step) => `
+          <div class="funnel-step">
+            <span style="font-size:0.78rem;color:var(--text-muted);">${step.title}</span>
+            <div style="font-size:1.25rem;font-weight:900;margin-top:0.2rem;" class="num">${step.val}</div>
+            <span style="font-size:0.76rem;color:var(--color-primary-bright);font-weight:700;">${step.sub}</span>
+            <div class="funnel-bar-track">
+              <div class="funnel-bar-fill" style="width:${step.pct}%"></div>
             </div>
           </div>`,
         )
@@ -181,7 +238,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
                 ${spendDual.secondary ? `<div style="font-size:0.72rem;color:var(--color-copper);font-weight:700;">${spendDual.secondary}</div>` : ''}
               </td>
               <td>
-                <div class="egp-val" style="font-weight:800;color:var(--color-primary);">${revDual.primary}</div>
+                <div class="egp-val" style="font-weight:800;color:var(--color-primary-bright);">${revDual.primary}</div>
                 ${revDual.secondary ? `<div style="font-size:0.72rem;color:var(--color-copper);font-weight:700;">${revDual.secondary}</div>` : ''}
               </td>
               <td class="num">${c.ctr}%</td>

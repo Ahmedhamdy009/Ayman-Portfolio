@@ -1,14 +1,15 @@
 /* ==========================================================================
-   Performance Cockpit v4: KPI Sparklines, Ads Manager Ledger,
-   Profit Health Gauge Simulator & Case Study Detail Styles
+   Performance Cockpit v5: 6-KPI Sparkline Grid, Charts, Funnel,
+   Ads Manager Table, Profit Simulator Gauge & Case Detail Styles
    ========================================================================== */
 
 .dashboard-shell {
-  background: var(--bg-card);
+  background: linear-gradient(165deg, var(--bg-card-2) 0%, var(--bg-card) 100%);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.2rem, 3vw, 1.9rem);
-  box-shadow: var(--shadow-md);
+  border-top: 1px solid var(--border-top-sheen);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--shadow-lg);
 }
 
 .dashboard-toolbar {
@@ -46,7 +47,7 @@
 
 .view-mode-switch {
   display: inline-flex;
-  background: var(--bg-elevated);
+  background: var(--bg-input);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   padding: 0.22rem;
@@ -57,23 +58,22 @@
   border: 0;
   background: transparent;
   color: var(--text-secondary);
-  padding: 0.42rem 0.9rem;
+  padding: 0.42rem 0.95rem;
   border-radius: 7px;
   font-size: 0.8rem;
   font-weight: 800;
 }
 
 .view-mode-btn.is-active {
-  background: var(--bg-card);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
+  background: var(--color-primary);
+  color: var(--text-on-primary);
 }
 
-/* KPI Cards with Inline SVG Sparklines */
+/* 6 Rich KPI Cards with SVG Sparklines */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.9rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.85rem;
   margin-bottom: 1.35rem;
 }
 
@@ -81,36 +81,36 @@
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1rem 1.05rem;
+  padding: 0.95rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .kpi-head-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .kpi-title {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: var(--text-muted);
 }
 
 .kpi-delta-chip {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  padding: 0.14rem 0.45rem;
+  padding: 0.12rem 0.42rem;
   border-radius: var(--radius-full);
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-primary-bright);
 }
 
 .kpi-number {
-  font-size: 1.38rem;
+  font-size: 1.24rem;
   font-weight: 900;
 }
 
@@ -118,19 +118,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.2rem;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
 }
 
 .kpi-sub {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-secondary);
 }
 
 .kpi-spark-svg {
-  width: 72px;
-  height: 22px;
+  width: 64px;
+  height: 20px;
   flex-shrink: 0;
 }
 
@@ -138,7 +138,8 @@
 .charts-grid {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
-  gap: 1.15rem;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
 }
 
 .chart-panel {
@@ -186,7 +187,7 @@
 .chart-canvas-wrap {
   position: relative;
   width: 100%;
-  height: 275px;
+  height: 270px;
 }
 
 .chart-canvas-wrap canvas {
@@ -213,12 +214,50 @@
   opacity: 1;
 }
 
+/* Funnel Breakdown */
+.funnel-panel {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+}
+
+.funnel-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.funnel-step {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+}
+
+.funnel-bar-track {
+  height: 6px;
+  background: var(--bg-input);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 0.55rem;
+}
+
+.funnel-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-primary-bright));
+  transition: width 420ms var(--ease-out);
+}
+
 /* Ads Manager Table */
 .ads-table-wrap {
-  background: var(--bg-card);
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   overflow-x: auto;
+  margin-bottom: 1.2rem;
 }
 
 .ads-manager-table {
@@ -257,26 +296,26 @@
   gap: 0.35rem;
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-primary-bright);
 }
 
 .delivery-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--color-primary);
+  background: var(--color-primary-bright);
 }
 
-/* Profit Simulator with Live Health Gauge */
+/* Profit Simulator */
 .simulator-shell {
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, var(--bg-card-2) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-xl);
   padding: clamp(1.25rem, 3vw, 2.2rem);
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.75rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
 }
 
 .sim-sliders {
@@ -288,7 +327,7 @@
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.8rem 0.95rem;
+  padding: 0.82rem 0.95rem;
 }
 
 .sim-control-head {
@@ -323,7 +362,7 @@
 .sim-result-card--highlight {
   grid-column: 1 / -1;
   border-color: var(--border-accent);
-  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-copper-soft));
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.08));
 }
 
 .sim-health-bar-box {
@@ -337,7 +376,7 @@
 .health-track {
   height: 10px;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, #c82333 0%, #c27828 45%, #0f6b4e 100%);
+  background: linear-gradient(90deg, #f43f5e 0%, #f59e0b 45%, #10b981 100%);
   position: relative;
   margin-block: 0.65rem 0.4rem;
 }
@@ -349,7 +388,7 @@
   height: 18px;
   border-radius: 50%;
   background: #fff;
-  border: 3px solid var(--bg-obsidian);
+  border: 3px solid #06080d;
   transform: translateX(-50%);
   box-shadow: var(--shadow-sm);
   transition: left 180ms ease;
@@ -362,7 +401,7 @@
   margin-bottom: 0.25rem;
 }
 
-/* Archive & Case Study Detail */
+/* Archive & Single Case Study */
 .archive-controls {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
@@ -372,7 +411,6 @@
   grid-template-columns: 1.3fr repeat(3, 0.7fr);
   gap: 0.85rem;
   margin-bottom: 1.25rem;
-  box-shadow: var(--shadow-sm);
 }
 
 .archive-summary {
@@ -395,13 +433,12 @@
   border-radius: var(--radius-lg);
   padding: clamp(1.35rem, 3.2vw, 2.2rem);
   margin-bottom: 1.5rem;
-  box-shadow: var(--shadow-md);
 }
 
 .before-after-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--bg-card);
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -421,7 +458,7 @@
 }
 
 .delta-positive {
-  color: var(--color-primary);
+  color: var(--color-primary-bright);
   font-weight: 900;
 }
 
@@ -437,7 +474,6 @@
   border-radius: var(--radius-md);
   padding: 1.35rem;
   margin-bottom: 1.15rem;
-  box-shadow: var(--shadow-sm);
 }
 
 .detail-card h2,
@@ -463,13 +499,13 @@
 
 .service-list li::before {
   content: "✓";
-  color: var(--color-primary);
+  color: var(--color-primary-bright);
   font-weight: 900;
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1150px) {
   .kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
   .charts-grid,
   .simulator-shell,
@@ -483,6 +519,7 @@
 
 @media (max-width: 680px) {
   .kpi-grid,
+  .funnel-steps,
   .sim-results-grid,
   .archive-controls {
     grid-template-columns: 1fr;

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Design Tokens v4 - Bespoke Editorial Fintech & Studio Craft
-   Rich Limestone Paper + Deep Forest-Obsidian + Burnished Amber Gold
+   Design Tokens v5 - Dark Executive Fintech & Media Buying Flagship
+   Deep Midnight Obsidian + Luminous Glass Borders + Emerald/Sapphire/Gold
    ========================================================================== */
 
 :root {
@@ -8,44 +8,45 @@
   --font-en: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 
-  /* Editorial Limestone Light System */
-  --bg-page: #f2efe8;
-  --bg-elevated: #e8e3d8;
-  --bg-card: #ffffff;
-  --bg-card-hover: #fcfbf8;
-  --bg-obsidian: #0d1412;
-  --bg-obsidian-2: #14201c;
-  --bg-glass: rgba(242, 239, 232, 0.86);
-  --bg-input: #f7f5f0;
+  /* Dark Executive Default (Rich Depth & Authority) */
+  --bg-page: #06080d;
+  --bg-elevated: #0c101a;
+  --bg-card: #111726;
+  --bg-card-2: #161e31;
+  --bg-card-hover: #192238;
+  --bg-glass: rgba(11, 15, 25, 0.78);
+  --bg-input: #090d16;
 
-  --border-subtle: rgba(20, 22, 25, 0.09);
-  --border-strong: rgba(20, 22, 25, 0.18);
-  --border-accent: rgba(15, 107, 78, 0.45);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-top-sheen: rgba(255, 255, 255, 0.24);
+  --border-accent: rgba(16, 185, 129, 0.45);
 
-  --text-primary: #111315;
-  --text-secondary: #495057;
-  --text-muted: #767d87;
-  --text-on-primary: #ffffff;
-  --text-on-obsidian: #f4f1ea;
+  --text-primary: #f8fafc;
+  --text-secondary: #a8b3c7;
+  --text-muted: #6c788e;
+  --text-on-primary: #032219;
 
-  /* Bespoke Financial Jade & Burnished Amber */
-  --color-primary: #0f6b4e;
-  --color-primary-bright: #18a577;
-  --color-primary-hover: #0a523b;
-  --color-primary-soft: rgba(15, 107, 78, 0.1);
+  /* Signature Performance Accents */
+  --color-primary: #10b981;
+  --color-primary-bright: #34d399;
+  --color-primary-hover: #059669;
+  --color-primary-soft: rgba(16, 185, 129, 0.14);
+  --color-primary-glow: rgba(16, 185, 129, 0.28);
 
-  --color-secondary: #1d2633;
-  --color-secondary-soft: rgba(29, 38, 51, 0.08);
+  --color-secondary: #3b82f6;
+  --color-secondary-soft: rgba(59, 130, 246, 0.14);
 
-  --color-copper: #c27828;
-  --color-copper-soft: rgba(194, 120, 40, 0.12);
+  --color-copper: #f59e0b;
+  --color-copper-soft: rgba(245, 158, 11, 0.14);
 
-  --color-danger: #c82333;
-  --color-danger-soft: rgba(200, 35, 51, 0.1);
+  --color-danger: #f43f5e;
+  --color-danger-soft: rgba(244, 63, 94, 0.14);
 
-  --shadow-sm: 0 2px 6px rgba(17, 19, 21, 0.04), 0 1px 2px rgba(17, 19, 21, 0.03);
-  --shadow-md: 0 14px 36px -6px rgba(17, 19, 21, 0.08), 0 4px 12px rgba(17, 19, 21, 0.04);
-  --shadow-lg: 0 28px 64px -12px rgba(13, 20, 18, 0.18);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 18px 42px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 32px 76px -14px rgba(0, 0, 0, 0.75);
+  --shadow-glow: 0 0 48px rgba(16, 185, 129, 0.15);
 
   --radius-xs: 6px;
   --radius-sm: 10px;
@@ -54,50 +55,51 @@
   --radius-xl: 28px;
   --radius-full: 9999px;
 
-  --container-max: 1240px;
+  --container-max: 1280px;
   --nav-height: 76px;
-  --section-py: clamp(3rem, 5.5vw, 5rem);
+  --section-py: clamp(3rem, 5.5vw, 5.25rem);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: 170ms var(--ease-out);
   --transition-base: 300ms var(--ease-out);
 }
 
-[data-theme="dark"] {
-  --bg-page: #0a0c0e;
-  --bg-elevated: #111418;
-  --bg-card: #15191f;
-  --bg-card-hover: #1a1f27;
-  --bg-obsidian: #07090b;
-  --bg-obsidian-2: #111716;
-  --bg-glass: rgba(10, 12, 14, 0.86);
-  --bg-input: #0e1116;
+[data-theme="light"] {
+  --bg-page: #f3f5f9;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-2: #f8fafc;
+  --bg-card-hover: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --bg-input: #eef2f7;
 
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --border-accent: rgba(31, 169, 124, 0.45);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-top-sheen: rgba(255, 255, 255, 0.9);
+  --border-accent: rgba(5, 150, 105, 0.45);
 
-  --text-primary: #f2efe8;
-  --text-secondary: #a1a8b3;
-  --text-muted: #6c7480;
-  --text-on-primary: #061812;
-  --text-on-obsidian: #f2efe8;
+  --text-primary: #0b1220;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-on-primary: #ffffff;
 
-  --color-primary: #1fa97c;
-  --color-primary-bright: #2ad19b;
-  --color-primary-hover: #25be8c;
-  --color-primary-soft: rgba(31, 169, 124, 0.14);
+  --color-primary: #059669;
+  --color-primary-bright: #10b981;
+  --color-primary-hover: #047857;
+  --color-primary-soft: rgba(5, 150, 105, 0.1);
+  --color-primary-glow: rgba(5, 150, 105, 0.2);
 
-  --color-secondary: #8b9bb0;
-  --color-secondary-soft: rgba(139, 155, 176, 0.12);
+  --color-secondary: #2563eb;
+  --color-secondary-soft: rgba(37, 99, 235, 0.1);
 
-  --color-copper: #dda14b;
-  --color-copper-soft: rgba(221, 161, 75, 0.14);
+  --color-copper: #d97706;
+  --color-copper-soft: rgba(217, 119, 6, 0.1);
 
-  --color-danger: #f46674;
-  --color-danger-soft: rgba(244, 102, 116, 0.14);
+  --color-danger: #e11d48;
+  --color-danger-soft: rgba(225, 29, 72, 0.1);
 
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 14px 36px -6px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 28px 64px -10px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 0 36px rgba(5, 150, 105, 0.12);
 }

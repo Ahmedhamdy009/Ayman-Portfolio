@@ -1,5 +1,5 @@
 /**
- * Editorial Financial Canvas Charts (Multi-Currency & Light/Dark Theme Reactive)
+ * High-DPI Financial Canvas Charts (Dark Executive & Light Mode Reactive)
  */
 
 import { formatMoney } from './data-adapter.js';
@@ -7,13 +7,13 @@ import { formatMoney } from './data-adapter.js';
 function getThemeColors() {
   const styles = getComputedStyle(document.documentElement);
   return {
-    primary: styles.getPropertyValue('--color-primary').trim() || '#115e46',
-    secondary: styles.getPropertyValue('--color-secondary').trim() || '#1e293b',
-    copper: styles.getPropertyValue('--color-copper').trim() || '#b45309',
-    text: styles.getPropertyValue('--text-primary').trim() || '#141619',
-    muted: styles.getPropertyValue('--text-muted').trim() || '#767c85',
-    grid: styles.getPropertyValue('--border-subtle').trim() || '#e2ddd3',
-    card: styles.getPropertyValue('--bg-card').trim() || '#ffffff',
+    primary: styles.getPropertyValue('--color-primary').trim() || '#10b981',
+    secondary: styles.getPropertyValue('--color-secondary').trim() || '#3b82f6',
+    copper: styles.getPropertyValue('--color-copper').trim() || '#f59e0b',
+    text: styles.getPropertyValue('--text-primary').trim() || '#f8fafc',
+    muted: styles.getPropertyValue('--text-muted').trim() || '#6c788e',
+    grid: styles.getPropertyValue('--border-subtle').trim() || 'rgba(255,255,255,0.08)',
+    card: styles.getPropertyValue('--bg-card').trim() || '#111726',
   };
 }
 
@@ -85,12 +85,12 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
 
     ctx.fillStyle = colors.secondary;
     ctx.beginPath();
-    ctx.roundRect(cx - barW - 2, pad.top + plotH - spendH, barW, spendH, [3, 3, 0, 0]);
+    ctx.roundRect(cx - barW - 2, pad.top + plotH - spendH, barW, spendH, [4, 4, 0, 0]);
     ctx.fill();
 
     ctx.fillStyle = colors.primary;
     ctx.beginPath();
-    ctx.roundRect(cx + 2, pad.top + plotH - revH, barW, revH, [3, 3, 0, 0]);
+    ctx.roundRect(cx + 2, pad.top + plotH - revH, barW, revH, [4, 4, 0, 0]);
     ctx.fill();
 
     ctx.fillStyle = colors.muted;
@@ -114,7 +114,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
     else ctx.lineTo(cx, ry);
   });
   ctx.strokeStyle = colors.copper;
-  ctx.lineWidth = 2.2;
+  ctx.lineWidth = 2.4;
   ctx.stroke();
 
   series.forEach((d, idx) => {
@@ -122,7 +122,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
     const roas = d.convSpend > 0 ? d.convRevenue / d.convSpend : 0;
     const ry = pad.top + plotH - (roas / maxRoas) * plotH;
     ctx.beginPath();
-    ctx.arc(cx, ry, 3.5, 0, Math.PI * 2);
+    ctx.arc(cx, ry, 3.8, 0, Math.PI * 2);
     ctx.fillStyle = colors.copper;
     ctx.fill();
   });
@@ -145,7 +145,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
       tooltipEl.innerHTML = `
         <div style="font-weight:800;margin-bottom:4px;">${d.month}</div>
         <div>الإنفاق: <span class="num">${formatMoney(d.convSpend, displayCurrency, currenciesMap)}</span></div>
-        <div>الإيرادات: <span class="num" style="color:var(--color-primary)">${formatMoney(d.convRevenue, displayCurrency, currenciesMap)}</span></div>
+        <div>الإيرادات: <span class="num" style="color:var(--color-primary-bright)">${formatMoney(d.convRevenue, displayCurrency, currenciesMap)}</span></div>
         <div>العائد: <span class="num" style="color:var(--color-copper)">${roas}x ROAS</span></div>
         ${origNote}
       `;
@@ -175,10 +175,10 @@ export function drawPlatformChart(canvas, tooltipEl, platformTotals, displayCurr
   }
 
   const palette = {
-    meta: '#1d4ed8',
-    tiktok: '#0f766e',
-    google: '#115e46',
-    snapchat: '#b45309',
+    meta: '#3b82f6',
+    tiktok: '#06b6d4',
+    google: '#10b981',
+    snapchat: '#f59e0b',
   };
 
   const cx = width < 360 ? width / 2 : width * 0.34;
@@ -218,7 +218,7 @@ export function drawPlatformChart(canvas, tooltipEl, platformTotals, displayCurr
       const pct = ((item.revenue / grandTotal) * 100).toFixed(1);
       ctx.fillStyle = palette[item.platform] || colors.secondary;
       ctx.beginPath();
-      ctx.roundRect(lx, ly - 9, 10, 10, 2);
+      ctx.roundRect(lx, ly - 9, 10, 10, 3);
       ctx.fill();
 
       ctx.textAlign = 'left';
@@ -257,7 +257,7 @@ export function drawPlatformChart(canvas, tooltipEl, platformTotals, displayCurr
         <div style="font-weight:800;margin-bottom:4px;">${hit.label}</div>
         <div>الإيرادات: <span class="num">${formatMoney(hit.revenue, displayCurrency, currenciesMap)}</span></div>
         <div>الإنفاق: <span class="num">${formatMoney(hit.spend, displayCurrency, currenciesMap)}</span></div>
-        <div>العائد: <span class="num" style="color:var(--color-primary)">${roas}x</span></div>
+        <div>العائد: <span class="num" style="color:var(--color-primary-bright)">${roas}x</span></div>
       `;
       tooltipEl.style.left = `${Math.min(width - 170, Math.max(8, mx - 60))}px`;
       tooltipEl.style.top = `${Math.max(8, my - 82)}px`;

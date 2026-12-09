@@ -7,8 +7,8 @@ import {
 } from './portfolio.js';
 import { initProfitSimulator } from './simulator.js';
 
-function initTheme(defaultTheme = 'light') {
-  const saved = localStorage.getItem('ayman_portfolio_theme_v4');
+function initTheme(defaultTheme = 'dark') {
+  const saved = localStorage.getItem('ayman_portfolio_theme_v5');
   const initial = saved || defaultTheme;
   const apply = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -20,9 +20,9 @@ function initTheme(defaultTheme = 'light') {
   apply(initial);
 
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('ayman_portfolio_theme_v4', next);
+    localStorage.setItem('ayman_portfolio_theme_v5', next);
     apply(next);
   });
 }
@@ -186,6 +186,36 @@ function renderHomeSections(siteData) {
       .join('');
   }
 
+  // Creative Lab
+  const creativeGrid = document.getElementById('creative-lab-grid');
+  if (creativeGrid) {
+    creativeGrid.innerHTML = (profile?.creativeLab || [])
+      .map(
+        (item) => `
+        <article class="creative-card spotlight-card">
+          <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+            <span class="badge badge-platform ltr-val">${escapeHtml(item.platform)}</span>
+            <span class="badge badge-roas">${escapeHtml(item.result)}</span>
+          </div>
+          <h3 style="margin:0;font-size:1.02rem;">${escapeHtml(item.angle)}</h3>
+          <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(item.niche)}</span>
+          <div class="hook-box">${escapeHtml(item.hook)}</div>
+          <div class="creative-bars">
+            <div class="hero-live-cell">
+              <span class="mini-kpi-label">Hook Rate</span>
+              <strong class="num" style="color:var(--color-primary-bright)">${escapeHtml(item.hookRate)}</strong>
+            </div>
+            <div class="hero-live-cell">
+              <span class="mini-kpi-label">Hold Rate</span>
+              <strong class="num" style="color:var(--color-secondary)">${escapeHtml(item.holdRate)}</strong>
+            </div>
+          </div>
+        </article>`,
+      )
+      .join('');
+  }
+
+  // Testimonials & Snapshots
   const testGrid = document.getElementById('testimonials-grid');
   if (testGrid) {
     testGrid.innerHTML = (testimonials?.testimonials || [])
@@ -205,6 +235,36 @@ function renderHomeSections(siteData) {
       .join('');
   }
 
+  const snapGrid = document.getElementById('snapshots-grid');
+  if (snapGrid) {
+    snapGrid.innerHTML = (testimonials?.snapshots || [])
+      .map(
+        (snap) => `
+        <div class="proof-card">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.45rem;">
+            <strong class="ltr-val" style="color:var(--text-primary);">${escapeHtml(snap.platform)}</strong>
+            <span>${escapeHtml(snap.period)}</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.6rem;">${escapeHtml(snap.accountName)}</div>
+          <table class="proof-table">
+            <tbody>
+              ${(snap.rows || [])
+                .map(
+                  (r) => `
+                  <tr>
+                    <td class="ltr-val" style="color:var(--text-secondary);">${escapeHtml(r.label)}</td>
+                    <td class="egp-val" style="color:var(--color-primary-bright);">${escapeHtml(r.value)}</td>
+                  </tr>`,
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>`,
+      )
+      .join('');
+  }
+
+  // Contact Form
   const form = document.getElementById('lead-contact-form');
   const feedback = document.getElementById('contact-form-feedback');
   if (form && feedback) {
@@ -234,7 +294,7 @@ async function bootstrap() {
 
   try {
     const siteData = await loadSiteData();
-    initTheme(siteData.config?.brand?.defaultTheme || 'light');
+    initTheme(siteData.config?.brand?.defaultTheme || 'dark');
     const getDisplayCurrency = initCurrencyController(siteData.config);
     populateBrandAndFooter(siteData);
 
@@ -251,7 +311,7 @@ async function bootstrap() {
     }
   } catch (err) {
     console.error('Initialization failed:', err);
-    initTheme('light');
+    initTheme('dark');
   }
 }
 
