@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base Styles v8 - Guaranteed Visibility, Zero Horizontal Overflow
+   Base Layer v9 - OLED Atmospheric Mesh, Fixed Film Grain & Concentric Bezel
    ========================================================================== */
 
 *,
@@ -21,18 +21,31 @@ body {
   font-family: var(--font-ar);
   background-color: var(--bg-page);
   color: var(--text-primary);
-  line-height: 1.72;
+  line-height: 1.7;
   overflow-x: hidden;
   transition: background-color var(--transition-base), color var(--transition-base);
 }
 
-/* Subtle single ambient top spotlight */
+/* Ethereal Radial Mesh Orbs */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(16, 185, 129, 0.09), transparent 70%);
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 60% 42% at 20% 6%, rgba(16, 185, 129, 0.15), transparent 65%),
+    radial-gradient(ellipse 48% 38% at 84% 12%, rgba(96, 165, 250, 0.12), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 50% 95%, rgba(234, 179, 8, 0.06), transparent 70%);
+  pointer-events: none;
+}
+
+/* Fixed Zero-Repaint Film Grain Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 
@@ -61,7 +74,7 @@ button {
 
 :focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .skip-link {
@@ -70,9 +83,9 @@ button {
   right: 1rem;
   background: var(--color-primary);
   color: var(--text-on-primary);
-  padding: 0.6rem 1rem;
-  border-radius: var(--radius-xs);
-  font-weight: 700;
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--radius-full);
+  font-weight: 800;
   z-index: 9999;
 }
 
@@ -95,42 +108,60 @@ button {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-bottom: 2rem;
+  gap: 1.25rem 2rem;
+  margin-bottom: 2.75rem;
 }
 
-.section-index-tag {
+.eyebrow-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.26rem 0.78rem;
+  padding: 0.34rem 0.9rem;
   border-radius: var(--radius-full);
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  font-size: 0.76rem;
+  background: var(--bg-shell);
+  border: 1px solid var(--border-shell);
+  font-size: 0.72rem;
   font-weight: 800;
-  color: var(--text-secondary);
-  margin-bottom: 0.7rem;
-}
-
-.section-index-num {
+  letter-spacing: 0.06em;
   color: var(--color-primary-bright);
-  font-family: var(--font-mono);
+  margin-bottom: 0.9rem;
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  line-height: 1.24;
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+  line-height: 1.16;
   font-weight: 900;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
 }
 
 .section-subtitle {
-  margin: 0.45rem 0 0;
+  margin: 0.65rem 0 0;
   color: var(--text-secondary);
-  font-size: 0.98rem;
-  max-width: 60ch;
+  font-size: 1.02rem;
+  max-width: 58ch;
+}
+
+/* Double-Bezel Machined Hardware Shell + Inner Core */
+.bezel-shell {
+  background: var(--bg-shell);
+  border: 1px solid var(--border-shell);
+  border-radius: var(--radius-shell);
+  padding: var(--bezel-pad);
+  transition: transform var(--transition-base), border-color var(--transition-base);
+}
+
+.bezel-core {
+  background: var(--bg-core);
+  border: 1px solid var(--border-core);
+  border-radius: var(--radius-core);
+  box-shadow: var(--inner-sheen);
+  height: 100%;
+}
+
+.bezel-shell--interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
 }
 
 .num,
@@ -165,14 +196,24 @@ button {
   border: 0;
 }
 
-/* Always visible — never trap sections at opacity: 0 */
-[data-reveal] {
-  opacity: 1;
-  transform: none;
+/* Smooth GPU-safe section fade-in (starts visible if JS inactive, animates gracefully) */
+.reveal-item {
+  transition: opacity 720ms var(--ease-spring), transform 720ms var(--ease-spring);
+}
+
+.reveal-item.is-pending {
+  opacity: 0;
+  transform: translateY(22px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal-item,
+  .reveal-item.is-pending {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

@@ -13,7 +13,7 @@ import {
 import { initProfitSimulator } from './simulator.js';
 
 function initTheme(defaultTheme = 'dark') {
-  const saved = localStorage.getItem('ayman_portfolio_theme_v8');
+  const saved = localStorage.getItem('ayman_portfolio_theme_v9');
   const initial = saved || defaultTheme;
   const apply = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -27,7 +27,7 @@ function initTheme(defaultTheme = 'dark') {
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('ayman_portfolio_theme_v8', next);
+    localStorage.setItem('ayman_portfolio_theme_v9', next);
     apply(next);
   });
 }
@@ -40,9 +40,9 @@ function initCurrencyController(config) {
 
   if (select) {
     const options = Object.values(currenciesMap).map(
-      (c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code === 'EGP' ? 'ج.م (كله مصري)' : `${c.symbol} ${c.name}`)}</option>`,
+      (c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code === 'EGP' ? 'ج.م (مصري)' : `${c.symbol} ${c.code}`)}</option>`,
     );
-    options.push('<option value="ORIGINAL">العملة الأصلية لكل حملة</option>');
+    options.push('<option value="ORIGINAL">العملة الأصلية</option>');
     select.innerHTML = options.join('');
     select.value = activeDisplay;
 
@@ -58,23 +58,27 @@ function initCurrencyController(config) {
 
 function initNavigation() {
   const navToggle = document.getElementById('nav-toggle');
-  const navLinks = document.getElementById('nav-links');
-  if (!navToggle || !navLinks) return;
+  const mobileDrawer = document.getElementById('mobile-drawer-nav');
+  const desktopNav = document.getElementById('nav-links');
 
-  navToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('is-open');
-    navToggle.setAttribute('aria-expanded', String(open));
-  });
+  if (navToggle && mobileDrawer) {
+    const setOpen = (open) => {
+      mobileDrawer.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
 
-  navLinks.addEventListener('click', (e) => {
-    if (e.target.tagName === 'A') {
-      navLinks.classList.remove('is-open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    }
-  });
+    navToggle.addEventListener('click', () => {
+      setOpen(!mobileDrawer.classList.contains('is-open'));
+    });
 
-  const sectionLinks = [...navLinks.querySelectorAll('a[href^="#"]')];
-  if (sectionLinks.length && 'IntersectionObserver' in window) {
+    mobileDrawer.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') setOpen(false);
+    });
+  }
+
+  if (desktopNav && 'IntersectionObserver' in window) {
+    const sectionLinks = [...desktopNav.querySelectorAll('a[href^="#"]')];
     const map = new Map(
       sectionLinks
         .map((a) => [document.querySelector(a.getAttribute('href')), a])
@@ -168,9 +172,11 @@ function renderDynamicCurrencyText(siteData, getDisplayCurrency) {
           displayVal = `${formatCompactMoney(converted, targetCur, currenciesMap)}${item.suffix || ''}`;
         }
         return `
-          <div class="hero-metric-item">
-            <strong class="egp-val">${escapeHtml(displayVal)}</strong>
-            <span>${escapeHtml(item.label)}</span>
+          <div class="bezel-shell">
+            <div class="bezel-core hero-metric-box">
+              <strong class="egp-val">${escapeHtml(displayVal)}</strong>
+              <span>${escapeHtml(item.label)}</span>
+            </div>
           </div>`;
       })
       .join('');
@@ -229,7 +235,7 @@ function renderHomeSections(siteData, getDisplayCurrency) {
   setText('hero-headline-prefix', hero.headlinePrefix);
   setText('hero-headline-highlight', hero.headlineHighlight);
   setText('hero-subtitle', hero.subtitle);
-  setText('hero-primary-cta', hero.primaryCta);
+  setText('hero-primary-cta-text', hero.primaryCta);
   setText('hero-secondary-cta', hero.secondaryCta);
 
   const owner = config?.owner || {};
@@ -248,22 +254,29 @@ function renderHomeSections(siteData, getDisplayCurrency) {
     creativeGrid.innerHTML = (profile?.creativeLab || [])
       .map(
         (item) => `
-        <article class="creative-card">
-          <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-            <span class="badge badge-platform ltr-val">${escapeHtml(item.platform)}</span>
-            <span class="badge badge-roas">${escapeHtml(item.result)}</span>
-          </div>
-          <h3 style="margin:0;font-size:1.02rem;">${escapeHtml(item.angle)}</h3>
-          <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(item.niche)}</span>
-          <div class="hook-box">${escapeHtml(item.hook)}</div>
-          <div class="creative-bars">
-            <div class="hero-live-cell">
-              <span class="mini-kpi-label">Hook Rate</span>
-              <strong class="num" style="color:var(--color-primary-bright)">${escapeHtml(item.hookRate)}</strong>
+        <article class="bezel-shell bezel-shell--interactive">
+          <div class="bezel-core ad-mockup-core">
+            <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+              <span class="badge badge-platform ltr-val">${escapeHtml(item.platform)}</span>
+              <span class="badge badge-roas">${escapeHtml(item.result)}</span>
             </div>
-            <div class="hero-live-cell">
-              <span class="mini-kpi-label">Hold Rate</span>
-              <strong class="num" style="color:var(--text-primary)">${escapeHtml(item.holdRate)}</strong>
+            <div>
+              <h3 style="margin:0 0 0.25rem;font-size:1.05rem;">${escapeHtml(item.angle)}</h3>
+              <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(item.niche)}</span>
+            </div>
+            <div class="reel-frame">
+              <div class="reel-play-badge">▶ <span>الافتتاحية المصرية (0:00 – 0:03)</span></div>
+              <p class="hook-quote">${escapeHtml(item.hook)}</p>
+            </div>
+            <div class="creative-bars">
+              <div class="deck-mini-box">
+                <span class="mini-kpi-label">Hook Rate</span>
+                <strong class="num" style="color:var(--color-primary-bright)">${escapeHtml(item.hookRate)}</strong>
+              </div>
+              <div class="deck-mini-box">
+                <span class="mini-kpi-label">Hold Rate</span>
+                <strong class="num" style="color:var(--text-primary)">${escapeHtml(item.holdRate)}</strong>
+              </div>
             </div>
           </div>
         </article>`,
@@ -276,16 +289,18 @@ function renderHomeSections(siteData, getDisplayCurrency) {
     testGrid.innerHTML = (testimonials?.testimonials || [])
       .map(
         (t) => `
-        <blockquote class="testimonial-card" style="margin:0;">
-          <p style="margin:0;font-size:0.93rem;">"${escapeHtml(t.quote)}"</p>
-          <footer class="testimonial-meta">
-            <div>
-              <strong style="display:block;font-size:0.9rem;">${escapeHtml(t.author)}</strong>
-              <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(t.role)}</span>
-            </div>
-            <span class="badge badge-roas egp-val">${escapeHtml(t.resultBadge)}</span>
-          </footer>
-        </blockquote>`,
+        <div class="bezel-shell bezel-shell--interactive">
+          <blockquote class="bezel-core testimonial-core" style="margin:0;">
+            <p style="margin:0;font-size:0.94rem;">"${escapeHtml(t.quote)}"</p>
+            <footer class="testimonial-meta">
+              <div>
+                <strong style="display:block;font-size:0.9rem;">${escapeHtml(t.author)}</strong>
+                <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(t.role)}</span>
+              </div>
+              <span class="badge badge-roas egp-val">${escapeHtml(t.resultBadge)}</span>
+            </footer>
+          </blockquote>
+        </div>`,
       )
       .join('');
   }

@@ -7,7 +7,7 @@
   <meta name="description" content="استعرض كافة دراسات الحالة والحملات الإعلانية في السوق المصري مع دعم تعدد العملات." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -17,47 +17,62 @@
   <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 
   <!-- WP_PART: header -->
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand-logo">
-        <span class="brand-mark" id="brand-monogram">AY</span>
-        <span>
-          <span id="brand-name">أيمن</span>
-          <span class="brand-sub" id="brand-role">خبير شراء مساحات إعلانية — مصر</span>
-        </span>
-      </a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-logo" aria-label="الرئيسية">
+          <span class="brand-mark" id="brand-monogram">AY</span>
+          <span>
+            <span id="brand-name">أيمن</span>
+            <span class="brand-sub" id="brand-role">خبير شراء مساحات إعلانية — مصر</span>
+          </span>
+        </a>
 
-      <nav aria-label="التنقل الرئيسي">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="index.html#analytics-dashboard">الشغل والأرقام</a></li>
-          <li><a href="portfolio.html" class="is-active">كل المشاريع</a></li>
-          <li><a href="index.html#profit-simulator">حاسبة الأرباح</a></li>
-          <li><a href="index.html#contact">تواصل</a></li>
-        </ul>
-      </nav>
+        <nav aria-label="التنقل الرئيسي">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html#analytics-dashboard">الشغل والأرقام</a></li>
+            <li><a href="portfolio.html" class="is-active">كل المشاريع</a></li>
+            <li><a href="index.html#profit-simulator">حاسبة الأرباح</a></li>
+            <li><a href="index.html#contact">تواصل</a></li>
+          </ul>
+        </nav>
 
-      <div class="nav-actions">
-        <div class="currency-switcher-wrap">
-          <label for="currency-display-select">العملة:</label>
-          <select id="currency-display-select" class="currency-select" aria-label="اختيار عملة العرض"></select>
+        <div class="nav-actions">
+          <div class="currency-switcher-wrap" title="تبديل عرض العملة">
+            <label for="currency-display-select" class="sr-only">العملة</label>
+            <select id="currency-display-select" class="currency-select" aria-label="اختيار عملة العرض"></select>
+          </div>
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر">
+            <span id="theme-icon" aria-hidden="true">☀</span>
+          </button>
+          <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta-desktop">
+            <span>تواصل للشغل</span>
+            <span class="btn-icon-circle" aria-hidden="true" style="width:24px;height:24px;font-size:0.78rem;">←</span>
+          </a>
+          <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer-nav" aria-label="القائمة">
+            <span class="ham-lines" aria-hidden="true"><span></span><span></span></span>
+          </button>
         </div>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر">
-          <span id="theme-icon" aria-hidden="true">☀</span>
-        </button>
-        <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta-desktop">تواصل للشغل</a>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="القائمة">
-          <span aria-hidden="true">☰</span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+
+  <nav class="mobile-drawer-nav" id="mobile-drawer-nav" aria-label="قائمة الجوال">
+    <a href="index.html#analytics-dashboard">الشغل والأرقام</a>
+    <a href="portfolio.html">كل المشاريع</a>
+    <a href="index.html#profit-simulator">حاسبة الأرباح</a>
+    <a href="index.html#contact" class="btn btn-primary btn-lg">
+      <span>تواصل للشغل</span>
+      <span class="btn-icon-circle" aria-hidden="true">←</span>
+    </a>
+  </nav>
 
   <main id="main-content">
     <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index-tag"><span class="section-index-num">ARCHIVE</span><span>سجل الشغل الكامل</span></span>
+            <span class="eyebrow-pill">ARCHIVE • سجل الشغل الكامل</span>
             <h1 class="section-title">جميع دراسات الحالة في السوق المصري</h1>
             <p class="section-subtitle">
               صفّ المشاريع حسب المنصة أو القطاع، وبدّل عملة العرض لمشاهدة السعر الأصلي أو الموحد بالجنيه المصري.
@@ -65,46 +80,48 @@
           </div>
         </div>
 
-        <div class="archive-controls">
-          <div class="field">
-            <label for="portfolio-search">بحث في المشاريع</label>
-            <input id="portfolio-search" type="search" placeholder="ابحث باسم القطاع أو المدينة أو النتيجة..." />
-          </div>
+        <div class="bezel-shell" style="margin-bottom:1.25rem;">
+          <div class="archive-controls" style="margin-bottom:0;border-color:var(--border-core);">
+            <div class="field">
+              <label for="portfolio-search">بحث في المشاريع</label>
+              <input id="portfolio-search" type="search" placeholder="ابحث باسم القطاع أو المدينة أو النتيجة..." />
+            </div>
 
-          <div class="field">
-            <label for="portfolio-platform">المنصة</label>
-            <select id="portfolio-platform">
-              <option value="all">جميع المنصات</option>
-              <option value="meta">Meta Ads</option>
-              <option value="tiktok">TikTok Ads</option>
-              <option value="google">Google Ads</option>
-              <option value="snapchat">Snapchat Ads</option>
-            </select>
-          </div>
+            <div class="field">
+              <label for="portfolio-platform">المنصة</label>
+              <select id="portfolio-platform">
+                <option value="all">جميع المنصات</option>
+                <option value="meta">Meta Ads</option>
+                <option value="tiktok">TikTok Ads</option>
+                <option value="google">Google Ads</option>
+                <option value="snapchat">Snapchat Ads</option>
+              </select>
+            </div>
 
-          <div class="field">
-            <label for="portfolio-niche">القطاع</label>
-            <select id="portfolio-niche">
-              <option value="all">جميع القطاعات</option>
-              <option value="ecommerce">تجارة إلكترونية</option>
-              <option value="leadgen">عقارات وتوليد عملاء</option>
-              <option value="saas">برمجيات SaaS</option>
-              <option value="local">عيادات وخدمات محلية</option>
-            </select>
-          </div>
+            <div class="field">
+              <label for="portfolio-niche">القطاع</label>
+              <select id="portfolio-niche">
+                <option value="all">جميع القطاعات</option>
+                <option value="ecommerce">تجارة إلكترونية</option>
+                <option value="leadgen">عقارات وتوليد عملاء</option>
+                <option value="saas">برمجيات SaaS</option>
+                <option value="local">عيادات وخدمات محلية</option>
+              </select>
+            </div>
 
-          <div class="field">
-            <label for="portfolio-sort">ترتيب حسب</label>
-            <select id="portfolio-sort">
-              <option value="roas">الأعلى عائداً (ROAS)</option>
-              <option value="spend">الأكبر إنفاقاً</option>
-              <option value="revenue">الأعلى مبيعات</option>
-            </select>
+            <div class="field">
+              <label for="portfolio-sort">ترتيب حسب</label>
+              <select id="portfolio-sort">
+                <option value="roas">الأعلى عائداً (ROAS)</option>
+                <option value="spend">الأكبر إنفاقاً</option>
+                <option value="revenue">الأعلى مبيعات</option>
+              </select>
+            </div>
           </div>
         </div>
 
         <div class="archive-summary" id="portfolio-summary-bar"></div>
-        <div class="cases-grid" id="portfolio-cases-grid"></div>
+        <div class="bento-cases-grid" id="portfolio-cases-grid"></div>
       </div>
     </section>
   </main>
@@ -123,7 +140,7 @@
   </div>
 
   <!-- WP_PART: footer -->
-  <footer class="site-footer" style="padding-bottom:2rem;">
+  <footer class="site-footer">
     <div class="container footer-row">
       <span id="footer-copyright">© 2026 أيمن — القاهرة، مصر</span>
       <div class="footer-links-inline" id="footer-links-inline"></div>

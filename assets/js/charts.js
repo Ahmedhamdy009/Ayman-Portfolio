@@ -1,7 +1,5 @@
 /**
- * High-DPI Financial Canvas Charts v8
- * - Crisp centered Donut with 2x2 HTML Legend below (never squeezes/clips!)
- * - Automatic mobile X-axis label thinning in Trend Chart
+ * High-DPI Canvas Charts v9 - Plus Jakarta Sans + IBM Plex Sans Arabic
  */
 
 import { escapeHtml, formatMoney } from './data-adapter.js';
@@ -10,15 +8,17 @@ function getThemeColors() {
   const styles = getComputedStyle(document.documentElement);
   return {
     primary: styles.getPropertyValue('--color-primary').trim() || '#10b981',
-    secondary: styles.getPropertyValue('--color-secondary').trim() || '#64748b',
-    copper: styles.getPropertyValue('--color-copper').trim() || '#e5a93c',
-    text: styles.getPropertyValue('--text-primary').trim() || '#f1f5f9',
-    muted: styles.getPropertyValue('--text-muted').trim() || '#677389',
-    grid: styles.getPropertyValue('--border-subtle').trim() || 'rgba(255,255,255,0.08)',
+    primaryBright: styles.getPropertyValue('--color-primary-bright').trim() || '#34d399',
+    secondary: styles.getPropertyValue('--color-secondary').trim() || '#60a5fa',
+    copper: styles.getPropertyValue('--color-copper').trim() || '#eab308',
+    text: styles.getPropertyValue('--text-primary').trim() || '#f7f8fa',
+    muted: styles.getPropertyValue('--text-muted').trim() || '#667085',
+    grid: styles.getPropertyValue('--border-core').trim() || 'rgba(255,255,255,0.07)',
+    core: styles.getPropertyValue('--bg-core').trim() || '#0c0e13',
   };
 }
 
-function setupCanvas(canvas, minW = 160, minH = 150) {
+function setupCanvas(canvas, minW = 160, minH = 140) {
   if (!canvas || !canvas.parentElement) return null;
   const rect = canvas.parentElement.getBoundingClientRect();
   if (rect.width === 0 || rect.height === 0) return null;
@@ -40,6 +40,79 @@ function compactMoneyAxis(val, currencyCode, currenciesMap) {
   return `${Math.round(val)} ${sym}`;
 }
 
+export function drawHeroDeckChart(canvas, convertedSeries) {
+  const setup = setupCanvas(canvas, 220, 130);
+  if (!setup || !convertedSeries?.length) return;
+  const { ctx, width, height } = setup;
+  const colors = getThemeColors();
+  const slice = convertedSeries.slice(-6);
+
+  const pad = { top: 14, right: 16, bottom: 24, left: 16 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const maxRev = Math.max(...slice.map((d) => d.convRevenue), 1) * 1.12;
+
+  const pts = slice.map((d, idx) => ({
+    x: pad.left + (idx / Math.max(1, slice.length - 1)) * plotW,
+    y: pad.top + plotH - (d.convRevenue / maxRev) * plotH,
+    label: d.month,
+  }));
+
+  ctx.strokeStyle = colors.grid;
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 2; i += 1) {
+    const y = pad.top + (plotH / 2) * i;
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(width - pad.right, y);
+    ctx.stroke();
+  }
+
+  const grad = ctx.createLinearGradient(0, pad.top, 0, height - pad.bottom);
+  grad.addColorStop(0, 'rgba(16, 185, 129, 0.34)');
+  grad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, height - pad.bottom);
+  for (let i = 0; i < pts.length; i += 1) {
+    if (i === 0) ctx.lineTo(pts[i].x, pts[i].y);
+    else {
+      const mx = (pts[i - 1].x + pts[i].x) / 2;
+      ctx.bezierCurveTo(mx, pts[i - 1].y, mx, pts[i].y, pts[i].x, pts[i].y);
+    }
+  }
+  ctx.lineTo(pts[pts.length - 1].x, height - pad.bottom);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.beginPath();
+  for (let i = 0; i < pts.length; i += 1) {
+    if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+    else {
+      const mx = (pts[i - 1].x + pts[i].x) / 2;
+      ctx.bezierCurveTo(mx, pts[i - 1].y, mx, pts[i].y, pts[i].x, pts[i].y);
+    }
+  }
+  ctx.strokeStyle = colors.primaryBright;
+  ctx.lineWidth = 2.4;
+  ctx.stroke();
+
+  ctx.font = '600 10px "IBM Plex Sans Arabic", sans-serif';
+  ctx.textAlign = 'center';
+  pts.forEach((p) => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
+    ctx.fillStyle = colors.core;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = colors.primaryBright;
+    ctx.stroke();
+    ctx.fillStyle = colors.muted;
+    ctx.fillText(p.label, p.x, height - 6);
+  });
+}
+
 export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, currenciesMap) {
   const setup = setupCanvas(canvas, 240, 180);
   if (!setup) return;
@@ -48,7 +121,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
 
   if (!series.length) {
     ctx.fillStyle = colors.muted;
-    ctx.font = '700 14px Cairo, sans-serif';
+    ctx.font = '700 14px "IBM Plex Sans Arabic", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('لا توجد بيانات مطابقة للفلاتر الحالية', width / 2, height / 2);
     return;
@@ -60,7 +133,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
   const maxVal = Math.max(...series.map((d) => Math.max(d.convRevenue, d.convSpend)), 1) * 1.15;
   const maxRoas = Math.max(...series.map((d) => (d.convSpend > 0 ? d.convRevenue / d.convSpend : 0)), 1) * 1.25;
 
-  ctx.font = '600 10px Inter, Cairo, sans-serif';
+  ctx.font = '600 10px "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
   ctx.textAlign = 'right';
   for (let i = 0; i <= 4; i += 1) {
     const ratio = i / 4;
@@ -88,17 +161,17 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
 
     ctx.fillStyle = colors.secondary;
     ctx.beginPath();
-    ctx.roundRect(cx - barW - 1.5, pad.top + plotH - spendH, barW, spendH, [3, 3, 0, 0]);
+    ctx.roundRect(cx - barW - 1.5, pad.top + plotH - spendH, barW, spendH, [4, 4, 0, 0]);
     ctx.fill();
 
     ctx.fillStyle = colors.primary;
     ctx.beginPath();
-    ctx.roundRect(cx + 1.5, pad.top + plotH - revH, barW, revH, [3, 3, 0, 0]);
+    ctx.roundRect(cx + 1.5, pad.top + plotH - revH, barW, revH, [4, 4, 0, 0]);
     ctx.fill();
 
     if (idx % labelStep === 0 || idx === series.length - 1) {
       ctx.fillStyle = colors.muted;
-      ctx.font = '600 10px Cairo, sans-serif';
+      ctx.font = '600 10px "IBM Plex Sans Arabic", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(d.month, cx, height - 10);
     }
@@ -173,7 +246,7 @@ export function drawPlatformChart(canvas, legendEl, tooltipEl, platformTotals, d
 
   if (!entries.length || grandTotal === 0) {
     ctx.fillStyle = colors.muted;
-    ctx.font = '700 13px Cairo, sans-serif';
+    ctx.font = '700 13px "IBM Plex Sans Arabic", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('لا توجد بيانات', width / 2, height / 2);
     if (legendEl) legendEl.innerHTML = '';
@@ -182,9 +255,9 @@ export function drawPlatformChart(canvas, legendEl, tooltipEl, platformTotals, d
 
   const palette = {
     meta: '#10b981',
-    tiktok: '#3b82f6',
-    google: '#64748b',
-    snapchat: '#e5a93c',
+    tiktok: '#60a5fa',
+    google: '#94a3b8',
+    snapchat: '#eab308',
   };
 
   const cx = width / 2;
@@ -211,10 +284,10 @@ export function drawPlatformChart(canvas, legendEl, tooltipEl, platformTotals, d
 
   ctx.textAlign = 'center';
   ctx.fillStyle = colors.muted;
-  ctx.font = '700 11px Cairo, sans-serif';
+  ctx.font = '700 11px "IBM Plex Sans Arabic", sans-serif';
   ctx.fillText('الإيرادات', cx, cy - 8);
   ctx.fillStyle = colors.text;
-  ctx.font = '800 12px Inter, Cairo, sans-serif';
+  ctx.font = '800 12px "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
   ctx.fillText(compactMoneyAxis(grandTotal, displayCurrency, currenciesMap), cx, cy + 12);
 
   if (legendEl) {
@@ -290,7 +363,7 @@ export function drawWeeklyCaseChart(canvas, weeklyTrend = [], origCurrency, disp
   const plotH = height - pad.top - pad.bottom;
   const maxRev = Math.max(...converted.map((w) => w.cRev), 1) * 1.15;
 
-  ctx.font = '600 10px Inter, Cairo, sans-serif';
+  ctx.font = '600 10px "Plus Jakarta Sans", "IBM Plex Sans Arabic", sans-serif';
   ctx.textAlign = 'right';
   for (let i = 0; i <= 3; i += 1) {
     const ratio = i / 3;
@@ -324,12 +397,12 @@ export function drawWeeklyCaseChart(canvas, weeklyTrend = [], origCurrency, disp
     ctx.fill();
 
     ctx.fillStyle = colors.text;
-    ctx.font = '700 11px Inter, sans-serif';
+    ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(`${w.roas}x`, cx, pad.top + plotH - revH - 6);
 
     ctx.fillStyle = colors.muted;
-    ctx.font = '600 11px Cairo, sans-serif';
+    ctx.font = '600 11px "IBM Plex Sans Arabic", sans-serif';
     ctx.fillText(w.label, cx, height - 8);
   });
 }

@@ -7,7 +7,7 @@
   <meta name="description" content="معرض أعمال ونتائج حملات الإعلانات الممولة في مصر (Meta, TikTok, Google, Snapchat) مع دعم كامل لتعدد العملات والتحويل للجنيه المصري." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -17,247 +17,305 @@
   <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 
   <!-- WP_PART: header -->
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a href="index.html" class="brand-logo" aria-label="الرئيسية">
-        <span class="brand-mark" id="brand-monogram">AY</span>
-        <span>
-          <span id="brand-name">أيمن</span>
-          <span class="brand-sub" id="brand-role">خبير شراء مساحات إعلانية — مصر</span>
-        </span>
-      </a>
+  <div class="site-header-wrap">
+    <header class="site-header">
+      <div class="nav-inner">
+        <a href="index.html" class="brand-logo" aria-label="الرئيسية">
+          <span class="brand-mark" id="brand-monogram">AY</span>
+          <span>
+            <span id="brand-name">أيمن</span>
+            <span class="brand-sub" id="brand-role">خبير شراء مساحات إعلانية — مصر</span>
+          </span>
+        </a>
 
-      <nav aria-label="التنقل الرئيسي">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#analytics-dashboard" class="is-active">لوحة النتائج</a></li>
-          <li><a href="#featured-cases">دراسات الحالة</a></li>
-          <li><a href="#creative-lab">زوايا الإعلانات</a></li>
-          <li><a href="#profit-simulator">حاسبة الأرباح</a></li>
-          <li><a href="portfolio.html">كل المشاريع</a></li>
-        </ul>
-      </nav>
+        <nav aria-label="التنقل الرئيسي">
+          <ul class="nav-links" id="nav-links">
+            <li><a href="#analytics-dashboard" class="is-active">لوحة النتائج</a></li>
+            <li><a href="#featured-cases">دراسات الحالة</a></li>
+            <li><a href="#creative-lab">زوايا الإعلانات</a></li>
+            <li><a href="#profit-simulator">حاسبة الأرباح</a></li>
+            <li><a href="portfolio.html">كل المشاريع</a></li>
+          </ul>
+        </nav>
 
-      <div class="nav-actions">
-        <div class="currency-switcher-wrap" title="تبديل عرض العملة">
-          <label for="currency-display-select">العملة:</label>
-          <select id="currency-display-select" class="currency-select" aria-label="اختيار عملة العرض"></select>
+        <div class="nav-actions">
+          <div class="currency-switcher-wrap" title="تبديل عرض العملة">
+            <label for="currency-display-select" class="sr-only">العملة</label>
+            <select id="currency-display-select" class="currency-select" aria-label="اختيار عملة العرض"></select>
+          </div>
+
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر">
+            <span id="theme-icon" aria-hidden="true">☀</span>
+          </button>
+
+          <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">
+            <span>تواصل للشغل</span>
+            <span class="btn-icon-circle" aria-hidden="true" style="width:24px;height:24px;font-size:0.78rem;">←</span>
+          </a>
+
+          <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer-nav" aria-label="القائمة">
+            <span class="ham-lines" aria-hidden="true"><span></span><span></span></span>
+          </button>
         </div>
-
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر">
-          <span id="theme-icon" aria-hidden="true">☀</span>
-        </button>
-        <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">تواصل للشغل</a>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="القائمة">
-          <span aria-hidden="true">☰</span>
-        </button>
       </div>
-    </div>
-  </header>
+    </header>
+  </div>
+
+  <nav class="mobile-drawer-nav" id="mobile-drawer-nav" aria-label="قائمة الجوال">
+    <a href="#analytics-dashboard">لوحة النتائج</a>
+    <a href="#featured-cases">دراسات الحالة</a>
+    <a href="#creative-lab">زوايا الإعلانات</a>
+    <a href="#profit-simulator">حاسبة الأرباح</a>
+    <a href="portfolio.html">كل المشاريع</a>
+    <a href="#contact" class="btn btn-primary btn-lg">
+      <span>تواصل للشغل</span>
+      <span class="btn-icon-circle" aria-hidden="true">←</span>
+    </a>
+  </nav>
 
   <main id="main-content">
     <!-- WP_PART: hero -->
     <section class="hero">
-      <div class="container hero-bento">
-        <div class="hero-main-panel">
-          <div>
-            <div class="availability-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span id="hero-availability">متاح حالياً لاستلام حسابين إعلانيين في مصر</span>
-            </div>
+      <div class="container hero-grid">
+        <div>
+          <div class="availability-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-availability">متاح حالياً لاستلام حسابين إعلانيين في مصر</span>
+          </div>
 
-            <h1 class="hero-title">
-              <span id="hero-headline-prefix">أدير ميزانيات الإعلانات في مصر بعائد</span>
-              <span class="hero-title-accent" id="hero-headline-highlight">حقيقي وصافي ربح مُثبت بالأرقام</span>
-            </h1>
+          <h1 class="hero-title">
+            <span id="hero-headline-prefix">أدير ميزانيات الإعلانات في مصر بعائد</span>
+            <span class="hero-title-accent" id="hero-headline-highlight">حقيقي وصافي ربح مُثبت بالأرقام</span>
+          </h1>
 
-            <p class="hero-desc" id="hero-subtitle">
-              متخصص إدارة حملات الأداء عبر Meta وTikTok وGoogle للسوق المصري: تقليل مرتجعات الشحن، فلترة العملاء الجادين، وتقارير موحدة بالجنيه المصري لأي عملة حساب.
-            </p>
+          <p class="hero-desc" id="hero-subtitle">
+            متخصص إدارة حملات الأداء عبر Meta وTikTok وGoogle للسوق المصري: تقليل مرتجعات الشحن، فلترة العملاء الجادين، وتقارير موحدة بالجنيه المصري لأي عملة حساب.
+          </p>
 
-            <div class="hero-cta-group">
-              <a href="#analytics-dashboard" class="btn btn-primary btn-lg" id="hero-primary-cta">افتح لوحة النتائج</a>
-              <a href="#contact" class="btn btn-secondary btn-lg" id="hero-secondary-cta">احجز فحص لحسابك</a>
-            </div>
+          <div class="hero-cta-group">
+            <a href="#analytics-dashboard" class="btn btn-primary btn-lg" id="hero-primary-cta">
+              <span id="hero-primary-cta-text">افتح لوحة النتائج</span>
+              <span class="btn-icon-circle" aria-hidden="true">←</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary btn-lg" id="hero-secondary-cta">احجز فحص لحسابك</a>
           </div>
 
           <div class="hero-metrics-strip" id="hero-trust-row"></div>
         </div>
 
-        <aside class="owner-studio-frame" aria-label="بطاقة صاحب الموقع">
-          <div class="owner-photo-frame">
-            <img id="owner-photo-img" src="assets/images/owner-placeholder.svg" alt="صورة أيمن — متخصص الإعلانات الممولة" />
-            <div class="owner-badge-floating">
-              <div>
-                <strong id="owner-card-name" style="display:block;font-size:0.95rem;">أيمن</strong>
-                <span id="owner-card-spec" class="ltr-val" style="font-size:0.74rem;color:rgba(255,255,255,0.74);">Meta • TikTok • Google Ads</span>
+        <div class="hero-cascade">
+          <div class="bezel-shell">
+            <div class="bezel-core command-deck-core">
+              <div class="deck-window-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="badge badge-roas mono" style="font-size:0.7rem;">LIVE • EGYPT ADS CONSOLE</span>
               </div>
-              <span class="badge badge-roas" id="owner-card-city">القاهرة، مصر</span>
+
+              <div class="deck-kpi-trio">
+                <div class="deck-mini-box">
+                  <span class="mini-kpi-label">إنفاق آخر 6 أشهر</span>
+                  <strong class="egp-val" id="hero-live-spend" style="font-size:0.95rem;">--</strong>
+                </div>
+                <div class="deck-mini-box">
+                  <span class="mini-kpi-label">مبيعات محققة</span>
+                  <strong class="egp-val" id="hero-live-rev" style="font-size:0.95rem;color:var(--color-primary-bright);">--</strong>
+                </div>
+                <div class="deck-mini-box">
+                  <span class="mini-kpi-label">العائد الصافي ROAS</span>
+                  <strong class="num" id="hero-live-roas" style="font-size:0.95rem;color:var(--color-copper);">--</strong>
+                </div>
+              </div>
+
+              <div class="deck-canvas-box">
+                <canvas id="hero-deck-canvas"></canvas>
+              </div>
             </div>
           </div>
 
-          <div class="owner-card-meta">
-            <span id="owner-card-exp">+5 سنوات في السوق المصري</span>
-            <span class="mono" style="font-size:0.75rem;color:var(--color-copper);" id="owner-cairo-time">القاهرة</span>
-          </div>
-        </aside>
+          <aside class="bezel-shell founder-island-shell" aria-label="بطاقة صاحب الموقع">
+            <div class="bezel-core founder-island-core">
+              <div style="display:flex;align-items:center;gap:0.85rem;">
+                <div class="founder-avatar-wrap">
+                  <img id="owner-photo-img" src="assets/images/owner-placeholder.svg" alt="صورة أيمن — متخصص الإعلانات الممولة" />
+                </div>
+                <div>
+                  <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                    <strong id="owner-card-name" style="font-size:0.98rem;">أيمن</strong>
+                    <span class="badge badge-platform" id="owner-card-city">القاهرة، مصر</span>
+                  </div>
+                  <div id="owner-card-spec" class="ltr-val" style="font-size:0.74rem;color:var(--text-secondary);margin-top:0.15rem;">Meta • TikTok • Google Ads</div>
+                  <div id="owner-card-exp" style="font-size:0.74rem;color:var(--color-primary-bright);font-weight:700;margin-top:0.1rem;">+5 سنوات في السوق المصري</div>
+                </div>
+              </div>
+              <span class="mono" style="font-size:0.74rem;color:var(--color-copper);font-weight:700;flex-shrink:0;" id="owner-cairo-time">القاهرة</span>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- WP_PART: analytics-dashboard -->
-    <section class="section" id="analytics-dashboard">
+    <section class="section reveal-item" id="analytics-dashboard">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index-tag"><span class="section-index-num">01</span><span>مركز قيادة النتائج (محفظة 12 شهراً)</span></span>
-            <h2 class="section-title">تحليل الحملات والمنصات بتنظيم هادئ</h2>
+            <span class="eyebrow-pill">01 • مركز قيادة النتائج (محفظة 12 شهراً)</span>
+            <h2 class="section-title">تحليل الحملات والمنصات بتنظيم دقيق</h2>
             <p class="section-subtitle">
               تنقّل بين الرسوم البيانية، وجدول مدير الإعلانات، وقمع التحويل، وعدّل سعر الدولار لترى كل الحسابات بالجنيه المصري أو بعملتها الأصلية.
             </p>
           </div>
         </div>
 
-        <div class="dashboard-shell">
-          <div class="dashboard-header-bar">
-            <div class="view-mode-switch" id="dashboard-view-switch" role="tablist" aria-label="أقسام لوحة النتائج">
-              <button type="button" class="view-mode-btn is-active" data-tab="overview">نظرة عامة</button>
-              <button type="button" class="view-mode-btn" data-tab="table">جدول الحملات</button>
-              <button type="button" class="view-mode-btn" data-tab="funnel">تحليل القمع</button>
-            </div>
+        <div class="bezel-shell">
+          <div class="bezel-core dashboard-core">
+            <div class="dashboard-header-bar">
+              <div class="view-mode-switch" id="dashboard-view-switch" role="tablist" aria-label="أقسام لوحة النتائج">
+                <button type="button" class="view-mode-btn is-active" data-tab="overview">نظرة عامة</button>
+                <button type="button" class="view-mode-btn" data-tab="table">جدول الحملات</button>
+                <button type="button" class="view-mode-btn" data-tab="funnel">تحليل القمع</button>
+              </div>
 
-            <div class="filter-groups">
-              <label class="sr-only" for="platform-filter-select">تصفية حسب المنصة</label>
-              <select class="filter-select" id="platform-filter-select">
-                <option value="all">كل المنصات</option>
-                <option value="meta">Meta Ads</option>
-                <option value="tiktok">TikTok Ads</option>
-                <option value="google">Google Ads</option>
-                <option value="snapchat">Snapchat Ads</option>
-              </select>
+              <div class="filter-groups">
+                <label class="sr-only" for="platform-filter-select">تصفية حسب المنصة</label>
+                <select class="filter-select" id="platform-filter-select">
+                  <option value="all">كل المنصات</option>
+                  <option value="meta">Meta Ads</option>
+                  <option value="tiktok">TikTok Ads</option>
+                  <option value="google">Google Ads</option>
+                  <option value="snapchat">Snapchat Ads</option>
+                </select>
 
-              <label class="sr-only" for="niche-filter-select">تصفية حسب القطاع</label>
-              <select class="filter-select" id="niche-filter-select">
-                <option value="all">كل القطاعات</option>
-                <option value="ecommerce">تجارة إلكترونية (COD)</option>
-                <option value="leadgen">عقارات وتوليد عملاء</option>
-                <option value="saas">برمجيات SaaS</option>
-                <option value="local">عيادات وخدمات محلية</option>
-              </select>
+                <label class="sr-only" for="niche-filter-select">تصفية حسب القطاع</label>
+                <select class="filter-select" id="niche-filter-select">
+                  <option value="all">كل القطاعات</option>
+                  <option value="ecommerce">تجارة إلكترونية (COD)</option>
+                  <option value="leadgen">عقارات وتوليد عملاء</option>
+                  <option value="saas">برمجيات SaaS</option>
+                  <option value="local">عيادات وخدمات محلية</option>
+                </select>
 
-              <label class="sr-only" for="period-filter-select">الفترة الزمنية</label>
-              <select class="filter-select" id="period-filter-select">
-                <option value="all">السنة كاملة</option>
-                <option value="last6">آخر 6 أشهر</option>
-                <option value="q4">الربع الأخير Q4</option>
-              </select>
+                <label class="sr-only" for="period-filter-select">الفترة الزمنية</label>
+                <select class="filter-select" id="period-filter-select">
+                  <option value="all">السنة كاملة</option>
+                  <option value="last6">آخر 6 أشهر</option>
+                  <option value="q4">الربع الأخير Q4</option>
+                </select>
 
-              <div class="fx-inline-editor" title="سعر صرف الدولار أمام الجنيه المصري">
-                <label for="live-usd-rate">$1 =</label>
-                <input id="live-usd-rate" type="number" min="10" max="200" step="0.5" value="50" />
-                <span>ج.م</span>
+                <div class="fx-inline-editor" title="سعر صرف الدولار أمام الجنيه المصري">
+                  <label for="live-usd-rate">$1 =</label>
+                  <input id="live-usd-rate" type="number" min="10" max="200" step="0.5" value="50" />
+                  <span>ج.م</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="kpi-grid" id="dashboard-kpi-grid"></div>
+            <div class="kpi-grid" id="dashboard-kpi-grid"></div>
 
-          <!-- Tab 1: Overview Charts -->
-          <div class="tab-panel is-active" id="tab-panel-overview">
-            <div class="charts-grid">
-              <div class="chart-panel">
-                <div class="chart-panel-head">
-                  <h3>الإنفاق مقابل المبيعات الشهرية</h3>
-                  <div class="chart-legend">
-                    <span class="legend-item"><span class="legend-swatch" style="background:var(--color-secondary)"></span>الإنفاق</span>
-                    <span class="legend-item"><span class="legend-swatch" style="background:var(--color-primary)"></span>المبيعات</span>
-                    <span class="legend-item"><span class="legend-swatch" style="background:var(--color-copper)"></span>ROAS</span>
+            <!-- Tab 1: Overview Charts -->
+            <div class="tab-panel is-active" id="tab-panel-overview">
+              <div class="charts-grid">
+                <div class="chart-panel">
+                  <div class="chart-panel-head">
+                    <h3>الإنفاق مقابل المبيعات الشهرية</h3>
+                    <div class="chart-legend">
+                      <span class="legend-item"><span class="legend-swatch" style="background:var(--color-secondary)"></span>الإنفاق</span>
+                      <span class="legend-item"><span class="legend-swatch" style="background:var(--color-primary)"></span>المبيعات</span>
+                      <span class="legend-item"><span class="legend-swatch" style="background:var(--color-copper)"></span>ROAS</span>
+                    </div>
+                  </div>
+                  <div class="chart-canvas-wrap">
+                    <canvas id="trend-chart-canvas"></canvas>
+                    <div class="chart-tooltip" id="trend-chart-tooltip"></div>
                   </div>
                 </div>
-                <div class="chart-canvas-wrap">
-                  <canvas id="trend-chart-canvas"></canvas>
-                  <div class="chart-tooltip" id="trend-chart-tooltip"></div>
-                </div>
-              </div>
 
-              <div class="chart-panel">
-                <div class="chart-panel-head">
-                  <h3>توزيع الإيرادات حسب المنصة</h3>
-                </div>
-                <div class="donut-split">
-                  <div class="donut-canvas-wrap">
-                    <canvas id="platform-chart-canvas"></canvas>
-                    <div class="chart-tooltip" id="platform-chart-tooltip"></div>
+                <div class="chart-panel">
+                  <div class="chart-panel-head">
+                    <h3>توزيع الإيرادات حسب المنصة</h3>
                   </div>
-                  <div class="donut-legend-list" id="platform-donut-legend"></div>
+                  <div class="donut-split">
+                    <div class="donut-canvas-wrap">
+                      <canvas id="platform-chart-canvas"></canvas>
+                      <div class="chart-tooltip" id="platform-chart-tooltip"></div>
+                    </div>
+                    <div class="donut-legend-list" id="platform-donut-legend"></div>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Tab 2: Sortable Ads Manager Table -->
-          <div class="tab-panel" id="tab-panel-table">
-            <div class="ads-table-wrap">
-              <table class="ads-manager-table">
-                <thead>
-                  <tr>
-                    <th>الحملة / المشروع</th>
-                    <th>الحالة</th>
-                    <th>المنصات</th>
-                    <th><button type="button" class="sort-th-btn" data-sort="spend">الإنفاق ↕</button></th>
-                    <th><button type="button" class="sort-th-btn" data-sort="revenue">المبيعات ↕</button></th>
-                    <th><button type="button" class="sort-th-btn" data-sort="ctr">CTR ↕</button></th>
-                    <th><button type="button" class="sort-th-btn" data-sort="cpa">CPA ↕</button></th>
-                    <th><button type="button" class="sort-th-btn is-sorted" data-sort="roas">ROAS ↕</button></th>
-                    <th>التفاصيل</th>
-                  </tr>
-                </thead>
-                <tbody id="ads-manager-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Tab 3: Funnel Breakdown & Ads Manager Snapshots -->
-          <div class="tab-panel" id="tab-panel-funnel">
-            <div class="funnel-panel">
-              <div class="chart-panel-head">
-                <h3>تحليل قمع التحويل للحملات المحددة</h3>
-                <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">Impressions → Clicks → Engaged → Conversions</span>
+            <!-- Tab 2: Sortable Ads Manager Table -->
+            <div class="tab-panel" id="tab-panel-table">
+              <div class="ads-table-wrap">
+                <table class="ads-manager-table">
+                  <thead>
+                    <tr>
+                      <th>الحملة / المشروع</th>
+                      <th>الحالة</th>
+                      <th>المنصات</th>
+                      <th><button type="button" class="sort-th-btn" data-sort="spend">الإنفاق ↕</button></th>
+                      <th><button type="button" class="sort-th-btn" data-sort="revenue">المبيعات ↕</button></th>
+                      <th><button type="button" class="sort-th-btn" data-sort="ctr">CTR ↕</button></th>
+                      <th><button type="button" class="sort-th-btn" data-sort="cpa">CPA ↕</button></th>
+                      <th><button type="button" class="sort-th-btn is-sorted" data-sort="roas">ROAS ↕</button></th>
+                      <th>التفاصيل</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ads-manager-tbody"></tbody>
+                </table>
               </div>
-              <div class="funnel-steps" id="dashboard-funnel-steps"></div>
             </div>
 
-            <div class="proof-grid" id="snapshots-grid"></div>
+            <!-- Tab 3: Funnel Breakdown & Ads Manager Snapshots -->
+            <div class="tab-panel" id="tab-panel-funnel">
+              <div class="funnel-panel">
+                <div class="chart-panel-head">
+                  <h3>تحليل قمع التحويل للحملات المحددة</h3>
+                  <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">Impressions → Clicks → Engaged → Conversions</span>
+                </div>
+                <div class="funnel-steps" id="dashboard-funnel-steps"></div>
+              </div>
+
+              <div class="proof-grid" id="snapshots-grid"></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- WP_PART: featured-cases -->
-    <section class="section" id="featured-cases">
+    <section class="section reveal-item" id="featured-cases">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index-tag"><span class="section-index-num">02</span><span>أبرز دراسات الحالة</span></span>
+            <span class="eyebrow-pill">02 • أبرز دراسات الحالة</span>
             <h2 class="section-title">نتائج حقيقية: مقارنة «قبل» و«بعد»</h2>
             <p class="section-subtitle">
-              أهم 3 مشاريع في السوق المصري بأرقامها الأصلية والمحوّلة، مع إمكانية فتح الأرشيف الكامل لـ 7 مشاريع.
+              أبرز 4 مشاريع في السوق المصري بتخطيط Bento غير متماثل وبأرقامها الأصلية والمحوّلة، مع إمكانية فتح الأرشيف الكامل.
             </p>
           </div>
-          <a href="portfolio.html" class="btn btn-primary">تصفح كل المشاريع (7) ←</a>
+          <a href="portfolio.html" class="btn btn-primary btn-lg">
+            <span>تصفح كل المشاريع</span>
+            <span class="btn-icon-circle" aria-hidden="true">←</span>
+          </a>
         </div>
 
-        <div class="cases-grid" id="featured-cases-grid"></div>
+        <div class="bento-cases-grid" id="featured-cases-grid"></div>
       </div>
     </section>
 
     <!-- WP_PART: creative-lab -->
-    <section class="section" id="creative-lab">
+    <section class="section reveal-item" id="creative-lab">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index-tag"><span class="section-index-num">03</span><span>مختبر الزوايا المصرية</span></span>
+            <span class="eyebrow-pill">03 • مختبر الزوايا المصرية</span>
             <h2 class="section-title">الجمل الافتتاحية (Hooks) الأعلى تحويلاً</h2>
             <p class="section-subtitle">
-              كيف نصيغ أول 3 ثوانٍ في الإعلان لرفع المشاهدة وتقليل الطلبات غير الجادة في مصر.
+              كيف نصيغ أول 3 ثوانٍ في الريلز والإعلانات لرفع المشاهدة وتقليل الطلبات غير الجادة في مصر.
             </p>
           </div>
         </div>
@@ -266,11 +324,11 @@
     </section>
 
     <!-- WP_PART: egypt-profit-simulator -->
-    <section class="section" id="profit-simulator">
+    <section class="section reveal-item" id="profit-simulator">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index-tag"><span class="section-index-num">04</span><span>حاسبة السوق المصري</span></span>
+            <span class="eyebrow-pill">04 • حاسبة السوق المصري</span>
             <h2 class="section-title">حاسبة نقطة التعادل وصافي الربح (بعد المرتجعات)</h2>
             <p class="section-subtitle">
               اضبط أرقام متجرك بالجنيه المصري واعرف أقصى تكلفة أوردر رابحة وصافي ربحك قبل بدء الحملات.
@@ -278,84 +336,86 @@
           </div>
         </div>
 
-        <div class="simulator-shell">
-          <div class="sim-sliders">
-            <div class="sim-control">
-              <div class="sim-control-head">
-                <label for="sim-aov">متوسط سعر الأوردر (ج.م)</label>
-                <span class="egp-val" id="sim-aov-val" style="color:var(--color-primary-bright);">750 ج.م</span>
+        <div class="bezel-shell">
+          <div class="bezel-core simulator-core">
+            <div class="sim-sliders">
+              <div class="sim-control">
+                <div class="sim-control-head">
+                  <label for="sim-aov">متوسط سعر الأوردر (ج.م)</label>
+                  <span class="egp-val" id="sim-aov-val" style="color:var(--color-primary-bright);">750 ج.م</span>
+                </div>
+                <input id="sim-aov" type="range" min="200" max="5000" step="50" value="750" />
               </div>
-              <input id="sim-aov" type="range" min="200" max="5000" step="50" value="750" />
-            </div>
 
-            <div class="sim-control">
-              <div class="sim-control-head">
-                <label for="sim-margin">هامش الربح قبل الإعلانات (%)</label>
-                <span class="num" id="sim-margin-val" style="color:var(--color-primary-bright);">40%</span>
+              <div class="sim-control">
+                <div class="sim-control-head">
+                  <label for="sim-margin">هامش الربح قبل الإعلانات (%)</label>
+                  <span class="num" id="sim-margin-val" style="color:var(--color-primary-bright);">40%</span>
+                </div>
+                <input id="sim-margin" type="range" min="15" max="75" step="1" value="40" />
               </div>
-              <input id="sim-margin" type="range" min="15" max="75" step="1" value="40" />
-            </div>
 
-            <div class="sim-control">
-              <div class="sim-control-head">
-                <label for="sim-cod">نسبة التسليم الفعلي (COD)</label>
-                <span class="num" id="sim-cod-val" style="color:var(--color-primary-bright);">82%</span>
+              <div class="sim-control">
+                <div class="sim-control-head">
+                  <label for="sim-cod">نسبة التسليم الفعلي (COD)</label>
+                  <span class="num" id="sim-cod-val" style="color:var(--color-primary-bright);">82%</span>
+                </div>
+                <input id="sim-cod" type="range" min="50" max="98" step="1" value="82" />
               </div>
-              <input id="sim-cod" type="range" min="50" max="98" step="1" value="82" />
-            </div>
 
-            <div class="sim-control">
-              <div class="sim-control-head">
-                <label for="sim-budget">الميزانية الإعلانية الشهرية (ج.م)</label>
-                <span class="egp-val" id="sim-budget-val" style="color:var(--color-copper);">50,000 ج.م</span>
+              <div class="sim-control">
+                <div class="sim-control-head">
+                  <label for="sim-budget">الميزانية الإعلانية الشهرية (ج.م)</label>
+                  <span class="egp-val" id="sim-budget-val" style="color:var(--color-copper);">50,000 ج.م</span>
+                </div>
+                <input id="sim-budget" type="range" min="10000" max="500000" step="5000" value="50000" />
               </div>
-              <input id="sim-budget" type="range" min="10000" max="500000" step="5000" value="50000" />
-            </div>
 
-            <div class="sim-control">
-              <div class="sim-control-head">
-                <label for="sim-target-roas">العائد المستهدف (ROAS)</label>
-                <span class="num" id="sim-target-roas-val" style="color:var(--color-primary-bright);">5.0x</span>
-              </div>
-              <input id="sim-target-roas" type="range" min="2.0" max="10.0" step="0.2" value="5.0" />
-            </div>
-          </div>
-
-          <div class="sim-results-grid">
-            <div class="sim-result-card">
-              <span class="mini-kpi-label">نقطة التعادل (Break-Even ROAS)</span>
-              <strong class="num" id="sim-res-breakeven" style="font-size:1.55rem;color:var(--color-copper);">--</strong>
-            </div>
-
-            <div class="sim-result-card">
-              <span class="mini-kpi-label">أقصى تكلفة أوردر (Max CPA)</span>
-              <strong class="egp-val" id="sim-res-maxcpa" style="font-size:1.55rem;color:var(--color-primary-bright);">--</strong>
-            </div>
-
-            <div class="sim-result-card">
-              <span class="mini-kpi-label">الأوردرات المُسلّمة شهرياً</span>
-              <strong class="egp-val" id="sim-res-orders" style="font-size:1.3rem;">--</strong>
-            </div>
-
-            <div class="sim-result-card">
-              <span class="mini-kpi-label">التحصيل الفعلي المتوقع</span>
-              <strong class="egp-val" id="sim-res-sales" style="font-size:1.3rem;">--</strong>
-            </div>
-
-            <div class="sim-health-bar-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;font-weight:800;">
-                <span>مؤشر أمان الربحية</span>
-                <span id="sim-health-status">--</span>
-              </div>
-              <div class="health-track">
-                <div class="health-marker" id="sim-health-marker" style="left:65%;"></div>
+              <div class="sim-control">
+                <div class="sim-control-head">
+                  <label for="sim-target-roas">العائد المستهدف (ROAS)</label>
+                  <span class="num" id="sim-target-roas-val" style="color:var(--color-primary-bright);">5.0x</span>
+                </div>
+                <input id="sim-target-roas" type="range" min="2.0" max="10.0" step="0.2" value="5.0" />
               </div>
             </div>
 
-            <div class="sim-result-card sim-result-card--highlight">
-              <span class="mini-kpi-label">صافي الربح الإعلاني الشهري المتوقع</span>
-              <strong class="egp-val" id="sim-res-netprofit" style="font-size:2rem;display:block;margin-bottom:0.65rem;">--</strong>
-              <button type="button" class="btn btn-primary btn-sm" id="sim-apply-to-contact">اعتمد الأرقام في طلب الاستشارة ↓</button>
+            <div class="sim-results-grid">
+              <div class="sim-result-card">
+                <span class="mini-kpi-label">نقطة التعادل (Break-Even ROAS)</span>
+                <strong class="num" id="sim-res-breakeven" style="font-size:1.55rem;color:var(--color-copper);">--</strong>
+              </div>
+
+              <div class="sim-result-card">
+                <span class="mini-kpi-label">أقصى تكلفة أوردر (Max CPA)</span>
+                <strong class="egp-val" id="sim-res-maxcpa" style="font-size:1.55rem;color:var(--color-primary-bright);">--</strong>
+              </div>
+
+              <div class="sim-result-card">
+                <span class="mini-kpi-label">الأوردرات المُسلّمة شهرياً</span>
+                <strong class="egp-val" id="sim-res-orders" style="font-size:1.3rem;">--</strong>
+              </div>
+
+              <div class="sim-result-card">
+                <span class="mini-kpi-label">التحصيل الفعلي المتوقع</span>
+                <strong class="egp-val" id="sim-res-sales" style="font-size:1.3rem;">--</strong>
+              </div>
+
+              <div class="sim-health-bar-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;font-weight:800;">
+                  <span>مؤشر أمان الربحية</span>
+                  <span id="sim-health-status">--</span>
+                </div>
+                <div class="health-track">
+                  <div class="health-marker" id="sim-health-marker" style="left:65%;"></div>
+                </div>
+              </div>
+
+              <div class="sim-result-card sim-result-card--highlight">
+                <span class="mini-kpi-label">صافي الربح الإعلاني الشهري المتوقع</span>
+                <strong class="egp-val" id="sim-res-netprofit" style="font-size:2rem;display:block;margin-bottom:0.65rem;">--</strong>
+                <button type="button" class="btn btn-primary btn-sm" id="sim-apply-to-contact">اعتمد الأرقام في طلب الاستشارة ↓</button>
+              </div>
             </div>
           </div>
         </div>
@@ -363,11 +423,11 @@
     </section>
 
     <!-- WP_PART: testimonials -->
-    <section class="section" id="testimonials">
+    <section class="section reveal-item" id="testimonials">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index-tag"><span class="section-index-num">05</span><span>آراء شركاء العمل</span></span>
+            <span class="eyebrow-pill">05 • آراء شركاء العمل</span>
             <h2 class="section-title">شهادات عملاء في السوق المصري</h2>
           </div>
         </div>
@@ -376,68 +436,73 @@
     </section>
 
     <!-- WP_PART: contact -->
-    <section class="section" id="contact">
+    <section class="section reveal-item" id="contact">
       <div class="container">
-        <div class="contact-box">
-          <div>
-            <span class="section-index-tag"><span class="section-index-num">06</span><span>بدء التعاون</span></span>
-            <h2 class="section-title">اطلب فحصاً لحسابك الإعلاني</h2>
-            <p class="section-subtitle">
-              اكتب تفاصيل نشاطك وميزانيتك الشهرية، وسيتم تجهيز رسالة واتساب مباشرة تحتوي على ملخص مشروعك للرد السريع.
-            </p>
-            <div class="contact-highlights">
-              <div class="contact-highlight">
-                <strong style="color:var(--color-primary-bright);">01</strong>
-                <div>
-                  <strong>تشخيص فوري لنزيف الميزانية ومرتجعات COD</strong>
-                  <div style="font-size:0.82rem;color:var(--text-secondary);">تحديد أسباب ارتفاع سعر الأوردر أو ضعف جودة العملاء.</div>
+        <div class="bezel-shell">
+          <div class="bezel-core contact-core">
+            <div>
+              <span class="eyebrow-pill">06 • بدء التعاون</span>
+              <h2 class="section-title">اطلب فحصاً لحسابك الإعلاني</h2>
+              <p class="section-subtitle">
+                اكتب تفاصيل نشاطك وميزانيتك الشهرية، وسيتم تجهيز رسالة واتساب مباشرة تحتوي على ملخص مشروعك للرد السريع.
+              </p>
+              <div class="contact-highlights">
+                <div class="contact-highlight">
+                  <strong class="num" style="color:var(--color-primary-bright);">01</strong>
+                  <div>
+                    <strong>تشخيص فوري لنزيف الميزانية ومرتجعات COD</strong>
+                    <div style="font-size:0.82rem;color:var(--text-secondary);">تحديد أسباب ارتفاع سعر الأوردر أو ضعف جودة العملاء.</div>
+                  </div>
                 </div>
-              </div>
-              <div class="contact-highlight">
-                <strong style="color:var(--color-primary-bright);">02</strong>
-                <div>
-                  <strong>تقارير واضحة بكل العملات</strong>
-                  <div style="font-size:0.82rem;color:var(--text-secondary);">عرض الأرقام الأصلية والتحويل التلقائي للجنيه المصري.</div>
+                <div class="contact-highlight">
+                  <strong class="num" style="color:var(--color-primary-bright);">02</strong>
+                  <div>
+                    <strong>تقارير واضحة بكل العملات</strong>
+                    <div style="font-size:0.82rem;color:var(--text-secondary);">عرض الأرقام الأصلية والتحويل التلقائي للجنيه المصري.</div>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <form class="contact-form" id="lead-contact-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="lead-name">الاسم</label>
+                  <input id="lead-name" name="name" type="text" required placeholder="مثال: كريم مصطفى" />
+                </div>
+                <div class="field">
+                  <label for="lead-phone">رقم الواتساب</label>
+                  <input id="lead-phone" name="phone" type="tel" required placeholder="010 XXXX XXXX" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="lead-niche">المجال أو رابط المتجر</label>
+                  <input id="lead-niche" name="business" type="text" required placeholder="متجر ملابس / عقارات / عيادة" />
+                </div>
+                <div class="field">
+                  <label for="lead-budget">الميزانية الشهرية</label>
+                  <select id="lead-budget" name="budget">
+                    <option value="25,000 - 50,000 ج.م">25,000 – 50,000 ج.م</option>
+                    <option value="50,000 - 150,000 ج.م">50,000 – 150,000 ج.م</option>
+                    <option value="أكثر من 150,000 ج.م">أكثر من 150,000 ج.م / حسابات دولارية</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="lead-goal">المطلوب تحقيقه</label>
+                <textarea id="lead-goal" name="goal" rows="2" placeholder="زيادة المبيعات وتقليل تكلفة الأوردر..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="justify-self:start;">
+                <span>تجهيز رسالة واتساب مباشرة</span>
+                <span class="btn-icon-circle" aria-hidden="true">←</span>
+              </button>
+              <div class="form-feedback" id="contact-form-feedback" role="status" aria-live="polite"></div>
+            </form>
           </div>
-
-          <form class="contact-form" id="lead-contact-form">
-            <div class="form-row">
-              <div class="field">
-                <label for="lead-name">الاسم</label>
-                <input id="lead-name" name="name" type="text" required placeholder="مثال: كريم مصطفى" />
-              </div>
-              <div class="field">
-                <label for="lead-phone">رقم الواتساب</label>
-                <input id="lead-phone" name="phone" type="tel" required placeholder="010 XXXX XXXX" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="lead-niche">المجال أو رابط المتجر</label>
-                <input id="lead-niche" name="business" type="text" required placeholder="متجر ملابس / عقارات / عيادة" />
-              </div>
-              <div class="field">
-                <label for="lead-budget">الميزانية الشهرية</label>
-                <select id="lead-budget" name="budget">
-                  <option value="25,000 - 50,000 ج.م">25,000 – 50,000 ج.م</option>
-                  <option value="50,000 - 150,000 ج.م">50,000 – 150,000 ج.م</option>
-                  <option value="أكثر من 150,000 ج.م">أكثر من 150,000 ج.م / حسابات دولارية</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="lead-goal">المطلوب تحقيقه</label>
-              <textarea id="lead-goal" name="goal" rows="2" placeholder="زيادة المبيعات وتقليل تكلفة الأوردر..."></textarea>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-lg">تجهيز رسالة واتساب مباشرة</button>
-            <div class="form-feedback" id="contact-form-feedback" role="status" aria-live="polite"></div>
-          </form>
         </div>
       </div>
     </section>

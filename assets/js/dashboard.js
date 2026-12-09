@@ -8,6 +8,7 @@ import {
   formatRoas,
 } from './data-adapter.js';
 import {
+  drawHeroDeckChart,
   drawPlatformChart,
   drawTrendChart,
 } from './charts.js';
@@ -31,6 +32,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
     sortDir: 'desc',
   };
 
+  const heroCanvas = document.getElementById('hero-deck-canvas');
   const trendCanvas = document.getElementById('trend-chart-canvas');
   const trendTooltip = document.getElementById('trend-chart-tooltip');
   const platformCanvas = document.getElementById('platform-chart-canvas');
@@ -76,13 +78,16 @@ export function initDashboard(siteData, getDisplayCurrency) {
     }));
   }
 
-  function redrawCharts(series, platformMap, totalCur) {
-    if (state.activeTab !== 'overview') return;
-    drawTrendChart(trendCanvas, trendTooltip, series, totalCur, currenciesMap);
-    drawPlatformChart(platformCanvas, platformLegend, platformTooltip, platformMap, totalCur, currenciesMap);
-  }
+  let latestPayload = null;
 
-  let latestChartPayload = null;
+  function redrawCharts(payload) {
+    if (!payload) return;
+    drawHeroDeckChart(heroCanvas, payload.allConverted);
+    if (state.activeTab === 'overview') {
+      drawTrendChart(trendCanvas, trendTooltip, payload.series, payload.totalCur, currenciesMap);
+      drawPlatformChart(platformCanvas, platformLegend, platformTooltip, payload.platformMap, payload.totalCur, currenciesMap);
+    }
+  }
 
   function render() {
     const displayMode = getDisplayCurrency();
@@ -96,6 +101,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
     });
 
     const series = convertSeries(rawSeries, totalCur);
+    const allConverted = convertSeries(campaigns.monthlySeries || [], totalCur);
 
     const totals = series.reduce(
       (acc, row) => {
@@ -114,6 +120,19 @@ export function initDashboard(siteData, getDisplayCurrency) {
     const cpc = totals.clicks > 0 ? totals.spend / totals.clicks : 0;
     const cpa = totals.conversions > 0 ? totals.spend / totals.conversions : 0;
     const cvr = totals.clicks > 0 ? (totals.conversions / totals.clicks) * 100 : 0;
+
+    // Update Hero Command Deck
+    const l6 = allConverted.slice(-6);
+    const l6Spend = l6.reduce((s, r) => s + r.convSpend, 0);
+    const l6Rev = l6.reduce((s, r) => s + r.convRevenue, 0);
+    const l6Roas = l6Spend > 0 ? l6Rev / l6Spend : 0;
+
+    const hSpend = document.getElementById('hero-live-spend');
+    const hRev = document.getElementById('hero-live-rev');
+    const hRoas = document.getElementById('hero-live-roas');
+    if (hSpend) hSpend.textContent = formatMoney(l6Spend, totalCur, currenciesMap);
+    if (hRev) hRev.textContent = formatMoney(l6Rev, totalCur, currenciesMap);
+    if (hRoas) hRoas.textContent = formatRoas(l6Roas);
 
     if (kpiGrid) {
       const kpis = [
@@ -242,8 +261,8 @@ export function initDashboard(siteData, getDisplayCurrency) {
       };
     });
 
-    latestChartPayload = { series, platformMap, totalCur };
-    requestAnimationFrame(() => redrawCharts(series, platformMap, totalCur));
+    latestPayload = { allConverted, series, platformMap, totalCur };
+    requestAnimationFrame(() => redrawCharts(latestPayload));
   }
 
   document.getElementById('platform-filter-select')?.addEventListener('change', (e) => {
@@ -286,23 +305,14 @@ export function initDashboard(siteData, getDisplayCurrency) {
     });
   });
 
-  // ResizeObserver + font load listener ensure charts never clip or distort
   if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(() => {
-      if (latestChartPayload) {
-        redrawCharts(latestChartPayload.series, latestChartPayload.platformMap, latestChartPayload.totalCur);
-      }
-    });
+    const ro = new ResizeObserver(() => redrawCharts(latestPayload));
+    if (heroCanvas?.parentElement) ro.observe(heroCanvas.parentElement);
     if (trendCanvas?.parentElement) ro.observe(trendCanvas.parentElement);
     if (platformCanvas?.parentElement) ro.observe(platformCanvas.parentElement);
   }
 
-  document.fonts?.ready?.then(() => {
-    if (latestChartPayload) {
-      redrawCharts(latestChartPayload.series, latestChartPayload.platformMap, latestChartPayload.totalCur);
-    }
-  });
-
+  document.fonts?.ready?.then(() => redrawCharts(latestPayload));
   window.addEventListener('currencychange', render);
   window.addEventListener('themechange', render);
 

@@ -12,7 +12,7 @@ function parseNumericValue(str = '') {
   return cleaned ? Number(cleaned[0]) : 0;
 }
 
-function renderCaseCard(item, displayMode, currenciesMap) {
+function renderCaseCard(item, displayMode, currenciesMap, spanClass = '') {
   const origCur = item.currency || 'EGP';
   const platforms = (item.platformLabels || []).join(' + ');
 
@@ -30,55 +30,57 @@ function renderCaseCard(item, displayMode, currenciesMap) {
     : '';
 
   return `
-    <article class="case-card spotlight-card" data-case-id="${escapeHtml(item.id)}">
-      <div class="case-top">
-        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
-          <span class="badge badge-niche">${escapeHtml(item.nicheLabel)}</span>
-          ${origBadge}
+    <article class="bezel-shell bezel-shell--interactive ${spanClass}" data-case-id="${escapeHtml(item.id)}">
+      <div class="bezel-core case-core">
+        <div class="case-top">
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <span class="badge badge-niche">${escapeHtml(item.nicheLabel)}</span>
+            ${origBadge}
+          </div>
+          <span class="badge badge-roas num" data-role="roas-badge">${formatRoas(item.roas)} ROAS</span>
         </div>
-        <span class="badge badge-roas num" data-role="roas-badge">${formatRoas(item.roas)} ROAS</span>
-      </div>
 
-      <h3 class="case-title">${escapeHtml(item.title)}</h3>
-      <p class="case-summary">${escapeHtml(item.summary)}</p>
+        <h3 class="case-title">${escapeHtml(item.title)}</h3>
+        <p class="case-summary">${escapeHtml(item.summary)}</p>
 
-      <div class="xray-switch" role="group" aria-label="مقارنة قبل وبعد">
-        <button type="button" class="xray-btn is-active" data-xray="${escapeHtml(item.id)}" data-mode="after">بعد التحسين</button>
-        <button type="button" class="xray-btn" data-xray="${escapeHtml(item.id)}" data-mode="before">قبل الاستلام</button>
-      </div>
-
-      <div class="case-metrics-grid" data-metrics-box="${escapeHtml(item.id)}">
-        <div class="case-metric">
-          <span>الإنفاق</span>
-          <strong class="egp-val" data-m="spend"
-            data-after="${escapeHtml(spendAfter.primary)}"
-            data-before="${escapeHtml(spendBefore.primary)}">${spendAfter.primary}</strong>
+        <div class="xray-switch" role="group" aria-label="مقارنة قبل وبعد">
+          <button type="button" class="xray-btn is-active" data-xray="${escapeHtml(item.id)}" data-mode="after">بعد التحسين</button>
+          <button type="button" class="xray-btn" data-xray="${escapeHtml(item.id)}" data-mode="before">قبل الاستلام</button>
         </div>
-        <div class="case-metric">
-          <span>المبيعات</span>
-          <strong class="egp-val" data-m="rev"
-            data-after="${escapeHtml(revAfter.primary)}"
-            data-before="${escapeHtml(revBefore.primary)}">${revAfter.primary}</strong>
-        </div>
-        <div class="case-metric">
-          <span>CPA</span>
-          <strong class="egp-val" data-m="cpa"
-            data-after="${escapeHtml(cpaAfter.primary)}"
-            data-before="${escapeHtml(cpaBefore.primary)}">${cpaAfter.primary}</strong>
-        </div>
-      </div>
 
-      ${spendAfter.secondary ? `<div class="original-price-note">${escapeHtml(spendAfter.secondary)} • المبيعات ${escapeHtml(revAfter.secondary)}</div>` : ''}
+        <div class="case-metrics-grid" data-metrics-box="${escapeHtml(item.id)}">
+          <div class="case-metric">
+            <span>الإنفاق</span>
+            <strong class="egp-val" data-m="spend"
+              data-after="${escapeHtml(spendAfter.primary)}"
+              data-before="${escapeHtml(spendBefore.primary)}">${spendAfter.primary}</strong>
+          </div>
+          <div class="case-metric">
+            <span>المبيعات</span>
+            <strong class="egp-val" data-m="rev"
+              data-after="${escapeHtml(revAfter.primary)}"
+              data-before="${escapeHtml(revBefore.primary)}">${revAfter.primary}</strong>
+          </div>
+          <div class="case-metric">
+            <span>CPA</span>
+            <strong class="egp-val" data-m="cpa"
+              data-after="${escapeHtml(cpaAfter.primary)}"
+              data-before="${escapeHtml(cpaBefore.primary)}">${cpaAfter.primary}</strong>
+          </div>
+        </div>
 
-      <div class="case-footer">
-        <span class="ltr-val" style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(platforms)}</span>
-        <div style="display:flex;gap:0.45rem;">
-          <button class="btn btn-secondary btn-sm" type="button" data-open-drawer="${escapeHtml(item.id)}">
-            فحص X-Ray
-          </button>
-          <a class="btn btn-primary btn-sm" href="case-study.html?id=${encodeURIComponent(item.id)}">
-            التفاصيل ←
-          </a>
+        ${spendAfter.secondary ? `<div class="original-price-note">${escapeHtml(spendAfter.secondary)} • المبيعات ${escapeHtml(revAfter.secondary)}</div>` : ''}
+
+        <div class="case-footer">
+          <span class="ltr-val" style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(platforms)}</span>
+          <div style="display:flex;gap:0.45rem;">
+            <button class="btn btn-secondary btn-sm" type="button" data-open-drawer="${escapeHtml(item.id)}">
+              فحص X-Ray
+            </button>
+            <a class="btn btn-primary btn-sm" href="case-study.html?id=${encodeURIComponent(item.id)}">
+              التفاصيل ←
+            </a>
+          </div>
         </div>
       </div>
     </article>
@@ -91,7 +93,7 @@ function bindXRaySwitches(cases) {
     if (!btn) return;
     const id = btn.dataset.xray;
     const mode = btn.dataset.mode;
-    const card = btn.closest('.case-card');
+    const card = btn.closest('[data-case-id]');
     if (!card) return;
 
     card.querySelectorAll('[data-xray]').forEach((b) => {
@@ -228,12 +230,15 @@ export function initFeaturedCases(siteData, getDisplayCurrency) {
   if (!grid) return;
   const currenciesMap = siteData.config?.currency?.currencies || {};
   const cases = siteData.campaigns?.caseStudies || [];
-  // Keep clean 3-card flagship row on home page; full archive on portfolio.html
-  const featured = cases.filter((c) => c.featured).slice(0, 3);
+  // Asymmetrical Bento Grid: 7 + 5 top row, 6 + 6 bottom row
+  const featured = cases.filter((c) => c.featured).slice(0, 4);
+  const spans = ['bento-span-7', 'bento-span-5', 'bento-span-6', 'bento-span-6'];
 
   const render = () => {
     const displayMode = getDisplayCurrency();
-    grid.innerHTML = featured.map((c) => renderCaseCard(c, displayMode, currenciesMap)).join('');
+    grid.innerHTML = featured
+      .map((c, idx) => renderCaseCard(c, displayMode, currenciesMap, spans[idx] || 'bento-span-6'))
+      .join('');
   };
 
   bindXRaySwitches(cases);
@@ -294,11 +299,11 @@ export function initPortfolioArchive(siteData, getDisplayCurrency) {
     }
 
     if (!filtered.length) {
-      grid.innerHTML = `<div class="detail-card" style="grid-column:1/-1;text-align:center;">لا توجد مشاريع مطابقة لخيارات البحث الحالية.</div>`;
+      grid.innerHTML = `<div class="detail-card bento-span-7" style="grid-column:1/-1;text-align:center;">لا توجد مشاريع مطابقة لخيارات البحث الحالية.</div>`;
       return;
     }
 
-    grid.innerHTML = filtered.map((c) => renderCaseCard(c, displayMode, currenciesMap)).join('');
+    grid.innerHTML = filtered.map((c) => renderCaseCard(c, displayMode, currenciesMap, 'bento-span-6')).join('');
   }
 
   [searchInput, platformSelect, nicheSelect, sortSelect].forEach((el) => {
@@ -356,29 +361,31 @@ export function initSingleCaseStudy(siteData, getDisplayCurrency) {
       .join('');
 
     root.innerHTML = `
-      <div class="case-hero-card">
-        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
-          <span class="badge badge-niche">${escapeHtml(item.nicheLabel)}</span>
-          <span class="badge badge-platform ltr-val">${escapeHtml((item.platformLabels || []).join(' • '))}</span>
-          <span class="badge badge-currency ltr-val">العملة الأصلية: ${escapeHtml(origCur)}</span>
-          <span class="badge badge-roas num">${formatRoas(item.roas)} ROAS</span>
-        </div>
-        <h1 class="section-title" style="margin-bottom:0.5rem;">${escapeHtml(item.title)}</h1>
-        <p class="section-subtitle" style="margin-bottom:1.5rem;">${escapeHtml(item.clientType)}</p>
+      <div class="bezel-shell" style="margin-bottom:1.5rem;">
+        <div class="case-hero-card" style="margin-bottom:0;">
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <span class="badge badge-niche">${escapeHtml(item.nicheLabel)}</span>
+            <span class="badge badge-platform ltr-val">${escapeHtml((item.platformLabels || []).join(' • '))}</span>
+            <span class="badge badge-currency ltr-val">العملة الأصلية: ${escapeHtml(origCur)}</span>
+            <span class="badge badge-roas num">${formatRoas(item.roas)} ROAS</span>
+          </div>
+          <h1 class="section-title" style="margin-bottom:0.5rem;">${escapeHtml(item.title)}</h1>
+          <p class="section-subtitle" style="margin-bottom:1.5rem;">${escapeHtml(item.clientType)}</p>
 
-        <div class="kpi-grid" style="margin-bottom:0;">
-          <div class="kpi-card">
-            <span class="kpi-title">الإنفاق</span>
-            <strong class="kpi-number egp-val">${spendDual.primary}</strong>
-            ${spendDual.secondary ? `<span class="kpi-sub" style="color:var(--color-copper)">${spendDual.secondary}</span>` : ''}
+          <div class="kpi-grid" style="margin-bottom:0;">
+            <div class="kpi-card">
+              <span class="kpi-title">الإنفاق</span>
+              <strong class="kpi-number egp-val">${spendDual.primary}</strong>
+              ${spendDual.secondary ? `<span class="kpi-sub" style="color:var(--color-copper)">${spendDual.secondary}</span>` : ''}
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-title">المبيعات</span>
+              <strong class="kpi-number egp-val">${revDual.primary}</strong>
+              ${revDual.secondary ? `<span class="kpi-sub" style="color:var(--color-copper)">${revDual.secondary}</span>` : ''}
+            </div>
+            <div class="kpi-card"><span class="kpi-title">العائد ROAS</span><strong class="kpi-number num" style="color:var(--color-primary-bright)">${formatRoas(item.roas)}</strong></div>
+            <div class="kpi-card"><span class="kpi-title">تكلفة التحويل CPA</span><strong class="kpi-number egp-val">${cpaDual.primary}</strong><span class="kpi-sub">CPC ${cpcDual.primary}</span></div>
           </div>
-          <div class="kpi-card">
-            <span class="kpi-title">المبيعات</span>
-            <strong class="kpi-number egp-val">${revDual.primary}</strong>
-            ${revDual.secondary ? `<span class="kpi-sub" style="color:var(--color-copper)">${revDual.secondary}</span>` : ''}
-          </div>
-          <div class="kpi-card"><span class="kpi-title">العائد ROAS</span><strong class="kpi-number num" style="color:var(--color-primary-bright)">${formatRoas(item.roas)}</strong></div>
-          <div class="kpi-card"><span class="kpi-title">تكلفة التحويل CPA</span><strong class="kpi-number egp-val">${cpaDual.primary}</strong><span class="kpi-sub">CPC ${cpcDual.primary}</span></div>
         </div>
       </div>
 
