@@ -2,7 +2,6 @@ import {
   convertAmount,
   escapeHtml,
   formatDualMoney,
-  formatMoney,
   loadSiteData,
 } from './data-adapter.js';
 import { initDashboard } from './dashboard.js';
@@ -14,7 +13,7 @@ import {
 import { initProfitSimulator } from './simulator.js';
 
 function initTheme(defaultTheme = 'dark') {
-  const saved = localStorage.getItem('ayman_portfolio_theme_v6');
+  const saved = localStorage.getItem('ayman_portfolio_theme_v8');
   const initial = saved || defaultTheme;
   const apply = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -28,7 +27,7 @@ function initTheme(defaultTheme = 'dark') {
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('ayman_portfolio_theme_v6', next);
+    localStorage.setItem('ayman_portfolio_theme_v8', next);
     apply(next);
   });
 }
@@ -74,7 +73,6 @@ function initNavigation() {
     }
   });
 
-  // Scroll-Spy for active section highlight
   const sectionLinks = [...navLinks.querySelectorAll('a[href^="#"]')];
   if (sectionLinks.length && 'IntersectionObserver' in window) {
     const map = new Map(
@@ -97,16 +95,6 @@ function initNavigation() {
   }
 }
 
-function initSpotlightTracking() {
-  document.addEventListener('mousemove', (e) => {
-    const card = e.target.closest('.spotlight-card');
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-  });
-}
-
 function initCairoClock() {
   const el = document.getElementById('owner-cairo-time');
   if (!el) return;
@@ -125,26 +113,6 @@ function initCairoClock() {
   };
   update();
   setInterval(update, 30000);
-}
-
-function initScrollReveal() {
-  const targets = document.querySelectorAll('[data-reveal]');
-  if (!targets.length || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 },
-  );
-  targets.forEach((el) => observer.observe(el));
 }
 
 function populateBrandAndFooter(siteData) {
@@ -280,7 +248,7 @@ function renderHomeSections(siteData, getDisplayCurrency) {
     creativeGrid.innerHTML = (profile?.creativeLab || [])
       .map(
         (item) => `
-        <article class="creative-card spotlight-card">
+        <article class="creative-card">
           <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
             <span class="badge badge-platform ltr-val">${escapeHtml(item.platform)}</span>
             <span class="badge badge-roas">${escapeHtml(item.result)}</span>
@@ -295,7 +263,7 @@ function renderHomeSections(siteData, getDisplayCurrency) {
             </div>
             <div class="hero-live-cell">
               <span class="mini-kpi-label">Hold Rate</span>
-              <strong class="num" style="color:var(--color-secondary)">${escapeHtml(item.holdRate)}</strong>
+              <strong class="num" style="color:var(--text-primary)">${escapeHtml(item.holdRate)}</strong>
             </div>
           </div>
         </article>`,
@@ -308,7 +276,7 @@ function renderHomeSections(siteData, getDisplayCurrency) {
     testGrid.innerHTML = (testimonials?.testimonials || [])
       .map(
         (t) => `
-        <blockquote class="testimonial-card spotlight-card" style="margin:0;">
+        <blockquote class="testimonial-card" style="margin:0;">
           <p style="margin:0;font-size:0.93rem;">"${escapeHtml(t.quote)}"</p>
           <footer class="testimonial-meta">
             <div>
@@ -348,8 +316,6 @@ function renderHomeSections(siteData, getDisplayCurrency) {
 
 async function bootstrap() {
   initNavigation();
-  initScrollReveal();
-  initSpotlightTracking();
   initCairoClock();
 
   try {

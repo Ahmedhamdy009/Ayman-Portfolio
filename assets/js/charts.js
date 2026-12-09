@@ -1,7 +1,7 @@
 /**
- * High-DPI Financial Canvas Charts v6
- * - Clean centered Donut with HTML Legend (never clips!)
- * - Smart mobile X-axis label thinning in Trend Chart
+ * High-DPI Financial Canvas Charts v8
+ * - Crisp centered Donut with 2x2 HTML Legend below (never squeezes/clips!)
+ * - Automatic mobile X-axis label thinning in Trend Chart
  */
 
 import { escapeHtml, formatMoney } from './data-adapter.js';
@@ -10,18 +10,18 @@ function getThemeColors() {
   const styles = getComputedStyle(document.documentElement);
   return {
     primary: styles.getPropertyValue('--color-primary').trim() || '#10b981',
-    primaryBright: styles.getPropertyValue('--color-primary-bright').trim() || '#34d399',
-    secondary: styles.getPropertyValue('--color-secondary').trim() || '#3b82f6',
-    copper: styles.getPropertyValue('--color-copper').trim() || '#f59e0b',
-    text: styles.getPropertyValue('--text-primary').trim() || '#f8fafc',
-    muted: styles.getPropertyValue('--text-muted').trim() || '#707d94',
+    secondary: styles.getPropertyValue('--color-secondary').trim() || '#64748b',
+    copper: styles.getPropertyValue('--color-copper').trim() || '#e5a93c',
+    text: styles.getPropertyValue('--text-primary').trim() || '#f1f5f9',
+    muted: styles.getPropertyValue('--text-muted').trim() || '#677389',
     grid: styles.getPropertyValue('--border-subtle').trim() || 'rgba(255,255,255,0.08)',
   };
 }
 
-function setupCanvas(canvas, minW = 180, minH = 150) {
+function setupCanvas(canvas, minW = 160, minH = 150) {
   if (!canvas || !canvas.parentElement) return null;
   const rect = canvas.parentElement.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return null;
   const width = Math.max(minW, Math.floor(rect.width));
   const height = Math.max(minH, Math.floor(rect.height));
   const dpr = window.devicePixelRatio || 1;
@@ -78,7 +78,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
 
   const groupW = plotW / series.length;
   const barW = Math.min(18, Math.max(4, groupW * 0.25));
-  const labelStep = groupW < 38 ? 2 : 1;
+  const labelStep = groupW < 42 ? 2 : 1;
   const hitZones = [];
 
   series.forEach((d, idx) => {
@@ -163,7 +163,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
 }
 
 export function drawPlatformChart(canvas, legendEl, tooltipEl, platformTotals, displayCurrency, currenciesMap) {
-  const setup = setupCanvas(canvas, 175, 175);
+  const setup = setupCanvas(canvas, 160, 160);
   if (!setup) return;
   const { ctx, width, height } = setup;
   const colors = getThemeColors();
@@ -181,15 +181,15 @@ export function drawPlatformChart(canvas, legendEl, tooltipEl, platformTotals, d
   }
 
   const palette = {
-    meta: '#3b82f6',
-    tiktok: '#06b6d4',
-    google: '#10b981',
-    snapchat: '#f59e0b',
+    meta: '#10b981',
+    tiktok: '#3b82f6',
+    google: '#64748b',
+    snapchat: '#e5a93c',
   };
 
   const cx = width / 2;
   const cy = height / 2;
-  const outerR = Math.min(width, height) * 0.44;
+  const outerR = Math.min(width, height) * 0.45;
   const innerR = outerR * 0.64;
 
   let startAngle = -Math.PI / 2;
@@ -224,7 +224,7 @@ export function drawPlatformChart(canvas, legendEl, tooltipEl, platformTotals, d
         const color = palette[item.platform] || colors.secondary;
         return `
           <div class="donut-legend-row">
-            <span style="display:inline-flex;align-items:center;gap:0.45rem;font-weight:800;">
+            <span style="display:inline-flex;align-items:center;gap:0.4rem;font-weight:800;">
               <span class="legend-swatch" style="background:${color}"></span>
               <span class="ltr-val">${escapeHtml(item.label)}</span>
             </span>

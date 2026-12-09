@@ -19,28 +19,6 @@ const PLATFORM_NAMES = {
   snapchat: 'Snapchat Ads',
 };
 
-function buildSparklineSvg(values = [], strokeColor = 'var(--color-primary-bright)') {
-  if (!values.length) return '';
-  const ptsSource = values.length === 1 ? [values[0], values[0]] : values;
-  const min = Math.min(...ptsSource);
-  const max = Math.max(...ptsSource);
-  const range = max - min || 1;
-  const w = 68;
-  const h = 22;
-
-  const coords = ptsSource.map((v, i) => {
-    const x = (i / (ptsSource.length - 1)) * w;
-    const y = h - 3 - ((v - min) / range) * (h - 6);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  });
-
-  return `
-    <svg class="kpi-spark-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-      <polyline fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}" />
-    </svg>
-  `;
-}
-
 export function initDashboard(siteData, getDisplayCurrency) {
   const { campaigns, config } = siteData;
   const currenciesMap = config?.currency?.currencies || {};
@@ -98,6 +76,14 @@ export function initDashboard(siteData, getDisplayCurrency) {
     }));
   }
 
+  function redrawCharts(series, platformMap, totalCur) {
+    if (state.activeTab !== 'overview') return;
+    drawTrendChart(trendCanvas, trendTooltip, series, totalCur, currenciesMap);
+    drawPlatformChart(platformCanvas, platformLegend, platformTooltip, platformMap, totalCur, currenciesMap);
+  }
+
+  let latestChartPayload = null;
+
   function render() {
     const displayMode = getDisplayCurrency();
     const totalCur = resolveTotalCurrency(displayMode);
@@ -129,71 +115,37 @@ export function initDashboard(siteData, getDisplayCurrency) {
     const cpa = totals.conversions > 0 ? totals.spend / totals.conversions : 0;
     const cvr = totals.clicks > 0 ? (totals.conversions / totals.clicks) * 100 : 0;
 
-    // Hero Live Telemetry Widget (Last 6 months)
-    const allConverted = convertSeries(campaigns.monthlySeries || [], totalCur);
-    const l6 = allConverted.slice(-6);
-    const l6Spend = l6.reduce((s, r) => s + r.convSpend, 0);
-    const l6Rev = l6.reduce((s, r) => s + r.convRevenue, 0);
-    const l6Roas = l6Spend > 0 ? l6Rev / l6Spend : 0;
-
-    const hSpend = document.getElementById('hero-live-spend');
-    const hRev = document.getElementById('hero-live-rev');
-    const hRoas = document.getElementById('hero-live-roas');
-    if (hSpend) hSpend.textContent = formatMoney(l6Spend, totalCur, currenciesMap);
-    if (hRev) hRev.textContent = formatMoney(l6Rev, totalCur, currenciesMap);
-    if (hRoas) hRoas.textContent = formatRoas(l6Roas);
-
-    // 4 Clean High-Signal KPI Cards
     if (kpiGrid) {
-      const spendSpark = series.map((s) => s.convSpend);
-      const revSpark = series.map((s) => s.convRevenue);
-      const roasSpark = series.map((s) => (s.convSpend > 0 ? s.convRevenue / s.convSpend : 0));
-      const cpaSpark = series.map((s) => (s.conversions > 0 ? s.convSpend / s.conversions : 0));
-
       const kpis = [
         {
           label: 'الإنفاق الموحد',
           value: formatMoney(totals.spend, totalCur, currenciesMap),
-          chip: currenciesMap[totalCur]?.code || totalCur,
-          sub: `${series.length} فترات نشطة`,
-          spark: buildSparklineSvg(spendSpark, 'var(--color-secondary)'),
+          sub: `${series.length} فترات • ${currenciesMap[totalCur]?.code || totalCur}`,
         },
         {
           label: 'المبيعات المحققة',
           value: formatMoney(totals.revenue, totalCur, currenciesMap),
-          chip: `${formatCompactNumber(totals.conversions)} تحويل`,
-          sub: `CVR ${formatPercent(cvr)}`,
-          spark: buildSparklineSvg(revSpark, 'var(--color-primary-bright)'),
+          sub: `${formatCompactNumber(totals.conversions)} تحويل مؤكد`,
         },
         {
           label: 'العائد الإجمالي (ROAS)',
           value: formatRoas(roas),
-          chip: 'Blended',
           sub: `CTR ${formatPercent(ctr)}`,
-          spark: buildSparklineSvg(roasSpark, 'var(--color-copper)'),
         },
         {
           label: 'تكلفة النتيجة (CPA)',
           value: formatMoney(cpa, totalCur, currenciesMap, 1),
-          chip: 'محسّن',
           sub: `CPC ${formatMoney(cpc, totalCur, currenciesMap, 2)}`,
-          spark: buildSparklineSvg(cpaSpark, 'var(--color-primary-bright)'),
         },
       ];
 
       kpiGrid.innerHTML = kpis
         .map(
           (k) => `
-          <div class="kpi-card spotlight-card">
-            <div class="kpi-head-row">
-              <span class="kpi-title">${k.label}</span>
-              <span class="kpi-delta-chip">${k.chip}</span>
-            </div>
+          <div class="kpi-card">
+            <span class="kpi-title">${k.label}</span>
             <strong class="kpi-number egp-val">${k.value}</strong>
-            <div class="kpi-spark-row">
-              <span class="kpi-sub">${k.sub}</span>
-              ${k.spark}
-            </div>
+            <span class="kpi-sub">${k.sub}</span>
           </div>`,
         )
         .join('');
@@ -272,7 +224,6 @@ export function initDashboard(siteData, getDisplayCurrency) {
         .join('');
     }
 
-    // Activate selected tab panel
     Object.entries(tabPanels).forEach(([key, panel]) => {
       panel?.classList.toggle('is-active', key === state.activeTab);
     });
@@ -291,21 +242,12 @@ export function initDashboard(siteData, getDisplayCurrency) {
       };
     });
 
-    if (state.activeTab === 'overview') {
-      requestAnimationFrame(() => {
-        drawTrendChart(trendCanvas, trendTooltip, series, totalCur, currenciesMap);
-        drawPlatformChart(platformCanvas, platformLegend, platformTooltip, platformMap, totalCur, currenciesMap);
-      });
-    }
+    latestChartPayload = { series, platformMap, totalCur };
+    requestAnimationFrame(() => redrawCharts(series, platformMap, totalCur));
   }
 
-  document.getElementById('platform-filter-pills')?.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-platform]');
-    if (!btn) return;
-    state.platform = btn.dataset.platform;
-    document.querySelectorAll('#platform-filter-pills .platform-pill-btn').forEach((el) => {
-      el.classList.toggle('is-active', el === btn);
-    });
+  document.getElementById('platform-filter-select')?.addEventListener('change', (e) => {
+    state.platform = e.target.value;
     render();
   });
 
@@ -344,9 +286,25 @@ export function initDashboard(siteData, getDisplayCurrency) {
     });
   });
 
+  // ResizeObserver + font load listener ensure charts never clip or distort
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => {
+      if (latestChartPayload) {
+        redrawCharts(latestChartPayload.series, latestChartPayload.platformMap, latestChartPayload.totalCur);
+      }
+    });
+    if (trendCanvas?.parentElement) ro.observe(trendCanvas.parentElement);
+    if (platformCanvas?.parentElement) ro.observe(platformCanvas.parentElement);
+  }
+
+  document.fonts?.ready?.then(() => {
+    if (latestChartPayload) {
+      redrawCharts(latestChartPayload.series, latestChartPayload.platformMap, latestChartPayload.totalCur);
+    }
+  });
+
   window.addEventListener('currencychange', render);
   window.addEventListener('themechange', render);
-  window.addEventListener('resize', render);
 
   render();
 }
