@@ -1,5 +1,6 @@
 /**
  * Egyptian Market Break-Even ROAS & COD Profit Simulator + Live Health Gauge
+ * Connected directly to Contact Form for instant consultation pre-fill
  */
 
 import { formatMoney } from './data-adapter.js';
@@ -10,10 +11,12 @@ export function initProfitSimulator(siteData) {
   const codEl = document.getElementById('sim-cod');
   const budgetEl = document.getElementById('sim-budget');
   const roasEl = document.getElementById('sim-target-roas');
+  const applyBtn = document.getElementById('sim-apply-to-contact');
 
   if (!priceEl || !marginEl || !codEl || !budgetEl || !roasEl) return;
 
   const currenciesMap = siteData.config?.currency?.currencies || {};
+  let latestSummary = '';
 
   function compute() {
     const aov = Number(priceEl.value);
@@ -45,9 +48,8 @@ export function initProfitSimulator(siteData) {
 
     const netEl = document.getElementById('sim-res-netprofit');
     netEl.textContent = formatMoney(netProfit, 'EGP', currenciesMap);
-    netEl.style.color = netProfit >= 0 ? 'var(--color-primary)' : 'var(--color-danger)';
+    netEl.style.color = netProfit >= 0 ? 'var(--color-primary-bright)' : 'var(--color-danger)';
 
-    // Update ROAS Health Gauge Marker
     const ratio = breakEvenRoas > 0 ? targetRoas / breakEvenRoas : 1;
     const markerPct = Math.min(96, Math.max(4, ((ratio - 0.5) / 1.5) * 100));
     const marker = document.getElementById('sim-health-marker');
@@ -62,14 +64,32 @@ export function initProfitSimulator(siteData) {
         healthLabel.style.color = 'var(--color-copper)';
       } else {
         healthLabel.textContent = 'منطقة نمو ربحي آمن للتوسع في الميزانية';
-        healthLabel.style.color = 'var(--color-primary)';
+        healthLabel.style.color = 'var(--color-primary-bright)';
       }
     }
+
+    latestSummary = `تقدير الحاسبة: متوسط سعر الأوردر ${aov} ج.م، هامش الربح ${marginPct}%، نسبة التسليم ${deliveryPct}%، الميزانية ${budget.toLocaleString('en-US')} ج.م، العائد المستهدف ${targetRoas.toFixed(1)}x (صافي ربح متوقع ${formatMoney(netProfit, 'EGP', currenciesMap)}).`;
   }
 
   [priceEl, marginEl, codEl, budgetEl, roasEl].forEach((input) => {
     input.addEventListener('input', compute);
   });
+
+  if (applyBtn) {
+    applyBtn.addEventListener('click', () => {
+      const goalField = document.getElementById('lead-goal');
+      const budgetSelect = document.getElementById('lead-budget');
+      const budgetVal = Number(budgetEl.value);
+      if (budgetSelect) {
+        if (budgetVal <= 50000) budgetSelect.selectedIndex = 0;
+        else if (budgetVal <= 150000) budgetSelect.selectedIndex = 1;
+        else budgetSelect.selectedIndex = 2;
+      }
+      if (goalField) goalField.value = latestSummary;
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('lead-name')?.focus();
+    });
+  }
 
   compute();
 }

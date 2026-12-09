@@ -1,6 +1,5 @@
 /* ==========================================================================
-   Design Tokens v5 - Dark Executive Fintech & Media Buying Flagship
-   Deep Midnight Obsidian + Luminous Glass Borders + Emerald/Sapphire/Gold
+   Design Tokens v6 - Precision Contrast for Both Dark Executive & Light Pro
    ========================================================================== */
 
 :root {
@@ -8,26 +7,24 @@
   --font-en: "Space Grotesk", "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 
-  /* Dark Executive Default (Rich Depth & Authority) */
   --bg-page: #06080d;
   --bg-elevated: #0c101a;
   --bg-card: #111726;
   --bg-card-2: #161e31;
-  --bg-card-hover: #192238;
-  --bg-glass: rgba(11, 15, 25, 0.78);
+  --bg-card-hover: #1a243b;
+  --bg-glass: rgba(11, 15, 25, 0.84);
   --bg-input: #090d16;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --border-top-sheen: rgba(255, 255, 255, 0.24);
+  --border-top-sheen: rgba(255, 255, 255, 0.22);
   --border-accent: rgba(16, 185, 129, 0.45);
 
   --text-primary: #f8fafc;
   --text-secondary: #a8b3c7;
-  --text-muted: #6c788e;
+  --text-muted: #707d94;
   --text-on-primary: #032219;
 
-  /* Signature Performance Accents */
   --color-primary: #10b981;
   --color-primary-bright: #34d399;
   --color-primary-hover: #059669;
@@ -57,49 +54,49 @@
 
   --container-max: 1280px;
   --nav-height: 76px;
-  --section-py: clamp(3rem, 5.5vw, 5.25rem);
+  --section-py: clamp(2.8rem, 5vw, 4.75rem);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-fast: 170ms var(--ease-out);
-  --transition-base: 300ms var(--ease-out);
+  --transition-base: 280ms var(--ease-out);
 }
 
 [data-theme="light"] {
-  --bg-page: #f3f5f9;
-  --bg-elevated: #ffffff;
+  --bg-page: #eff3f8;
+  --bg-elevated: #e6ecf4;
   --bg-card: #ffffff;
-  --bg-card-2: #f8fafc;
+  --bg-card-2: #f9fbfd;
   --bg-card-hover: #f1f5f9;
-  --bg-glass: rgba(255, 255, 255, 0.86);
-  --bg-input: #eef2f7;
+  --bg-glass: rgba(255, 255, 255, 0.9);
+  --bg-input: #f4f7fb;
 
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.16);
-  --border-top-sheen: rgba(255, 255, 255, 0.9);
-  --border-accent: rgba(5, 150, 105, 0.45);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --border-top-sheen: rgba(15, 23, 42, 0.14);
+  --border-accent: rgba(4, 120, 87, 0.45);
 
   --text-primary: #0b1220;
-  --text-secondary: #475569;
+  --text-secondary: #3f4b5e;
   --text-muted: #64748b;
   --text-on-primary: #ffffff;
 
-  --color-primary: #059669;
-  --color-primary-bright: #10b981;
-  --color-primary-hover: #047857;
-  --color-primary-soft: rgba(5, 150, 105, 0.1);
-  --color-primary-glow: rgba(5, 150, 105, 0.2);
+  --color-primary: #047857;
+  --color-primary-bright: #047857;
+  --color-primary-hover: #065f46;
+  --color-primary-soft: rgba(4, 120, 87, 0.1);
+  --color-primary-glow: rgba(4, 120, 87, 0.18);
 
-  --color-secondary: #2563eb;
-  --color-secondary-soft: rgba(37, 99, 235, 0.1);
+  --color-secondary: #1d4ed8;
+  --color-secondary-soft: rgba(29, 78, 216, 0.1);
 
-  --color-copper: #d97706;
-  --color-copper-soft: rgba(217, 119, 6, 0.1);
+  --color-copper: #b45309;
+  --color-copper-soft: rgba(180, 83, 9, 0.1);
 
-  --color-danger: #e11d48;
-  --color-danger-soft: rgba(225, 29, 72, 0.1);
+  --color-danger: #be123c;
+  --color-danger-soft: rgba(190, 18, 60, 0.1);
 
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 14px 36px -6px rgba(15, 23, 42, 0.09);
-  --shadow-lg: 0 28px 64px -10px rgba(15, 23, 42, 0.14);
-  --shadow-glow: 0 0 36px rgba(5, 150, 105, 0.12);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 14px 34px -6px rgba(15, 23, 42, 0.1);
+  --shadow-lg: 0 24px 56px -10px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 0 28px rgba(4, 120, 87, 0.12);
 }

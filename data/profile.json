@@ -6,9 +6,9 @@
     "primaryCta": "افتح لوحة النتائج",
     "secondaryCta": "احجز فحص لحسابك",
     "trustMetrics": [
-      { "value": "34M+ ج.م", "label": "ميزانيات إعلانية مُدارة في مصر" },
-      { "value": "5.1x", "label": "متوسط العائد بعد المرتجعات" },
-      { "value": "42+", "label": "متجر وبراند وشركة مصرية" }
+      { "type": "money", "amount": 34000000, "currency": "EGP", "suffix": "+", "label": "ميزانيات مُدارة في مصر (5 سنوات)" },
+      { "type": "text", "value": "5.1x", "label": "متوسط العائد بعد المرتجعات" },
+      { "type": "text", "value": "42+", "label": "متجر وبراند وشركة مصرية" }
     ]
   },
   "creativeLab": [

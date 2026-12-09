@@ -25,7 +25,7 @@ function buildSparklineSvg(values = [], strokeColor = 'var(--color-primary-brigh
   const min = Math.min(...ptsSource);
   const max = Math.max(...ptsSource);
   const range = max - min || 1;
-  const w = 64;
+  const w = 60;
   const h = 20;
 
   const coords = ptsSource.map((v, i) => {
@@ -47,21 +47,43 @@ export function initDashboard(siteData, getDisplayCurrency) {
   const state = {
     platform: 'all',
     niche: 'all',
+    period: 'all',
     viewMode: 'charts',
+    sortKey: 'roas',
+    sortDir: 'desc',
   };
 
   const trendCanvas = document.getElementById('trend-chart-canvas');
   const trendTooltip = document.getElementById('trend-chart-tooltip');
   const platformCanvas = document.getElementById('platform-chart-canvas');
+  const platformLegend = document.getElementById('platform-donut-legend');
   const platformTooltip = document.getElementById('platform-chart-tooltip');
   const kpiGrid = document.getElementById('dashboard-kpi-grid');
   const funnelContainer = document.getElementById('dashboard-funnel-steps');
   const chartsViewEl = document.getElementById('dashboard-charts-view');
   const tableViewEl = document.getElementById('dashboard-table-view');
   const tableBodyEl = document.getElementById('ads-manager-tbody');
+  const usdRateInput = document.getElementById('live-usd-rate');
+
+  if (usdRateInput && currenciesMap.USD) {
+    usdRateInput.value = currenciesMap.USD.rateToEgp;
+    usdRateInput.addEventListener('input', () => {
+      const val = Number(usdRateInput.value);
+      if (val >= 10 && val <= 200) {
+        currenciesMap.USD.rateToEgp = val;
+        window.dispatchEvent(new CustomEvent('currencychange', { detail: { currency: getDisplayCurrency() } }));
+      }
+    });
+  }
 
   function resolveTotalCurrency(mode) {
     return mode === 'ORIGINAL' ? (config?.currency?.primary || 'EGP') : mode;
+  }
+
+  function applyPeriodSlice(rows) {
+    if (state.period === 'last6') return rows.slice(-6);
+    if (state.period === 'q4') return rows.slice(-3);
+    return rows;
   }
 
   function convertSeries(rows, targetCur) {
@@ -76,7 +98,8 @@ export function initDashboard(siteData, getDisplayCurrency) {
     const displayMode = getDisplayCurrency();
     const totalCur = resolveTotalCurrency(displayMode);
 
-    const rawSeries = (campaigns.monthlySeries || []).filter((item) => {
+    const periodRows = applyPeriodSlice(campaigns.monthlySeries || []);
+    const rawSeries = periodRows.filter((item) => {
       const matchPlatform = state.platform === 'all' || item.platform === state.platform;
       const matchNiche = state.niche === 'all' || item.niche === state.niche;
       return matchPlatform && matchNiche;
@@ -102,7 +125,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
     const cpa = totals.conversions > 0 ? totals.spend / totals.conversions : 0;
     const cvr = totals.clicks > 0 ? (totals.conversions / totals.clicks) * 100 : 0;
 
-    // Update Hero Live Telemetry Widget
+    // Update Hero Live Telemetry Widget (Always last 6 months)
     const allConverted = convertSeries(campaigns.monthlySeries || [], totalCur);
     const l6 = allConverted.slice(-6);
     const l6Spend = l6.reduce((s, r) => s + r.convSpend, 0);
@@ -212,11 +235,21 @@ export function initDashboard(siteData, getDisplayCurrency) {
     }
 
     if (tableBodyEl) {
-      const matchedCases = (campaigns.caseStudies || []).filter((c) => {
-        const matchPlat = state.platform === 'all' || (c.platforms || []).includes(state.platform);
-        const matchNiche = state.niche === 'all' || c.niche === state.niche;
-        return matchPlat && matchNiche;
-      });
+      const matchedCases = (campaigns.caseStudies || [])
+        .filter((c) => {
+          const matchPlat = state.platform === 'all' || (c.platforms || []).includes(state.platform);
+          const matchNiche = state.niche === 'all' || c.niche === state.niche;
+          return matchPlat && matchNiche;
+        })
+        .sort((a, b) => {
+          const factor = state.sortDir === 'asc' ? 1 : -1;
+          if (state.sortKey === 'roas' || state.sortKey === 'ctr') {
+            return (a[state.sortKey] - b[state.sortKey]) * factor;
+          }
+          const va = convertAmount(a[state.sortKey], a.currency || 'EGP', totalCur, currenciesMap);
+          const vb = convertAmount(b[state.sortKey], b.currency || 'EGP', totalCur, currenciesMap);
+          return (va - vb) * factor;
+        });
 
       tableBodyEl.innerHTML = matchedCases
         .map((c) => {
@@ -226,7 +259,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
           const cpaDual = formatDualMoney(c.cpa, origCur, displayMode, currenciesMap, 1);
 
           return `
-            <tr data-open-drawer="${escapeHtml(c.id)}" title="اضغط لفتح الفحص التفصيلي للحملة">
+            <tr data-open-drawer="${escapeHtml(c.id)}">
               <td>
                 <div style="font-weight:800;">${escapeHtml(c.title)}</div>
                 <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(c.clientType)}</div>
@@ -244,6 +277,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
               <td class="num">${c.ctr}%</td>
               <td class="egp-val">${cpaDual.primary}</td>
               <td><span class="badge badge-roas num">${formatRoas(c.roas)}</span></td>
+              <td><button type="button" class="btn btn-secondary btn-sm" data-open-drawer="${escapeHtml(c.id)}">فحص</button></td>
             </tr>`;
         })
         .join('');
@@ -255,7 +289,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
     }
 
     const nicheMatched = convertSeries(
-      (campaigns.monthlySeries || []).filter((item) => state.niche === 'all' || item.niche === state.niche),
+      periodRows.filter((item) => state.niche === 'all' || item.niche === state.niche),
       totalCur,
     );
     const platformMap = Object.keys(PLATFORM_NAMES).map((key) => {
@@ -270,7 +304,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
 
     if (state.viewMode === 'charts') {
       drawTrendChart(trendCanvas, trendTooltip, series, totalCur, currenciesMap);
-      drawPlatformChart(platformCanvas, platformTooltip, platformMap, totalCur, currenciesMap);
+      drawPlatformChart(platformCanvas, platformLegend, platformTooltip, platformMap, totalCur, currenciesMap);
     }
   }
 
@@ -289,6 +323,11 @@ export function initDashboard(siteData, getDisplayCurrency) {
     render();
   });
 
+  document.getElementById('period-filter-select')?.addEventListener('change', (e) => {
+    state.period = e.target.value;
+    render();
+  });
+
   document.getElementById('dashboard-view-switch')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-view]');
     if (!btn) return;
@@ -297,6 +336,21 @@ export function initDashboard(siteData, getDisplayCurrency) {
       el.classList.toggle('is-active', el === btn);
     });
     render();
+  });
+
+  document.querySelectorAll('.sort-th-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.sort;
+      if (state.sortKey === key) {
+        state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+      } else {
+        state.sortKey = key;
+        state.sortDir = 'desc';
+      }
+      document.querySelectorAll('.sort-th-btn').forEach((b) => b.classList.remove('is-sorted'));
+      btn.classList.add('is-sorted');
+      render();
+    });
   });
 
   window.addEventListener('currencychange', render);

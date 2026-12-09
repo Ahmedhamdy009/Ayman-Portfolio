@@ -55,7 +55,7 @@
   </header>
 
   <main id="main-content">
-    <!-- WP_PART: hero (Multi-Layer Bento + Owner Portrait + Live Telemetry) -->
+    <!-- WP_PART: hero (Balanced Bento + Owner Portrait + Live Telemetry) -->
     <section class="hero">
       <div class="container hero-bento">
         <div class="hero-main-panel spotlight-card" data-reveal>
@@ -77,6 +77,13 @@
             <div class="hero-cta-group">
               <a href="#analytics-dashboard" class="btn btn-primary btn-lg" id="hero-primary-cta">افتح لوحة النتائج</a>
               <a href="#contact" class="btn btn-secondary btn-lg" id="hero-secondary-cta">احجز فحص لحسابك</a>
+            </div>
+
+            <div class="hero-platforms-bar" aria-label="منصات إدارة الحملات">
+              <span class="hero-plat-chip ltr-val">Meta Partner • CAPI</span>
+              <span class="hero-plat-chip ltr-val">TikTok Spark Ads</span>
+              <span class="hero-plat-chip ltr-val">Google Search &amp; PMax</span>
+              <span class="hero-plat-chip ltr-val">Snapchat Egypt</span>
             </div>
           </div>
 
@@ -103,22 +110,22 @@
           </aside>
 
           <div class="hero-live-widget spotlight-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;">
-              <strong style="color:var(--text-secondary);">أداء آخر 6 أشهر في مصر (محول تلقائياً)</strong>
-              <span class="badge badge-roas">Live Data</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;">
+              <strong style="color:var(--text-secondary);">حجم الشغل الموثق (آخر 6 أشهر)</strong>
+              <span class="badge badge-roas">Live Ledger</span>
             </div>
             <div class="hero-live-row">
               <div class="hero-live-cell">
                 <span class="mini-kpi-label">الإنفاق</span>
-                <strong class="egp-val" id="hero-live-spend" style="font-size:0.95rem;">--</strong>
+                <strong class="egp-val" id="hero-live-spend" style="font-size:0.92rem;">--</strong>
               </div>
               <div class="hero-live-cell">
                 <span class="mini-kpi-label">المبيعات</span>
-                <strong class="egp-val" id="hero-live-rev" style="font-size:0.95rem;color:var(--color-primary-bright);">--</strong>
+                <strong class="egp-val" id="hero-live-rev" style="font-size:0.92rem;color:var(--color-primary-bright);">--</strong>
               </div>
               <div class="hero-live-cell">
                 <span class="mini-kpi-label">العائد</span>
-                <strong class="num" id="hero-live-roas" style="font-size:0.95rem;color:var(--color-copper);">--</strong>
+                <strong class="num" id="hero-live-roas" style="font-size:0.92rem;color:var(--color-copper);">--</strong>
               </div>
             </div>
           </div>
@@ -131,10 +138,10 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <div>
-            <span class="section-index-tag"><span class="section-index-num">01</span><span>ملخص الشغل الفعلي</span></span>
+            <span class="section-index-tag"><span class="section-index-num">01</span><span>ملخص الشغل الفعلي (محفظة 12 شهراً)</span></span>
             <h2 class="section-title">غرفة تحليل الحملات ومؤشرات الأداء</h2>
             <p class="section-subtitle">
-              بدّل بين الرسوم البيانية وجدول مدير الإعلانات الفعلي، وصفِّ البيانات حسب المنصة والقطاع والعملة.
+              تحكّم في الفترة الزمنية وسعر صرف الدولار مباشرة، وبدّل بين الرسوم البيانية وجدول مدير الإعلانات القابل للفرز.
             </p>
           </div>
         </div>
@@ -164,17 +171,32 @@
 
               <label class="sr-only" for="niche-filter-select">تصفية حسب القطاع</label>
               <select class="filter-select" id="niche-filter-select">
-                <option value="all">جميع القطاعات في مصر</option>
+                <option value="all">كل القطاعات في مصر</option>
                 <option value="ecommerce">تجارة إلكترونية (COD)</option>
                 <option value="leadgen">عقارات وتوليد عملاء</option>
                 <option value="saas">أنظمة وبرمجيات SaaS</option>
                 <option value="local">عيادات وخدمات محلية</option>
               </select>
+
+              <label class="sr-only" for="period-filter-select">الفترة الزمنية</label>
+              <select class="filter-select" id="period-filter-select">
+                <option value="all">السنة كاملة (12 شهر)</option>
+                <option value="last6">آخر 6 أشهر</option>
+                <option value="q4">الربع الأخير Q4</option>
+              </select>
             </div>
 
-            <div class="view-mode-switch" id="dashboard-view-switch" role="group" aria-label="طريقة العرض">
-              <button type="button" class="view-mode-btn is-active" data-view="charts">الرسوم البيانية</button>
-              <button type="button" class="view-mode-btn" data-view="table">جدول مدير الإعلانات</button>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+              <div class="fx-inline-editor" title="عدّل سعر صرف الدولار لإعادة حساب جميع الأرقام بالجنيه فوراً">
+                <label for="live-usd-rate">سعر الدولار:</label>
+                <input id="live-usd-rate" type="number" min="10" max="200" step="0.5" value="50" />
+                <span>ج.م</span>
+              </div>
+
+              <div class="view-mode-switch" id="dashboard-view-switch" role="group" aria-label="طريقة العرض">
+                <button type="button" class="view-mode-btn is-active" data-view="charts">الرسوم البيانية</button>
+                <button type="button" class="view-mode-btn" data-view="table">جدول مدير الإعلانات</button>
+              </div>
             </div>
           </div>
 
@@ -200,9 +222,12 @@
               <div class="chart-panel-head">
                 <h3>توزيع الإيرادات حسب المنصة</h3>
               </div>
-              <div class="chart-canvas-wrap">
-                <canvas id="platform-chart-canvas"></canvas>
-                <div class="chart-tooltip" id="platform-chart-tooltip"></div>
+              <div class="donut-split">
+                <div class="donut-canvas-wrap">
+                  <canvas id="platform-chart-canvas"></canvas>
+                  <div class="chart-tooltip" id="platform-chart-tooltip"></div>
+                </div>
+                <div class="donut-legend-list" id="platform-donut-legend"></div>
               </div>
             </div>
           </div>
@@ -211,14 +236,15 @@
             <table class="ads-manager-table">
               <thead>
                 <tr>
-                  <th>الحملة / المشروع (اضغط للفحص)</th>
+                  <th>الحملة / المشروع</th>
                   <th>الحالة</th>
                   <th>المنصات</th>
-                  <th>الإنفاق</th>
-                  <th>المبيعات</th>
-                  <th>CTR</th>
-                  <th>CPA</th>
-                  <th>ROAS</th>
+                  <th><button type="button" class="sort-th-btn" data-sort="spend">الإنفاق ↕</button></th>
+                  <th><button type="button" class="sort-th-btn" data-sort="revenue">المبيعات ↕</button></th>
+                  <th><button type="button" class="sort-th-btn" data-sort="ctr">CTR ↕</button></th>
+                  <th><button type="button" class="sort-th-btn" data-sort="cpa">CPA ↕</button></th>
+                  <th><button type="button" class="sort-th-btn is-sorted" data-sort="roas">ROAS ↕</button></th>
+                  <th>التفاصيل</th>
                 </tr>
               </thead>
               <tbody id="ads-manager-tbody"></tbody>
@@ -359,7 +385,8 @@
 
             <div class="sim-result-card sim-result-card--highlight">
               <span class="mini-kpi-label">صافي الربح الإعلاني الشهري المتوقع</span>
-              <strong class="egp-val" id="sim-res-netprofit" style="font-size:2rem;">--</strong>
+              <strong class="egp-val" id="sim-res-netprofit" style="font-size:2rem;display:block;margin-bottom:0.65rem;">--</strong>
+              <button type="button" class="btn btn-primary btn-sm" id="sim-apply-to-contact">اعتمد الأرقام في طلب الاستشارة ↓</button>
             </div>
           </div>
         </div>
@@ -460,7 +487,7 @@
   <nav class="floating-dock" aria-label="شريط الوصول السريع">
     <a href="#analytics-dashboard" class="dock-item">الأرقام</a>
     <a href="#featured-cases" class="dock-item">المشاريع</a>
-    <a href="#creative-lab" class="dock-item">الإعلانات</a>
+    <a href="#creative-lab" class="dock-item dock-item--hide-sm">الإعلانات</a>
     <a href="#profit-simulator" class="dock-item">الحاسبة</a>
     <a href="#contact" class="dock-item dock-item--cta">تواصل للشغل</a>
   </nav>

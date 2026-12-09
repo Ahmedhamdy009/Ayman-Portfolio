@@ -21,39 +21,42 @@
   ],
   "snapshots": [
     {
-      "platform": "Meta Ads Manager (EGP)",
+      "platform": "Meta Ads Manager",
       "accountName": "حساب براند الستريت وير — القاهرة",
       "period": "آخر 30 يوماً",
+      "currency": "EGP",
       "rows": [
-        { "label": "Amount Spent", "value": "185,000 ج.م" },
-        { "label": "Purchases Value", "value": "1,073,000 ج.م" },
-        { "label": "Purchase ROAS", "value": "5.80x" },
-        { "label": "Cost per Purchase", "value": "98 ج.م" },
-        { "label": "COD Delivery Rate", "value": "86%" }
+        { "label": "Amount Spent", "amount": 185000 },
+        { "label": "Purchases Value", "amount": 1073000 },
+        { "label": "Purchase ROAS", "text": "5.80x" },
+        { "label": "Cost per Purchase", "amount": 98 },
+        { "label": "COD Delivery Rate", "text": "86%" }
       ]
     },
     {
-      "platform": "TikTok Ads Manager (EGP)",
+      "platform": "TikTok Ads Manager",
       "accountName": "حساب براند العناية بالبشرة — مصر",
       "period": "آخر 30 يوماً",
+      "currency": "EGP",
       "rows": [
-        { "label": "Total Cost", "value": "112,000 ج.م" },
-        { "label": "Payment Value", "value": "548,800 ج.م" },
-        { "label": "ROAS", "value": "4.90x" },
-        { "label": "Cost / Order", "value": "46 ج.م" },
-        { "label": "CTR", "value": "3.90%" }
+        { "label": "Total Cost", "amount": 112000 },
+        { "label": "Payment Value", "amount": 548800 },
+        { "label": "ROAS", "text": "4.90x" },
+        { "label": "Cost / Order", "amount": 46 },
+        { "label": "CTR", "text": "3.90%" }
       ]
     },
     {
-      "platform": "Google + Meta (USD → EGP)",
+      "platform": "Google + Meta (USD Account)",
       "accountName": "حملة عقارات التجمع الخامس",
       "period": "آخر 30 يوماً",
+      "currency": "USD",
       "rows": [
-        { "label": "Original Spend", "value": "$1,800 (90,000 ج.م)" },
-        { "label": "Qualified Leads", "value": "486 عميل" },
-        { "label": "Cost / Lead", "value": "$3.70 (185 ج.م)" },
-        { "label": "Search CTR", "value": "4.10%" },
-        { "label": "Estimated ROAS", "value": "5.50x" }
+        { "label": "Account Spend", "amount": 1800 },
+        { "label": "Qualified Leads", "text": "486 عميل" },
+        { "label": "Cost / Lead", "amount": 3.7, "decimals": 2 },
+        { "label": "Search CTR", "text": "4.10%" },
+        { "label": "Estimated ROAS", "text": "5.50x" }
       ]
     }
   ]

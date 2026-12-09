@@ -1,4 +1,10 @@
-import { escapeHtml, loadSiteData } from './data-adapter.js';
+import {
+  convertAmount,
+  escapeHtml,
+  formatDualMoney,
+  formatMoney,
+  loadSiteData,
+} from './data-adapter.js';
 import { initDashboard } from './dashboard.js';
 import {
   initFeaturedCases,
@@ -8,7 +14,7 @@ import {
 import { initProfitSimulator } from './simulator.js';
 
 function initTheme(defaultTheme = 'dark') {
-  const saved = localStorage.getItem('ayman_portfolio_theme_v5');
+  const saved = localStorage.getItem('ayman_portfolio_theme_v6');
   const initial = saved || defaultTheme;
   const apply = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -22,7 +28,7 @@ function initTheme(defaultTheme = 'dark') {
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('ayman_portfolio_theme_v5', next);
+    localStorage.setItem('ayman_portfolio_theme_v6', next);
     apply(next);
   });
 }
@@ -147,7 +153,81 @@ function populateBrandAndFooter(siteData) {
   }
 }
 
-function renderHomeSections(siteData) {
+function formatCompactMoney(amount, currencyCode, currenciesMap) {
+  const meta = currenciesMap?.[currencyCode] || { symbol: currencyCode, position: 'after' };
+  let txt = '';
+  if (amount >= 1_000_000) txt = `${(amount / 1_000_000).toFixed(1)}M`;
+  else if (amount >= 1_000) txt = `${Math.round(amount / 1_000)}K`;
+  else txt = Math.round(amount).toLocaleString('en-US');
+  return meta.position === 'before' ? `${meta.symbol}${txt}` : `${txt} ${meta.symbol}`;
+}
+
+function renderDynamicCurrencyText(siteData, getDisplayCurrency) {
+  const { config, profile, testimonials } = siteData;
+  const currenciesMap = config?.currency?.currencies || {};
+  const displayMode = getDisplayCurrency();
+  const targetCur = displayMode === 'ORIGINAL' ? (config?.currency?.primary || 'EGP') : displayMode;
+
+  const trustRow = document.getElementById('hero-trust-row');
+  if (trustRow) {
+    trustRow.innerHTML = (profile?.hero?.trustMetrics || [])
+      .map((item) => {
+        let displayVal = item.value || '';
+        if (item.type === 'money') {
+          const converted = convertAmount(item.amount, item.currency || 'EGP', targetCur, currenciesMap);
+          displayVal = `${formatCompactMoney(converted, targetCur, currenciesMap)}${item.suffix || ''}`;
+        }
+        return `
+          <div class="hero-metric-item">
+            <strong class="egp-val">${escapeHtml(displayVal)}</strong>
+            <span>${escapeHtml(item.label)}</span>
+          </div>`;
+      })
+      .join('');
+  }
+
+  const snapGrid = document.getElementById('snapshots-grid');
+  if (snapGrid) {
+    snapGrid.innerHTML = (testimonials?.snapshots || [])
+      .map((snap) => {
+        const snapCur = snap.currency || 'EGP';
+        return `
+        <div class="proof-card">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.45rem;">
+            <strong class="ltr-val" style="color:var(--text-primary);">${escapeHtml(snap.platform)}</strong>
+            <span>${escapeHtml(snap.period)}</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.6rem;">${escapeHtml(snap.accountName)}</div>
+          <table class="proof-table">
+            <tbody>
+              ${(snap.rows || [])
+                .map((r) => {
+                  let valStr = r.text || '';
+                  let subStr = '';
+                  if (typeof r.amount === 'number') {
+                    const dual = formatDualMoney(r.amount, snapCur, displayMode, currenciesMap, r.decimals || 0);
+                    valStr = dual.primary;
+                    subStr = dual.secondary ? ` (${dual.secondary})` : '';
+                  }
+                  return `
+                    <tr>
+                      <td class="ltr-val" style="color:var(--text-secondary);">${escapeHtml(r.label)}</td>
+                      <td class="egp-val" style="color:var(--color-primary-bright);">
+                        ${escapeHtml(valStr)}
+                        ${subStr ? `<span style="font-size:0.7rem;color:var(--color-copper);font-weight:700;">${escapeHtml(subStr)}</span>` : ''}
+                      </td>
+                    </tr>`;
+                })
+                .join('')}
+            </tbody>
+          </table>
+        </div>`;
+      })
+      .join('');
+  }
+}
+
+function renderHomeSections(siteData, getDisplayCurrency) {
   const { config, profile, testimonials } = siteData;
   const setText = (id, val) => {
     const el = document.getElementById(id);
@@ -173,20 +253,6 @@ function renderHomeSections(siteData) {
   setText('owner-card-exp', owner.experience);
   setText('owner-card-spec', owner.specialty);
 
-  const trustRow = document.getElementById('hero-trust-row');
-  if (trustRow) {
-    trustRow.innerHTML = (hero.trustMetrics || [])
-      .map(
-        (item) => `
-        <div class="hero-metric-item">
-          <strong class="egp-val">${escapeHtml(item.value)}</strong>
-          <span>${escapeHtml(item.label)}</span>
-        </div>`,
-      )
-      .join('');
-  }
-
-  // Creative Lab
   const creativeGrid = document.getElementById('creative-lab-grid');
   if (creativeGrid) {
     creativeGrid.innerHTML = (profile?.creativeLab || [])
@@ -215,7 +281,6 @@ function renderHomeSections(siteData) {
       .join('');
   }
 
-  // Testimonials & Snapshots
   const testGrid = document.getElementById('testimonials-grid');
   if (testGrid) {
     testGrid.innerHTML = (testimonials?.testimonials || [])
@@ -235,36 +300,9 @@ function renderHomeSections(siteData) {
       .join('');
   }
 
-  const snapGrid = document.getElementById('snapshots-grid');
-  if (snapGrid) {
-    snapGrid.innerHTML = (testimonials?.snapshots || [])
-      .map(
-        (snap) => `
-        <div class="proof-card">
-          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-bottom:0.45rem;">
-            <strong class="ltr-val" style="color:var(--text-primary);">${escapeHtml(snap.platform)}</strong>
-            <span>${escapeHtml(snap.period)}</span>
-          </div>
-          <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.6rem;">${escapeHtml(snap.accountName)}</div>
-          <table class="proof-table">
-            <tbody>
-              ${(snap.rows || [])
-                .map(
-                  (r) => `
-                  <tr>
-                    <td class="ltr-val" style="color:var(--text-secondary);">${escapeHtml(r.label)}</td>
-                    <td class="egp-val" style="color:var(--color-primary-bright);">${escapeHtml(r.value)}</td>
-                  </tr>`,
-                )
-                .join('')}
-            </tbody>
-          </table>
-        </div>`,
-      )
-      .join('');
-  }
+  renderDynamicCurrencyText(siteData, getDisplayCurrency);
+  window.addEventListener('currencychange', () => renderDynamicCurrencyText(siteData, getDisplayCurrency));
 
-  // Contact Form
   const form = document.getElementById('lead-contact-form');
   const feedback = document.getElementById('contact-form-feedback');
   if (form && feedback) {
@@ -300,7 +338,7 @@ async function bootstrap() {
 
     const page = document.body.dataset.page;
     if (page === 'home') {
-      renderHomeSections(siteData);
+      renderHomeSections(siteData, getDisplayCurrency);
       initDashboard(siteData, getDisplayCurrency);
       initFeaturedCases(siteData, getDisplayCurrency);
       initProfitSimulator(siteData);
