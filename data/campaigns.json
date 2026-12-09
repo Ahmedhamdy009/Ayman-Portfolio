@@ -1,0 +1,357 @@
+{
+  "lastUpdated": "2026-12-01",
+  "aggregateSummary": {
+    "totalSpend": 1850000,
+    "totalRevenue": 8510000,
+    "avgRoas": 4.6,
+    "completedCampaigns": 64
+  },
+  "monthlySeries": [
+    { "month": "يناير", "platform": "meta", "niche": "ecommerce", "spend": 24000, "revenue": 103200, "clicks": 46800, "impressions": 1560000, "conversions": 1290 },
+    { "month": "فبراير", "platform": "meta", "niche": "ecommerce", "spend": 28500, "revenue": 128250, "clicks": 57000, "impressions": 1780000, "conversions": 1580 },
+    { "month": "مارس", "platform": "tiktok", "niche": "ecommerce", "spend": 22000, "revenue": 94600, "clicks": 55000, "impressions": 2200000, "conversions": 1240 },
+    { "month": "أبريل", "platform": "google", "niche": "leadgen", "spend": 19500, "revenue": 89700, "clicks": 29250, "impressions": 710000, "conversions": 975 },
+    { "month": "مايو", "platform": "meta", "niche": "ecommerce", "spend": 34000, "revenue": 163200, "clicks": 71400, "impressions": 2100000, "conversions": 1980 },
+    { "month": "يونيو", "platform": "snapchat", "niche": "ecommerce", "spend": 26000, "revenue": 111800, "clicks": 59800, "impressions": 2390000, "conversions": 1350 },
+    { "month": "يوليو", "platform": "tiktok", "niche": "ecommerce", "spend": 31000, "revenue": 148800, "clicks": 80600, "impressions": 2980000, "conversions": 1820 },
+    { "month": "أغسطس", "platform": "google", "niche": "saas", "spend": 21000, "revenue": 100800, "clicks": 33600, "impressions": 840000, "conversions": 1050 },
+    { "month": "سبتمبر", "platform": "meta", "niche": "leadgen", "spend": 27000, "revenue": 132300, "clicks": 51300, "impressions": 1620000, "conversions": 1610 },
+    { "month": "أكتوبر", "platform": "meta", "niche": "ecommerce", "spend": 39500, "revenue": 201450, "clicks": 86900, "impressions": 2480000, "conversions": 2380 },
+    { "month": "نوفمبر", "platform": "tiktok", "niche": "ecommerce", "spend": 47500, "revenue": 247000, "clicks": 123500, "impressions": 4100000, "conversions": 2960 },
+    { "month": "ديسمبر", "platform": "snapchat", "niche": "local", "spend": 29000, "revenue": 136300, "clicks": 66700, "impressions": 2450000, "conversions": 1690 }
+  ],
+  "caseStudies": [
+    {
+      "id": "gulf-fashion-scale",
+      "featured": true,
+      "title": "توسيع متجر أزياء خليجي من 15 ألف إلى 92 ألف دولار شهرياً",
+      "clientType": "متجر إلكتروني — أزياء نسائية (السعودية والإمارات)",
+      "niche": "ecommerce",
+      "nicheLabel": "تجارة إلكترونية",
+      "objective": "sales",
+      "objectiveLabel": "زيادة المبيعات",
+      "platforms": ["meta", "snapchat"],
+      "platformLabels": ["Meta Ads", "Snapchat Ads"],
+      "duration": "4 أشهر",
+      "budgetTier": "high",
+      "spend": 68400,
+      "revenue": 369360,
+      "roas": 5.4,
+      "ctr": 3.45,
+      "cpc": 0.42,
+      "cpa": 11.8,
+      "conversions": 5796,
+      "impressions": 4720000,
+      "summary": "إعادة بناء قمع المبيعات وإصلاح تتبع CAPI وتحسين خطافات الفيديو لرفع العائد من 2.1x إلى 5.4x مع مضاعفة الميزانية.",
+      "challenge": "كان المتجر يعاني من تشتت الميزانية في حملات واسعة بدون استبعاد للمشترين، وضعف دقة بيكسل Meta بنسبة 40% بعد تحديثات iOS، مما رفع تكلفة الطلب الواحد إلى 26.5 دولار.",
+      "strategy": "قمنا بتثبيت Meta Conversion API مباشرة عبر الخادم، وتقسيم الهيكل إلى 70% حملة توعية باختبار إبداعي مستمر (UGC + Dynamic Product Ads) و30% إعادة استهداف ديناميكية بسلات مخصصة.",
+      "creativeInsights": [
+        "اختبار 18 فيديو قصير بأول 3 ثوانٍ تركز على المقاسات وجودة القماش",
+        "إطلاق عروض الباقات (Bundle Offers) لرفع متوسط قيمة السلة AOV بنسبة 24%",
+        "تخصيص عروض Snapchat لعملاء السعودية في عطلة نهاية الأسبوع"
+      ],
+      "beforeAfter": [
+        { "metric": "العائد على الإنفاق (ROAS)", "before": "2.10x", "after": "5.40x", "delta": "+157%" },
+        { "metric": "تكلفة الاستحواذ (CPA)", "before": "$26.50", "after": "$11.80", "delta": "-55%" },
+        { "metric": "نسبة النقر (CTR)", "before": "1.35%", "after": "3.45%", "delta": "+155%" },
+        { "metric": "متوسط قيمة الطلب (AOV)", "before": "$51.00", "after": "$63.70", "delta": "+25%" }
+      ],
+      "weeklyTrend": [
+        { "label": "أسبوع 1", "spend": 3200, "revenue": 8320, "roas": 2.6 },
+        { "label": "أسبوع 2", "spend": 4100, "revenue": 13530, "roas": 3.3 },
+        { "label": "أسبوع 3", "spend": 5400, "revenue": 22680, "roas": 4.2 },
+        { "label": "أسبوع 4", "spend": 6800, "revenue": 32640, "roas": 4.8 },
+        { "label": "أسبوع 5", "spend": 8200, "revenue": 42640, "roas": 5.2 },
+        { "label": "أسبوع 6", "spend": 9600, "revenue": 51840, "roas": 5.4 }
+      ]
+    },
+    {
+      "id": "skincare-tiktok-launch",
+      "featured": true,
+      "title": "إطلاق علامة عناية بالبشرة وتحقيق 4.9x عبر TikTok وMeta",
+      "clientType": "علامة تجارية — مستحضرات تجميل (مصر والخليج)",
+      "niche": "ecommerce",
+      "nicheLabel": "تجارة إلكترونية",
+      "objective": "sales",
+      "objectiveLabel": "زيادة المبيعات",
+      "platforms": ["tiktok", "meta"],
+      "platformLabels": ["TikTok Ads", "Meta Ads"],
+      "duration": "3 أشهر",
+      "budgetTier": "medium",
+      "spend": 41200,
+      "revenue": 201880,
+      "roas": 4.9,
+      "ctr": 3.8,
+      "cpc": 0.31,
+      "cpa": 9.4,
+      "conversions": 4383,
+      "impressions": 3490000,
+      "summary": "تحويل مراجعات المستخدمين الحقيقية (UGC) إلى آلة استحواذ يومية مع خفض تكلفة الطلب بنسبة 48%.",
+      "challenge": "اعتماد العلامة التجارية على صور منتجات ثابتة أدى لتشبع سريع للجمهور وتراجع نسبة النقر إلى أقل من 0.9%.",
+      "strategy": "بناء خط إنتاج فيديوهات UGC قصيرة مع مؤثرات ميكرو، وإطلاق حملات Spark Ads على TikTok لتعزيز التفاعل الاجتماعي قبل إعادة الاستهداف على Meta.",
+      "creativeInsights": [
+        "فيديوهات قبل وبعد الروتين اليومي حققت نسبة احتفاظ 34% لأول 6 ثوانٍ",
+        "توجيه الزيارات لصفحة هبوط سريعة تحتوي على اختبار تحديد نوع البشرة",
+        "تطبيق استراتيجية العروض المحدودة لرفع معدل إتمام الدفع"
+      ],
+      "beforeAfter": [
+        { "metric": "العائد على الإنفاق (ROAS)", "before": "1.95x", "after": "4.90x", "delta": "+151%" },
+        { "metric": "تكلفة الاستحواذ (CPA)", "before": "$18.10", "after": "$9.40", "delta": "-48%" },
+        { "metric": "نسبة النقر (CTR)", "before": "0.92%", "after": "3.80%", "delta": "+313%" },
+        { "metric": "معدل التحويل (CVR)", "before": "1.80%", "after": "3.42%", "delta": "+90%" }
+      ],
+      "weeklyTrend": [
+        { "label": "أسبوع 1", "spend": 2100, "revenue": 5460, "roas": 2.6 },
+        { "label": "أسبوع 2", "spend": 2900, "revenue": 10150, "roas": 3.5 },
+        { "label": "أسبوع 3", "spend": 3800, "revenue": 16720, "roas": 4.4 },
+        { "label": "أسبوع 4", "spend": 4600, "revenue": 22080, "roas": 4.8 },
+        { "label": "أسبوع 5", "spend": 5300, "revenue": 25970, "roas": 4.9 }
+      ]
+    },
+    {
+      "id": "real-estate-leadgen",
+      "featured": true,
+      "title": "توليد 1,840 عميلاً مؤهلاً لمطور عقاري بتكلفة 8.2 دولار للعميل",
+      "clientType": "شركة تطوير عقاري — مشاريع سكنية وتجارية",
+      "niche": "leadgen",
+      "nicheLabel": "توليد عملاء",
+      "objective": "leads",
+      "objectiveLabel": "توليد عملاء",
+      "platforms": ["google", "meta"],
+      "platformLabels": ["Google Ads", "Meta Ads"],
+      "duration": "5 أشهر",
+      "budgetTier": "medium",
+      "spend": 28600,
+      "revenue": 168740,
+      "roas": 5.9,
+      "ctr": 4.15,
+      "cpc": 0.68,
+      "cpa": 8.2,
+      "conversions": 3488,
+      "impressions": 1010000,
+      "summary": "فلترة جودة العملاء المحتملين عبر أسئلة تأهيل ذكية وحملات بحث Google عالية النية الشرائية.",
+      "challenge": "كانت الحملة السابقة تجمع أرقام هواتف عشوائية بنسبة إغلاق مبيعات لا تتعدى 2% بسبب نماذج تسجيل سريعة دون أي أسئلة تأهيل.",
+      "strategy": "ربط حملات Google Search للكلمات الشرائية المباشرة مع صفحة هبوط تفاعلية تتطلب اختيار شريحة الميزانية وموعد التواصل، ومزامنة بيانات CRM مع Meta Offline Conversions.",
+      "creativeInsights": [
+        "استبعاد الباحثين عن الإيجار أو الوظائف عبر قوائم الكلمات السلبية في Google",
+        "إضافة أسئلة تأهيل إلزامية رفعت نسبة العملاء المؤهلين من 18% إلى 64%",
+        "جولات فيديو سريعة للمشروع مع خطط السداد واضحة في الإعلان"
+      ],
+      "beforeAfter": [
+        { "metric": "تكلفة العميل المؤهل (CPL)", "before": "$19.40", "after": "$8.20", "delta": "-58%" },
+        { "metric": "نسبة جودة العملاء", "before": "18%", "after": "64%", "delta": "+255%" },
+        { "metric": "نسبة النقر (CTR)", "before": "1.80%", "after": "4.15%", "delta": "+130%" },
+        { "metric": "العائد التقديري على الحجوزات", "before": "2.40x", "after": "5.90x", "delta": "+146%" }
+      ],
+      "weeklyTrend": [
+        { "label": "أسبوع 1", "spend": 1800, "revenue": 6480, "roas": 3.6 },
+        { "label": "أسبوع 2", "spend": 2300, "revenue": 10350, "roas": 4.5 },
+        { "label": "أسبوع 3", "spend": 2800, "revenue": 14840, "roas": 5.3 },
+        { "label": "أسبوع 4", "spend": 3200, "revenue": 18880, "roas": 5.9 }
+      ]
+    },
+    {
+      "id": "saas-b2b-demos",
+      "featured": true,
+      "title": "مضاعفة طلبات العرض التجريبي لمنصة SaaS بنسبة 210%",
+      "clientType": "منصة برمجية لإدارة المتاجر والمخزون",
+      "niche": "saas",
+      "nicheLabel": "برمجيات SaaS",
+      "objective": "leads",
+      "objectiveLabel": "توليد عملاء",
+      "platforms": ["google", "meta"],
+      "platformLabels": ["Google Ads", "Meta Ads"],
+      "duration": "4 أشهر",
+      "budgetTier": "medium",
+      "spend": 33000,
+      "revenue": 155100,
+      "roas": 4.7,
+      "ctr": 3.1,
+      "cpc": 1.15,
+      "cpa": 18.5,
+      "conversions": 1784,
+      "impressions": 925000,
+      "summary": "استهداف أصحاب الأعمال عبر بحث Google عالي النية وإعادة الاستهداف التعليمي عبر Meta.",
+      "challenge": "تكلفة الاكتساب المرتفعة وصعوبة إقناع العميل بالاشتراك المباشر دون تجربة عملية موجهة.",
+      "strategy": "تحويل مسار الإعلان من الاشتراك المدفوع المباشر إلى حجز جلسة عرض تجريبي مدتها 15 دقيقة مدعومة بحاسبة توفير التكاليف.",
+      "creativeInsights": [
+        "إعلانات مقارنة واضحة تبرز توفير الوقت الأسبوعي لصاحب المتجر",
+        "حملات إعادة استهداف تعرض دراسات حالة مصغرة لمن تصفحوا صفحة التسعير",
+        "تحسين صفحات الهبوط لكل فئة مستهدفة على حدة"
+      ],
+      "beforeAfter": [
+        { "metric": "تكلفة طلب العرض (CPA)", "before": "$41.00", "after": "$18.50", "delta": "-55%" },
+        { "metric": "نسبة تحول التجربة لاشتراك", "before": "12%", "after": "27%", "delta": "+125%" },
+        { "metric": "نسبة النقر (CTR)", "before": "1.45%", "after": "3.10%", "delta": "+114%" },
+        { "metric": "العائد على القيمة السنوية", "before": "2.20x", "after": "4.70x", "delta": "+114%" }
+      ],
+      "weeklyTrend": [
+        { "label": "أسبوع 1", "spend": 2400, "revenue": 7200, "roas": 3.0 },
+        { "label": "أسبوع 2", "spend": 3000, "revenue": 11400, "roas": 3.8 },
+        { "label": "أسبوع 3", "spend": 3600, "revenue": 15840, "roas": 4.4 },
+        { "label": "أسبوع 4", "spend": 4100, "revenue": 19270, "roas": 4.7 }
+      ]
+    },
+    {
+      "id": "medical-clinics-snap",
+      "featured": true,
+      "title": "حملة استحواذ لمركز طبي تجميلي بعائد 4.4x عبر Snapchat وGoogle",
+      "clientType": "سلسلة عيادات طبية وتجميلية — الرياض",
+      "niche": "local",
+      "nicheLabel": "خدمات محلية",
+      "objective": "leads",
+      "objectiveLabel": "توليد عملاء",
+      "platforms": ["snapchat", "google"],
+      "platformLabels": ["Snapchat Ads", "Google Ads"],
+      "duration": "3 أشهر",
+      "budgetTier": "low",
+      "spend": 19800,
+      "revenue": 87120,
+      "roas": 4.4,
+      "ctr": 2.95,
+      "cpc": 0.49,
+      "cpa": 7.6,
+      "conversions": 2605,
+      "impressions": 1370000,
+      "summary": "توجيه حملات جغرافية دقيقة حول فروع العيادات مع ربط مباشر بحجز المواعيد عبر الواتساب.",
+      "challenge": "ضعف الحجوزات في ساعات الصباح وارتفاع نسبة عدم الحضور بعد الحجز الأولي.",
+      "strategy": "إطلاق عروض مخصصة لأوقات منتصف اليوم على Snapchat في نطاق 15 كم حول كل فرع، مع حملات Google Maps المحلية.",
+      "creativeInsights": [
+        "فيديوهات تعريفية قصيرة مع الأطباء عززت الثقة وخفضت الإلغاءات",
+        "تأكيد فوري للموعد عبر رسالة واتساب تلقائية منسقة",
+        "توزيع الميزانية بذكاء حسب الساعات الأعلى حجوزات"
+      ],
+      "beforeAfter": [
+        { "metric": "تكلفة الحجز المؤكد", "before": "$16.80", "after": "$7.60", "delta": "-55%" },
+        { "metric": "نسبة الحضور الفعلي", "before": "54%", "after": "82%", "delta": "+52%" },
+        { "metric": "نسبة النقر (CTR)", "before": "1.20%", "after": "2.95%", "delta": "+146%" },
+        { "metric": "العائد على الإنفاق (ROAS)", "before": "2.10x", "after": "4.40x", "delta": "+109%" }
+      ],
+      "weeklyTrend": [
+        { "label": "أسبوع 1", "spend": 1400, "revenue": 3920, "roas": 2.8 },
+        { "label": "أسبوع 2", "spend": 1800, "revenue": 6480, "roas": 3.6 },
+        { "label": "أسبوع 3", "spend": 2200, "revenue": 9020, "roas": 4.1 },
+        { "label": "أسبوع 4", "spend": 2600, "revenue": 11440, "roas": 4.4 }
+      ]
+    },
+    {
+      "id": "electronics-black-friday",
+      "featured": true,
+      "title": "موسم الجمعة البيضاء لمتجر إلكترونيات بمبيعات 247 ألف دولار",
+      "clientType": "متجر إلكترونيات وملحقات ذكية",
+      "niche": "ecommerce",
+      "nicheLabel": "تجارة إلكترونية",
+      "objective": "scaling",
+      "objectiveLabel": "توسع موسمي",
+      "platforms": ["meta", "tiktok", "google"],
+      "platformLabels": ["Meta Ads", "TikTok Ads", "Google Ads"],
+      "duration": "6 أسابيع",
+      "budgetTier": "high",
+      "spend": 47500,
+      "revenue": 247000,
+      "roas": 5.2,
+      "ctr": 3.6,
+      "cpc": 0.38,
+      "cpa": 16.05,
+      "conversions": 2960,
+      "impressions": 3470000,
+      "summary": "تجهيز قوائم الانتظار قبل الموسم بأسبوعين ثم التوسع متعدد القنوات خلال ذروة العروض.",
+      "challenge": "ارتفاع أسعار المزادات الإعلانية CPM في نوفمبر بنسبة 60% وتآكل هامش الربح المعتاد.",
+      "strategy": "تجميع عملاء VIP قبل الموسم بتكلفة منخفضة، ثم إطلاق حملات Performance Max وAdvantage+ Shopping مع عروض حزم عالية الربحية.",
+      "creativeInsights": [
+        "استخدام عد تنازلي بصري واضح في أول ثانية من الفيديو",
+        "إعادة استهداف زوار آخر 90 يوماً بعروض وصول مبكر",
+        "إيقاف المنتجات منخفضة الهامش تلقائياً من الكتالوج الإعلاني"
+      ],
+      "beforeAfter": [
+        { "metric": "العائد على الإنفاق (ROAS)", "before": "2.90x", "after": "5.20x", "delta": "+79%" },
+        { "metric": "نسبة النقر (CTR)", "before": "1.75%", "after": "3.60%", "delta": "+106%" },
+        { "metric": "متوسط قيمة السلة", "before": "$64.00", "after": "$83.40", "delta": "+30%" },
+        { "metric": "صافي المبيعات الموسمية", "before": "$82,000", "after": "$247,000", "delta": "+201%" }
+      ],
+      "weeklyTrend": [
+        { "label": "تهيئة 1", "spend": 4500, "revenue": 15750, "roas": 3.5 },
+        { "label": "تهيئة 2", "spend": 6200, "revenue": 26040, "roas": 4.2 },
+        { "label": "الذروة 1", "spend": 14800, "revenue": 78440, "roas": 5.3 },
+        { "label": "الذروة 2", "spend": 13500, "revenue": 75600, "roas": 5.6 },
+        { "label": "تمديد", "spend": 8500, "revenue": 51170, "roas": 6.0 }
+      ]
+    },
+    {
+      "id": "coffee-subscription-meta",
+      "featured": false,
+      "title": "بناء قاعدة اشتراكات شهرية لمتجر قهوة مختصة بعائد 4.3x",
+      "clientType": "متجر قهوة مختصة — اشتراكات شهرية",
+      "niche": "ecommerce",
+      "nicheLabel": "تجارة إلكترونية",
+      "objective": "sales",
+      "objectiveLabel": "زيادة المبيعات",
+      "platforms": ["meta", "tiktok"],
+      "platformLabels": ["Meta Ads", "TikTok Ads"],
+      "duration": "3 أشهر",
+      "budgetTier": "low",
+      "spend": 15200,
+      "revenue": 65360,
+      "roas": 4.3,
+      "ctr": 3.25,
+      "cpc": 0.36,
+      "cpa": 10.9,
+      "conversions": 1394,
+      "impressions": 1190000,
+      "summary": "تركيز الإعلانات على تجربة التذوق الأولى وتحويل المشتري الأول إلى مشترك شهري.",
+      "challenge": "انخفاض قيمة الشراء الأول مقارنة بتكلفة الاستحواذ على العملاء الجدد.",
+      "strategy": "تصميم باقة ترحيبية منخفضة الاحتكاك كمدخل لاكتساب العميل، مع متابعة بريدية وإعلانية للاشتراك الشهري.",
+      "creativeInsights": [
+        "تصوير مقاطع ASMR لتحضير القهوة حققت تكلفة مشاهدة متدنية جداً",
+        "رسائل مقارنة توضح التوفير الشهري مقابل المقاهي"
+      ],
+      "beforeAfter": [
+        { "metric": "العائد الأولي (ROAS)", "before": "1.80x", "after": "4.30x", "delta": "+139%" },
+        { "metric": "تكلفة الاستحواذ (CPA)", "before": "$21.00", "after": "$10.90", "delta": "-48%" }
+      ],
+      "weeklyTrend": [
+        { "label": "أسبوع 1", "spend": 1200, "revenue": 3600, "roas": 3.0 },
+        { "label": "أسبوع 2", "spend": 1600, "revenue": 5920, "roas": 3.7 },
+        { "label": "أسبوع 3", "spend": 2100, "revenue": 9030, "roas": 4.3 }
+      ]
+    },
+    {
+      "id": "home-decor-scaling",
+      "featured": false,
+      "title": "نمو متجر ديكور منزلي عبر كتالوج Meta وGoogle Shopping",
+      "clientType": "متجر أثاث وإكسسوارات منزلية",
+      "niche": "ecommerce",
+      "nicheLabel": "تجارة إلكترونية",
+      "objective": "scaling",
+      "objectiveLabel": "توسع موسمي",
+      "platforms": ["meta", "google"],
+      "platformLabels": ["Meta Ads", "Google Ads"],
+      "duration": "4 أشهر",
+      "budgetTier": "high",
+      "spend": 52000,
+      "revenue": 249600,
+      "roas": 4.8,
+      "ctr": 2.9,
+      "cpc": 0.45,
+      "cpa": 14.2,
+      "conversions": 3662,
+      "impressions": 3980000,
+      "summary": "مواءمة خلاصة المنتجات Product Feed وتحسين صور الكتالوج لرفع مبيعات المنتجات عالية الهامش.",
+      "challenge": "ضعف أداء حملات التسوق الآلية لعدم وجود تصنيف للقطع الأكثر ربحية.",
+      "strategy": "تقسيم Product Feed حسب هامش الربح والموسمية، وربط حملات Google Shopping بحملات الكتالوج الديناميكي في Meta.",
+      "creativeInsights": [
+        "إضافة إطارات بصرية موحدة لصور الكتالوج توضح التوصيل السريع والضمان",
+        "استهداف الشقق الجديدة والمهتمين بالتصميم الداخلي"
+      ],
+      "beforeAfter": [
+        { "metric": "العائد على الإنفاق (ROAS)", "before": "2.60x", "after": "4.80x", "delta": "+85%" },
+        { "metric": "تكلفة الاستحواذ (CPA)", "before": "$24.50", "after": "$14.20", "delta": "-42%" }
+      ],
+      "weeklyTrend": [
+        { "label": "أسبوع 1", "spend": 3800, "revenue": 13300, "roas": 3.5 },
+        { "label": "أسبوع 2", "spend": 4600, "revenue": 19320, "roas": 4.2 },
+        { "label": "أسبوع 3", "spend": 5500, "revenue": 26400, "roas": 4.8 }
+      ]
+    }
+  ]
+}

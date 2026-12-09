@@ -1,0 +1,30 @@
+{
+  "brand": {
+    "name": "أيمن",
+    "fullName": "أيمن — Media Buyer & Growth Strategist",
+    "monogram": "AY",
+    "roleBadge": "متخصص شراء مساحات إعلانية وإدارة حملات الأداء",
+    "availabilityText": "متاح حالياً لإدارة حسابين إعلانيين جديدين هذا الشهر",
+    "defaultTheme": "dark",
+    "currencySymbol": "$",
+    "copyrightYear": "2026"
+  },
+  "contact": {
+    "email": "ayman.media@example.com",
+    "whatsappNumber": "201000000000",
+    "whatsappDisplay": "+20 100 000 0000",
+    "calendlyUrl": "#contact",
+    "location": "القاهرة / الرياض — العمل عن بُعد مع علامات تجارية في الخليج ومصر",
+    "socials": [
+      { "label": "LinkedIn", "url": "https://linkedin.com" },
+      { "label": "X / Twitter", "url": "https://x.com" },
+      { "label": "GitHub", "url": "https://github.com" }
+    ]
+  },
+  "dataSource": {
+    "mode": "local_json",
+    "googleSheetCsvUrl": "",
+    "wpRestBaseUrl": "/wp-json/wp/v2",
+    "notes": "الأوضاع المدعومة: local_json (الافتراضي) | google_sheet_csv | wp_rest"
+  }
+}

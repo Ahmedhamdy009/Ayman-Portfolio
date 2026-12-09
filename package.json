@@ -1,0 +1,11 @@
+{
+  "name": "ayman-media-buyer-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Media Buyer Portfolio, Landing Page, and Interactive Analytics Dashboard ready for WordPress migration.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "sync:sheets": "node scripts/sync-sheets.mjs"
+  }
+}

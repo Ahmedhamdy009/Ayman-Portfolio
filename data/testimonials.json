@@ -1,0 +1,60 @@
+{
+  "testimonials": [
+    {
+      "quote": "انتقلنا مع أيمن من حالة نزيف في الميزانية الإعلانية إلى وضوح كامل في الأرقام. خلال شهرين تضاعفت المبيعات وانخفضت تكلفة الطلب لأقل من النصف.",
+      "author": "سلمان الدوسري",
+      "role": "مؤسس متجر أزياء — الرياض",
+      "resultBadge": "5.4x ROAS"
+    },
+    {
+      "quote": "أكثر ما يميز العمل معه هو الالتزام بالتحليل اليومي وتقديم تقارير يفهمها صاحب المشروع بسهولة، مع اقتراحات عملية تحسن من المحتوى الإعلاني باستمرار.",
+      "author": "ندى المنصور",
+      "role": "مديرة التسويق — علامة عناية بالبشرة",
+      "resultBadge": "-48% CPA"
+    },
+    {
+      "quote": "بعد معاناة طويلة مع العملاء الوهميين من الإعلانات، ساعدنا في إعادة بناء رحلة التسجيل وربط البحث مع التأهيل مما رفع جودة المبيعات بشكل ملموس.",
+      "author": "طارق عبد العزيز",
+      "role": "مدير المبيعات — شركة تطوير عقاري",
+      "resultBadge": "64% عملاء مؤهلون"
+    }
+  ],
+  "snapshots": [
+    {
+      "platform": "Meta Ads Manager",
+      "accountName": "حساب متجر الأزياء الخليجي",
+      "period": "آخر 30 يوماً",
+      "rows": [
+        { "label": "Amount Spent", "value": "$21,400" },
+        { "label": "Purchases Conversion Value", "value": "$115,560" },
+        { "label": "Purchase ROAS", "value": "5.40x" },
+        { "label": "Cost per Purchase", "value": "$11.80" },
+        { "label": "CTR (Link Click-Through)", "value": "3.45%" }
+      ]
+    },
+    {
+      "platform": "TikTok Ads Manager",
+      "accountName": "حساب علامة العناية بالبشرة",
+      "period": "آخر 30 يوماً",
+      "rows": [
+        { "label": "Total Cost", "value": "$14,800" },
+        { "label": "Complete Payment Value", "value": "$72,520" },
+        { "label": "ROAS", "value": "4.90x" },
+        { "label": "CPA", "value": "$9.40" },
+        { "label": "CTR", "value": "3.80%" }
+      ]
+    },
+    {
+      "platform": "Google Ads Dashboard",
+      "accountName": "حملة البحث والتأهيل العقاري",
+      "period": "آخر 30 يوماً",
+      "rows": [
+        { "label": "Ad Spend", "value": "$9,200" },
+        { "label": "Qualified Leads", "value": "1,122" },
+        { "label": "Cost / Qualified Lead", "value": "$8.20" },
+        { "label": "Search CTR", "value": "4.15%" },
+        { "label": "Conversion Rate", "value": "11.4%" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أيمن | متخصص شراء مساحات إعلانية وإدارة حملات الأداء — Media Buyer</title>
+  <meta name="description" content="بورتفوليو ولوحة نتائج تفاعلية لخبير إعلانات ممولة (Media Buyer) متخصص في Meta وTikTok وGoogle وSnapchat لتحقيق أعلى عائد على الإنفاق ROAS." />
+  <meta property="og:title" content="أيمن | خبير إعلانات ممولة — Media Buyer Portfolio" />
+  <meta property="og:description" content="استعرض نتائج الحملات الإعلانية، لوحة الإحصائيات التفاعلية، ودراسات الحالة الموثقة بالأرقام." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+
+  <!-- WP_PART: header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="الرئيسية">
+        <span class="brand-mark" id="brand-monogram">AY</span>
+        <span>
+          <span id="brand-name">أيمن</span>
+          <span class="brand-sub" id="brand-role">Performance Media Buyer</span>
+        </span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#analytics-dashboard" class="is-active">لوحة النتائج</a></li>
+          <li><a href="portfolio.html">البورتفوليو</a></li>
+          <li><a href="#services">الخدمات</a></li>
+          <li><a href="#methodology">منهجية العمل</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+          <li><a href="#contact">تواصل معي</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر" title="تبديل الوضع الداكن/الفاتح">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">احجز تحليل حسابك</a>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="فتح القائمة">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- WP_PART: hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div data-reveal>
+          <div class="hero-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-availability">متاح حالياً لإدارة حسابين إعلانيين جديدين</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="hero-headline-prefix">نحوّل الميزانيات الإعلانية إلى</span>
+            <span class="text-gradient" id="hero-headline-highlight">نمو ربحي قابل للتوسع</span>
+          </h1>
+
+          <p class="hero-desc" id="hero-subtitle">
+            أدير حملات الأداء المدفوعة عبر Meta وTikTok وGoogle وSnapchat بمنهجية تعتمد على التتبع الدقيق واختبار الإعلانات وتحسين العائد على الإنفاق الإعلاني لحظة بلحظة.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#analytics-dashboard" class="btn btn-primary btn-lg" id="hero-primary-cta">استعرض لوحة النتائج</a>
+            <a href="#contact" class="btn btn-secondary btn-lg" id="hero-secondary-cta">احجز تحليل مجاني لحسابك</a>
+          </div>
+
+          <div class="hero-trust-row" id="hero-trust-row"></div>
+        </div>
+
+        <aside class="hero-preview" data-reveal aria-label="معاينة مؤشرات الأداء">
+          <div class="hero-preview-top">
+            <strong id="preview-title">ملخص الأداء المباشر — آخر 6 أشهر</strong>
+            <span class="preview-pill" id="preview-badge">Live Demo Data</span>
+          </div>
+
+          <div class="hero-mini-kpis">
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">الإنفاق المُدار</span>
+              <strong class="mini-kpi-value num" id="preview-spend">$320,000</strong>
+              <span class="mini-kpi-delta" id="preview-delta-spend">ميزانية مُحسّنة</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">المبيعات المحققة</span>
+              <strong class="mini-kpi-value num" id="preview-revenue">$1,472,000</strong>
+              <span class="mini-kpi-delta" id="preview-delta-revenue">+42% نمو ربعي</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">متوسط العائد ROAS</span>
+              <strong class="mini-kpi-value num" id="preview-roas">4.60x</strong>
+              <span class="mini-kpi-delta" id="preview-delta-roas">+0.9x عن المتوسط</span>
+            </div>
+          </div>
+
+          <div class="hero-chart-box">
+            <canvas id="hero-spark-canvas" aria-label="رسم بياني لنمو الإيرادات"></canvas>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- WP_PART: platforms-strip -->
+    <section class="platforms-strip" aria-label="المنصات الإعلانية المعتمدة">
+      <div class="container platforms-row">
+        <span class="platforms-label">منصات إدارة الحملات وتحليل البيانات:</span>
+        <div class="platform-badges" id="platforms-strip-list"></div>
+      </div>
+    </section>
+
+    <!-- WP_PART: impact-metrics -->
+    <section class="section" aria-label="إجمالي الأثر الإعلاني">
+      <div class="container">
+        <div class="impact-grid" id="aggregate-impact-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- WP_PART: analytics-dashboard -->
+    <section class="section" id="analytics-dashboard">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">لوحة تحليل الأداء التفاعلية</span>
+          <h2 class="section-title">أرقام الحملات ومؤشرات النمو بشفافية كاملة</h2>
+          <p class="section-subtitle">
+            تصفح الأداء الفعلي حسب المنصة الإعلانية أو القطاع التجاري، وراقب العلاقة بين الإنفاق والعائد ومؤشرات القمع البيعي.
+          </p>
+        </div>
+
+        <div class="dashboard-shell" data-reveal>
+          <div class="dashboard-toolbar">
+            <div class="filter-groups">
+              <div class="filter-pills" id="platform-filter-pills" role="tablist" aria-label="تصفية حسب المنصة">
+                <button class="filter-pill is-active" type="button" data-platform="all">جميع المنصات</button>
+                <button class="filter-pill" type="button" data-platform="meta">Meta Ads</button>
+                <button class="filter-pill" type="button" data-platform="tiktok">TikTok Ads</button>
+                <button class="filter-pill" type="button" data-platform="google">Google Ads</button>
+                <button class="filter-pill" type="button" data-platform="snapchat">Snapchat Ads</button>
+              </div>
+
+              <label class="sr-only" for="niche-filter-select">تصفية حسب القطاع</label>
+              <select class="filter-select" id="niche-filter-select">
+                <option value="all">جميع القطاعات</option>
+                <option value="ecommerce">تجارة إلكترونية</option>
+                <option value="leadgen">توليد عملاء</option>
+                <option value="saas">برمجيات SaaS</option>
+                <option value="local">خدمات محلية</option>
+              </select>
+            </div>
+
+            <div class="data-source-pill" id="data-source-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>مصدر البيانات: ملفات خارجية جاهزة للتعديل</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="dashboard-kpi-grid"></div>
+
+          <div class="charts-grid">
+            <div class="chart-panel">
+              <div class="chart-panel-head">
+                <h3>الإنفاق الإعلاني مقابل العائد الشهري</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background:#6366f1"></span>الإنفاق</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#10b981"></span>الإيرادات</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span>ROAS</span>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="trend-chart-canvas"></canvas>
+                <div class="chart-tooltip" id="trend-chart-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <div class="chart-panel-head">
+                <h3>توزيع الإيرادات حسب المنصة</h3>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="platform-chart-canvas"></canvas>
+                <div class="chart-tooltip" id="platform-chart-tooltip"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="funnel-panel">
+            <div class="chart-panel-head">
+              <h3>تحليل قمع التحويل للحملات المحددة</h3>
+              <span class="mono" style="font-size:0.82rem;color:var(--text-muted);" id="funnel-subtitle">Impressions → Clicks → Conversions</span>
+            </div>
+            <div class="funnel-steps" id="dashboard-funnel-steps"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WP_PART: featured-cases -->
+    <section class="section" id="featured-cases">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">دراسات الحالة والنتائج</span>
+          <h2 class="section-title">مشاريع حقيقية التحول بالأرقام</h2>
+          <p class="section-subtitle">
+            كل مشروع يعرض التحدي قبل استلام الحساب، وخطة التتبع والإبداع، والنتائج الموثقة بعد التحسين.
+          </p>
+        </div>
+
+        <div class="cases-grid" id="featured-cases-grid" data-reveal></div>
+
+        <div style="margin-top:2rem;text-align:center;">
+          <a href="portfolio.html" class="btn btn-secondary btn-lg">تصفح جميع دراسات الحالة في البورتفوليو</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WP_PART: services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">الخدمات التخصصية</span>
+          <h2 class="section-title">كيف أساعد علامتك التجارية على النمو؟</h2>
+          <p class="section-subtitle">حلول مصممة لأصحاب المتاجر والشركات التي تبحث عن نظام استحواذ مستقر وليس مجرد نقرات عشوائية.</p>
+        </div>
+
+        <div class="services-grid" id="services-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- WP_PART: methodology -->
+    <section class="section" id="methodology">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="section-eyebrow">منهجية التنفيذ</span>
+          <h2 class="section-title">نظام عمل من 4 مراحل لضمان استقرار العائد</h2>
+          <p class="section-subtitle">من إصلاح البيكسل والتتبع إلى مضاعفة الميزانيات بأمان دون إهدار رأس المال.</p>
+        </div>
+
+        <div class="steps-grid" id="methodology-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- WP_PART: testimonials-proof -->
+    <section class="section" id="proof">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">ثقة العملاء وإثباتات الأداء</span>
+          <h2 class="section-title">شهادات الشركاء ولقطات من مدير الإعلانات</h2>
+          <p class="section-subtitle">نماذج من تقارير الأداء الحقيقية وشهادات فرق العمل التي أدرت حملاتها.</p>
+        </div>
+
+        <div class="testimonials-grid" id="testimonials-grid" data-reveal></div>
+        <div class="proof-grid" id="snapshots-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- WP_PART: faq -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header section-header--center" data-reveal>
+          <span class="section-eyebrow">إجابات واضحة</span>
+          <h2 class="section-title">الأسئلة الشائعة قبل بدء التعاون</h2>
+        </div>
+        <div class="faq-list" id="faq-list" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- WP_PART: contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box" data-reveal>
+          <div>
+            <span class="section-eyebrow">ابدأ خطوة التوسع</span>
+            <h2 class="section-title">احصل على تقييم أولي لحسابك الإعلاني</h2>
+            <p class="section-subtitle">
+              أرسل تفاصيل مشروعك وميزانيتك الحالية، وسأراجع وضع الحساب وأقترح عليك فرص التحسين السريعة.
+            </p>
+
+            <div class="contact-highlights">
+              <div class="contact-highlight">
+                <strong class="text-gradient">01</strong>
+                <div>
+                  <strong>تشخيص سريع لنزيف الميزانية</strong>
+                  <div style="font-size:0.86rem;color:var(--text-secondary);">تحديد أسباب ارتفاع تكلفة الشراء وضعف التتبع.</div>
+                </div>
+              </div>
+              <div class="contact-highlight">
+                <strong class="text-gradient">02</strong>
+                <div>
+                  <strong>تواصل مباشر عبر واتساب أو البريد</strong>
+                  <div style="font-size:0.86rem;color:var(--text-secondary);" id="contact-direct-info">رد خلال 24 ساعة عمل.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="lead-contact-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="lead-name">الاسم الكامل</label>
+                <input id="lead-name" name="name" type="text" required placeholder="مثال: أحمد محمود" />
+              </div>
+              <div class="field">
+                <label for="lead-phone">رقم الواتساب</label>
+                <input id="lead-phone" name="phone" type="tel" required placeholder="+966 5X XXX XXXX" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="lead-niche">نوع النشاط أو رابط المتجر</label>
+                <input id="lead-niche" name="business" type="text" required placeholder="متجر إلكتروني / شركة خدمات" />
+              </div>
+              <div class="field">
+                <label for="lead-budget">الميزانية الإعلانية الشهرية</label>
+                <select id="lead-budget" name="budget">
+                  <option value="1500-3000">$1,500 – $3,000</option>
+                  <option value="3000-10000">$3,000 – $10,000</option>
+                  <option value="10000+">أكثر من $10,000</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="lead-goal">الهدف الرئيسي والمنصات المطلوبة</label>
+              <textarea id="lead-goal" name="goal" rows="3" placeholder="أريد مضاعفة المبيعات عبر Meta وTikTok وتخفيض تكلفة الطلب..."></textarea>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+              <button type="submit" class="btn btn-primary btn-lg">إرسال الطلب وتجهيز رسالة واتساب</button>
+            </div>
+
+            <div class="form-feedback" id="contact-form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- WP_PART: footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom:0.75rem;">
+            <span class="brand-mark" id="footer-monogram">AY</span>
+            <span id="footer-brand-name">أيمن — Media Buyer</span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:0.9rem;max-width:42ch;" id="footer-location">
+            شريكك في بناء حملات إعلانية قائمة على الأرقام والتتبع الدقيق والعائد الحقيقي.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="margin-top:0;">روابط الموقع</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="portfolio.html">معرض الأعمال الكامل</a></li>
+            <li><a href="#analytics-dashboard">لوحة الإحصائيات</a></li>
+            <li><a href="#contact">طلب استشارة</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="margin-top:0;">التواصل والحسابات</h4>
+          <ul class="footer-links" id="footer-socials-list"></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footer-copyright">© 2026 جميع الحقوق محفوظة.</span>
+        <span>مصمم ببيانات خارجية مرنة وجاهز للنقل إلى WordPress</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Case Study Modal -->
+  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div id="modal-case-badges" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.5rem;"></div>
+          <h3 id="modal-case-title" style="margin:0;">تفاصيل دراسة الحالة</h3>
+        </div>
+        <button class="icon-btn" id="modal-close-btn" type="button" aria-label="إغلاق النافذة">✕</button>
+      </div>
+      <div id="modal-case-body"></div>
+    </div>
+  </div>
+
+  <a href="#contact" class="floating-wa" id="floating-wa-link" aria-label="تواصل عبر واتساب">
+    <span>واتساب مباشر</span>
+  </a>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
