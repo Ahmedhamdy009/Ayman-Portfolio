@@ -1,88 +1,81 @@
 /* ==========================================================================
-   Design Tokens - Ayman Media Buying Portfolio
-   Ready for standalone Web v1 & 1:1 WordPress Theme migration
+   Design Tokens v2 - AdTech Performance Cockpit & Bento UI
    ========================================================================== */
 
 :root {
-  /* Typography */
   --font-ar: "Cairo", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
   --font-en: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 
-  /* Brand & Accent Colors (Performance / Growth Palette) */
-  --color-primary: #10b981;
-  --color-primary-hover: #059669;
-  --color-primary-soft: rgba(16, 185, 129, 0.14);
-  --color-primary-glow: rgba(16, 185, 129, 0.28);
+  /* Electric Telemetry Accents */
+  --color-primary: #00e599;
+  --color-primary-hover: #00c482;
+  --color-primary-soft: rgba(0, 229, 153, 0.12);
+  --color-primary-glow: rgba(0, 229, 153, 0.28);
 
-  --color-secondary: #6366f1;
-  --color-secondary-hover: #4f46e5;
-  --color-secondary-soft: rgba(99, 102, 241, 0.14);
+  --color-cyan: #00d2ff;
+  --color-cyan-soft: rgba(0, 210, 255, 0.12);
 
-  --color-amber: #f59e0b;
-  --color-amber-soft: rgba(245, 158, 11, 0.14);
+  --color-secondary: #7c5cff;
+  --color-secondary-soft: rgba(124, 92, 255, 0.14);
 
-  --color-cyan: #06b6d4;
-  --color-cyan-soft: rgba(6, 182, 212, 0.14);
+  --color-amber: #ffb020;
+  --color-amber-soft: rgba(255, 176, 32, 0.14);
 
-  --color-danger: #ef4444;
-  --color-danger-soft: rgba(239, 68, 68, 0.14);
+  --color-danger: #ff4d6d;
+  --color-danger-soft: rgba(255, 77, 109, 0.14);
 
-  /* Dark Theme (Default Executive Analytics Look) */
-  --bg-page: #090d16;
-  --bg-elevated: #0f1624;
-  --bg-card: #131c2e;
-  --bg-card-hover: #182338;
-  --bg-glass: rgba(15, 22, 36, 0.78);
-  --bg-input: #0c121e;
+  /* Obsidian Cockpit Surfaces */
+  --bg-page: #05070c;
+  --bg-elevated: #0b0f19;
+  --bg-card: #101624;
+  --bg-card-hover: #151e30;
+  --bg-glass: rgba(9, 13, 22, 0.82);
+  --bg-input: #080c15;
 
-  --border-subtle: rgba(148, 163, 184, 0.12);
-  --border-strong: rgba(148, 163, 184, 0.24);
-  --border-accent: rgba(16, 185, 129, 0.38);
+  --border-subtle: rgba(148, 163, 184, 0.11);
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --border-accent: rgba(0, 229, 153, 0.42);
 
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
+  --text-secondary: #9aa7bd;
   --text-muted: #64748b;
-  --text-on-primary: #042f2e;
+  --text-on-primary: #031f16;
 
-  /* Shadows & Elevation */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 32px rgba(16, 185, 129, 0.16);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 42px rgba(0, 229, 153, 0.14);
 
-  /* Radii */
   --radius-xs: 6px;
   --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
   --radius-full: 9999px;
 
-  /* Spacing & Layout */
-  --container-max: 1240px;
+  --container-max: 1280px;
   --nav-height: 76px;
-  --section-py: clamp(3.5rem, 6vw, 6rem);
+  --section-py: clamp(3.25rem, 5.5vw, 5.5rem);
 
-  /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 180ms var(--ease-out);
+  --transition-fast: 170ms var(--ease-out);
   --transition-base: 280ms var(--ease-out);
 }
 
 [data-theme="light"] {
-  --bg-page: #f4f7fb;
+  --bg-page: #f2f5fa;
   --bg-elevated: #ffffff;
   --bg-card: #ffffff;
   --bg-card-hover: #f8fafc;
-  --bg-glass: rgba(255, 255, 255, 0.86);
-  --bg-input: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --bg-input: #edf2f7;
 
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-strong: rgba(15, 23, 42, 0.16);
-  --border-accent: rgba(16, 185, 129, 0.45);
+  --border-accent: rgba(5, 150, 105, 0.45);
 
-  --text-primary: #0f172a;
+  --text-primary: #0b1220;
   --text-secondary: #475569;
   --text-muted: #64748b;
   --text-on-primary: #ffffff;
@@ -90,10 +83,14 @@
   --color-primary: #059669;
   --color-primary-hover: #047857;
   --color-primary-soft: rgba(5, 150, 105, 0.1);
-  --color-primary-glow: rgba(5, 150, 105, 0.18);
+  --color-primary-glow: rgba(5, 150, 105, 0.2);
 
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.12);
-  --shadow-glow: 0 0 28px rgba(5, 150, 105, 0.12);
+  --color-cyan: #0284c7;
+  --color-secondary: #5b45e0;
+  --color-danger: #e11d48;
+
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 32px rgba(5, 150, 105, 0.12);
 }

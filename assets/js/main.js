@@ -1,10 +1,17 @@
-import { escapeHtml, formatCurrency, formatRoas, loadSiteData } from './data-adapter.js';
+import {
+  convertAmount,
+  escapeHtml,
+  formatMoney,
+  formatRoas,
+  loadSiteData,
+} from './data-adapter.js';
 import { initDashboard } from './dashboard.js';
 import {
   initFeaturedCases,
   initPortfolioArchive,
   initSingleCaseStudy,
 } from './portfolio.js';
+import { initProfitSimulator } from './simulator.js';
 
 function initTheme(defaultTheme = 'dark') {
   const saved = localStorage.getItem('ayman_portfolio_theme');
@@ -18,13 +25,36 @@ function initTheme(defaultTheme = 'dark') {
 
   apply(initial);
 
-  const toggleBtn = document.getElementById('theme-toggle');
-  toggleBtn?.addEventListener('click', () => {
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
     localStorage.setItem('ayman_portfolio_theme', next);
     apply(next);
   });
+}
+
+function initCurrencyController(config) {
+  const select = document.getElementById('currency-display-select');
+  const currenciesMap = config?.currency?.currencies || {};
+  const defaultDisplay = config?.currency?.defaultDisplay || 'EGP';
+  let activeDisplay = localStorage.getItem('ayman_portfolio_currency') || defaultDisplay;
+
+  if (select) {
+    const options = Object.values(currenciesMap).map(
+      (c) => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.code === 'EGP' ? 'ج.م (كله مصري)' : `${c.symbol} ${c.name}`)}</option>`,
+    );
+    options.push('<option value="ORIGINAL">العملة الأصلية لكل حملة</option>');
+    select.innerHTML = options.join('');
+    select.value = activeDisplay;
+
+    select.addEventListener('change', (e) => {
+      activeDisplay = e.target.value;
+      localStorage.setItem('ayman_portfolio_currency', activeDisplay);
+      window.dispatchEvent(new CustomEvent('currencychange', { detail: { currency: activeDisplay } }));
+    });
+  }
+
+  return () => activeDisplay;
 }
 
 function initNavigation() {
@@ -60,7 +90,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 },
+    { threshold: 0.1 },
   );
   targets.forEach((el) => observer.observe(el));
 }
@@ -107,16 +137,31 @@ function populateBrandAndFooter(siteData) {
 }
 
 function renderHomeSections(siteData) {
-  const { config, profile, campaigns, testimonials } = siteData;
-  const currency = config?.brand?.currencySymbol || '$';
+  const { config, profile, testimonials } = siteData;
+  const currenciesMap = config?.currency?.currencies || {};
 
-  // Hero text & trust metrics
-  const hero = profile?.hero || {};
   const setText = (id, val) => {
     const el = document.getElementById(id);
     if (el && val) el.textContent = val;
   };
 
+  // Telemetry Ticker
+  const tickerTrack = document.getElementById('telemetry-ticker-track');
+  if (tickerTrack && profile?.telemetryTicker?.length) {
+    const items = [...profile.telemetryTicker, ...profile.telemetryTicker]
+      .map(
+        (t) => `
+        <span class="telemetry-item">
+          <span class="telemetry-tag ltr-val">${escapeHtml(t.tag)}</span>
+          <span>${escapeHtml(t.text)}</span>
+        </span>`,
+      )
+      .join('');
+    tickerTrack.innerHTML = items;
+  }
+
+  // Hero
+  const hero = profile?.hero || {};
   setText('hero-availability', config?.brand?.availabilityText);
   setText('hero-headline-prefix', hero.headlinePrefix);
   setText('hero-headline-highlight', hero.headlineHighlight);
@@ -127,12 +172,6 @@ function renderHomeSections(siteData) {
   if (hero.previewSnapshot) {
     setText('preview-title', hero.previewSnapshot.title);
     setText('preview-badge', hero.previewSnapshot.badge);
-    setText('preview-spend', hero.previewSnapshot.spend);
-    setText('preview-revenue', hero.previewSnapshot.revenue);
-    setText('preview-roas', hero.previewSnapshot.roas);
-    setText('preview-delta-spend', hero.previewSnapshot.deltaSpend);
-    setText('preview-delta-revenue', hero.previewSnapshot.deltaRevenue);
-    setText('preview-delta-roas', hero.previewSnapshot.deltaRoas);
   }
 
   const trustRow = document.getElementById('hero-trust-row');
@@ -141,9 +180,21 @@ function renderHomeSections(siteData) {
       .map(
         (item) => `
         <div class="hero-trust-item">
-          <strong class="num">${escapeHtml(item.value)}</strong>
+          <strong class="egp-val">${escapeHtml(item.value)}</strong>
           <span>${escapeHtml(item.label)}</span>
         </div>`,
+      )
+      .join('');
+  }
+
+  // Exchange Rate Chips inside Bento FX card
+  const fxRow = document.getElementById('fx-rates-row');
+  if (fxRow) {
+    fxRow.innerHTML = Object.values(currenciesMap)
+      .filter((c) => c.code !== 'EGP')
+      .map(
+        (c) =>
+          `<span class="fx-chip num">1 ${escapeHtml(c.code)} = ${c.rateToEgp} ج.م</span>`,
       )
       .join('');
   }
@@ -162,24 +213,31 @@ function renderHomeSections(siteData) {
       .join('');
   }
 
-  // Aggregate Impact Grid
-  const impactGrid = document.getElementById('aggregate-impact-grid');
-  if (impactGrid && campaigns?.aggregateSummary) {
-    const s = campaigns.aggregateSummary;
-    const cards = [
-      { label: 'إجمالي الإنفاق الإعلاني المُدار', value: formatCurrency(s.totalSpend, currency), note: 'عبر 4 منصات رئيسية' },
-      { label: 'إجمالي المبيعات المحققة للعملاء', value: formatCurrency(s.totalRevenue, currency), note: 'إيرادات متتبعة بالبيكسل وCAPI' },
-      { label: 'متوسط العائد الإجمالي ROAS', value: formatRoas(s.avgRoas), note: 'على مستوى كافة الحسابات' },
-      { label: 'عدد الحملات الناجحة', value: `+${s.completedCampaigns}`, note: 'تجارة إلكترونية وخدمات' },
-    ];
-    impactGrid.innerHTML = cards
+  // Creative Hook Lab
+  const creativeGrid = document.getElementById('creative-lab-grid');
+  if (creativeGrid) {
+    creativeGrid.innerHTML = (profile?.creativeLab || [])
       .map(
-        (c) => `
-        <div class="impact-card">
-          <span class="impact-label">${c.label}</span>
-          <div class="impact-value num">${c.value}</div>
-          <span class="impact-note">${c.note}</span>
-        </div>`,
+        (item) => `
+        <article class="creative-card">
+          <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+            <span class="badge badge-platform ltr-val">${escapeHtml(item.platform)}</span>
+            <span class="badge badge-roas">${escapeHtml(item.result)}</span>
+          </div>
+          <h3 style="margin:0;font-size:1.02rem;">${escapeHtml(item.angle)}</h3>
+          <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(item.niche)}</span>
+          <div class="hook-box">${escapeHtml(item.hook)}</div>
+          <div class="creative-bars">
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">Hook Rate (أول 3 ثوانٍ)</span>
+              <strong class="num" style="color:var(--color-primary)">${escapeHtml(item.hookRate)}</strong>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-kpi-label">Hold Rate (الاحتفاظ)</span>
+              <strong class="num" style="color:var(--color-cyan)">${escapeHtml(item.holdRate)}</strong>
+            </div>
+          </div>
+        </article>`,
       )
       .join('');
   }
@@ -193,7 +251,7 @@ function renderHomeSections(siteData) {
         <article class="service-card">
           <div class="service-icon num">${escapeHtml(srv.icon)}</div>
           <h3>${escapeHtml(srv.title)}</h3>
-          <p>${escapeHtml(srv.description)}</p>
+          <p style="color:var(--text-secondary);">${escapeHtml(srv.description)}</p>
           <ul class="service-list">
             ${(srv.deliverables || []).map((d) => `<li>${escapeHtml(d)}</li>`).join('')}
           </ul>
@@ -210,8 +268,8 @@ function renderHomeSections(siteData) {
         (step) => `
         <article class="step-card">
           <span class="step-num num">${escapeHtml(step.step)}</span>
-          <h3>${escapeHtml(step.title)}</h3>
-          <p>${escapeHtml(step.description)}</p>
+          <h3 style="margin:0 0 0.45rem;">${escapeHtml(step.title)}</h3>
+          <p style="margin:0;color:var(--text-secondary);font-size:0.88rem;">${escapeHtml(step.description)}</p>
         </article>`,
       )
       .join('');
@@ -224,13 +282,13 @@ function renderHomeSections(siteData) {
       .map(
         (t) => `
         <blockquote class="testimonial-card" style="margin:0;">
-          <p class="testimonial-quote">"${escapeHtml(t.quote)}"</p>
+          <p style="margin:0;font-size:0.94rem;">"${escapeHtml(t.quote)}"</p>
           <footer class="testimonial-meta">
-            <div class="testimonial-author">
-              <strong>${escapeHtml(t.author)}</strong>
-              <span>${escapeHtml(t.role)}</span>
+            <div>
+              <strong style="display:block;font-size:0.92rem;">${escapeHtml(t.author)}</strong>
+              <span style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(t.role)}</span>
             </div>
-            <span class="badge badge-roas num">${escapeHtml(t.resultBadge)}</span>
+            <span class="badge badge-roas egp-val">${escapeHtml(t.resultBadge)}</span>
           </footer>
         </blockquote>`,
       )
@@ -243,11 +301,11 @@ function renderHomeSections(siteData) {
       .map(
         (snap) => `
         <div class="proof-card">
-          <div class="proof-header">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:0.5rem;">
             <strong class="ltr-val" style="color:var(--text-primary);">${escapeHtml(snap.platform)}</strong>
             <span>${escapeHtml(snap.period)}</span>
           </div>
-          <div style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:0.6rem;">${escapeHtml(snap.accountName)}</div>
+          <div style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:0.6rem;">${escapeHtml(snap.accountName)}</div>
           <table class="proof-table">
             <tbody>
               ${(snap.rows || [])
@@ -255,7 +313,7 @@ function renderHomeSections(siteData) {
                   (r) => `
                   <tr>
                     <td class="ltr-val" style="color:var(--text-secondary);">${escapeHtml(r.label)}</td>
-                    <td class="num" style="color:var(--color-primary);">${escapeHtml(r.value)}</td>
+                    <td class="egp-val" style="color:var(--color-primary);">${escapeHtml(r.value)}</td>
                   </tr>`,
                 )
                 .join('')}
@@ -266,7 +324,7 @@ function renderHomeSections(siteData) {
       .join('');
   }
 
-  // FAQ Accordion
+  // FAQ
   const faqList = document.getElementById('faq-list');
   if (faqList) {
     faqList.innerHTML = (profile?.faqs || [])
@@ -291,29 +349,23 @@ function renderHomeSections(siteData) {
     });
   }
 
-  // Contact Form -> Smart WhatsApp / Static Feedback
+  // Contact Form
   const form = document.getElementById('lead-contact-form');
   const feedback = document.getElementById('contact-form-feedback');
   if (form && feedback) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(form);
-      const name = fd.get('name');
-      const phone = fd.get('phone');
-      const business = fd.get('business');
-      const budget = fd.get('budget');
-      const goal = fd.get('goal');
-
       const waNum = config?.contact?.whatsappNumber || '';
       const message = encodeURIComponent(
-        `مرحباً، أنا ${name}.\nرقم التواصل: ${phone}\nالنشاط/المتجر: ${business}\nالميزانية الشهرية: ${budget}\nالهدف: ${goal}`,
+        `مرحباً، أنا ${fd.get('name')}.\nرقم التواصل: ${fd.get('phone')}\nالنشاط/المتجر: ${fd.get('business')}\nالميزانية الشهرية: ${fd.get('budget')}\nالهدف: ${fd.get('goal')}`,
       );
       const waLink = waNum ? `https://wa.me/${waNum}?text=${message}` : '#contact';
 
       feedback.className = 'form-feedback is-success';
       feedback.innerHTML = `
         تم تجهيز طلبك بنجاح!
-        ${waNum ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;margin-inline-start:0.5rem;">اضغط هنا لإرسال التفاصيل مباشرة عبر واتساب</a>` : ''}
+        ${waNum ? `<a href="${waLink}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;margin-inline-start:0.5rem;">اضغط هنا لإرسال التفاصيل عبر واتساب</a>` : ''}
       `;
     });
   }
@@ -326,36 +378,23 @@ async function bootstrap() {
   try {
     const siteData = await loadSiteData();
     initTheme(siteData.config?.brand?.defaultTheme || 'dark');
+    const getDisplayCurrency = initCurrencyController(siteData.config);
     populateBrandAndFooter(siteData);
 
     const page = document.body.dataset.page;
     if (page === 'home') {
       renderHomeSections(siteData);
-      initDashboard(siteData);
-      initFeaturedCases(siteData);
+      initDashboard(siteData, getDisplayCurrency);
+      initFeaturedCases(siteData, getDisplayCurrency);
+      initProfitSimulator(siteData);
     } else if (page === 'portfolio') {
-      initPortfolioArchive(siteData);
+      initPortfolioArchive(siteData, getDisplayCurrency);
     } else if (page === 'case-study') {
-      initSingleCaseStudy(siteData);
+      initSingleCaseStudy(siteData, getDisplayCurrency);
     }
   } catch (err) {
     console.error('Initialization failed:', err);
     initTheme('dark');
-    const main = document.getElementById('main-content');
-    if (main) {
-      const notice = document.createElement('div');
-      notice.className = 'container';
-      notice.style.paddingBlock = '2rem';
-      notice.innerHTML = `
-        <div class="detail-card" style="border-color:var(--color-amber);">
-          <h3>ملاحظة تشغيل البيانات الخارجية</h3>
-          <p style="color:var(--text-secondary);margin-bottom:0;">
-            يقرأ الموقع ملفات <span class="mono">data/*.json</span> عبر الخادم المحلي. لتشغيله محلياً بأمان بدون قيود المتصفح، شغّل الأمر <span class="mono">npm start</span> أو <span class="mono">python -m http.server 8080</span> داخل مجلد المشروع.
-          </p>
-        </div>
-      `;
-      main.prepend(notice);
-    }
   }
 }
 

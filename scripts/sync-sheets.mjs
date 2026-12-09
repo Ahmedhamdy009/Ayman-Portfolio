@@ -72,6 +72,7 @@ async function run() {
       month: r.month,
       platform: (r.platform || 'meta').toLowerCase(),
       niche: (r.niche || 'ecommerce').toLowerCase(),
+      currency: (r.currency || 'EGP').toUpperCase(),
       spend: Number(r.spend) || 0,
       revenue: Number(r.revenue) || 0,
       clicks: Number(r.clicks) || 0,

@@ -1,33 +1,22 @@
 /**
- * Unified Data Adapter & Formatting Helpers
- * Supports:
- * 1) local_json (default external data/*.json)
- * 2) google_sheet_csv (optional published Google Sheet CSV with automatic fallback)
- * 3) wp_rest (ready for WordPress REST API migration)
+ * Unified Data Adapter & Multi-Currency Engine
+ * - Preserves each campaign's original currency & price
+ * - Converts seamlessly to EGP (or any configured currency) via site-config.json
+ * - Supports: local_json | google_sheet_csv | wp_rest
  */
 
-const BASE_PATH = (() => {
-  // Works cleanly whether hosted at root or inside a subfolder / GitHub Pages / WP theme
-  const scriptUrl = import.meta.url;
-  return new URL('../../', scriptUrl).href;
-})();
+const BASE_PATH = new URL('../../', import.meta.url).href;
 
 async function fetchJson(relativePath) {
   const url = new URL(relativePath, BASE_PATH).href;
   const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) {
-    throw new Error(`Failed to load ${relativePath} (${res.status})`);
-  }
+  if (!res.ok) throw new Error(`Failed to load ${relativePath} (${res.status})`);
   return res.json();
 }
 
 function parseCsvRows(csvText) {
-  const lines = csvText
-    .trim()
-    .split(/\r?\n/)
-    .filter(Boolean);
+  const lines = csvText.trim().split(/\r?\n/).filter(Boolean);
   if (lines.length < 2) return [];
-
   const splitLine = (line) => {
     const cells = [];
     let current = '';
@@ -61,20 +50,17 @@ function parseCsvRows(csvText) {
   });
 }
 
-async function fetchGoogleSheetCampaignOverrides(csvUrl, fallbackCampaigns) {
+async function fetchGoogleSheetOverrides(csvUrl, fallbackCampaigns) {
   const res = await fetch(csvUrl, { cache: 'no-store' });
   if (!res.ok) throw new Error(`Google Sheet CSV error (${res.status})`);
-  const text = await res.text();
-  const rows = parseCsvRows(text);
-  if (!rows.length) return fallbackCampaigns;
-
-  // Map standardized Google Sheet rows into monthlySeries if columns match
+  const rows = parseCsvRows(await res.text());
   const mappedSeries = rows
     .filter((r) => r.month && r.spend && r.revenue)
     .map((r) => ({
       month: r.month,
       platform: (r.platform || 'meta').toLowerCase(),
       niche: (r.niche || 'ecommerce').toLowerCase(),
+      currency: (r.currency || 'EGP').toUpperCase(),
       spend: Number(r.spend) || 0,
       revenue: Number(r.revenue) || 0,
       clicks: Number(r.clicks) || 0,
@@ -108,21 +94,72 @@ export async function loadSiteData() {
 
   if (mode === 'google_sheet_csv' && sheetUrl) {
     try {
-      resolvedCampaigns = await fetchGoogleSheetCampaignOverrides(sheetUrl, resolvedCampaigns);
+      resolvedCampaigns = await fetchGoogleSheetOverrides(sheetUrl, resolvedCampaigns);
     } catch (err) {
-      console.warn('Google Sheet fallback to local JSON:', err);
+      console.warn('Google Sheet fallback:', err);
       resolvedCampaigns.sourceLabel = 'ملفات JSON محلية (احتياطي بعد تعذر Google Sheets)';
     }
   } else if (mode === 'wp_rest' && config?.dataSource?.wpRestBaseUrl) {
     resolvedCampaigns.sourceLabel = 'WordPress REST API Ready';
   }
 
-  return {
-    config,
-    profile,
-    campaigns: resolvedCampaigns,
-    testimonials,
-  };
+  return { config, profile, campaigns: resolvedCampaigns, testimonials };
+}
+
+/* ==========================================================================
+   Multi-Currency Conversion & Formatting
+   ========================================================================== */
+
+export function getCurrencyMeta(code, currenciesMap) {
+  const upper = (code || 'EGP').toUpperCase();
+  return (
+    currenciesMap?.[upper] || {
+      code: upper,
+      symbol: upper,
+      name: upper,
+      rateToEgp: 1,
+      position: 'after',
+    }
+  );
+}
+
+export function convertAmount(amount, fromCode, toCode, currenciesMap) {
+  const num = Number(amount) || 0;
+  const from = getCurrencyMeta(fromCode, currenciesMap);
+  const to = getCurrencyMeta(toCode === 'ORIGINAL' ? fromCode : toCode, currenciesMap);
+  const inEgp = num * (Number(from.rateToEgp) || 1);
+  return inEgp / (Number(to.rateToEgp) || 1);
+}
+
+export function formatMoney(amount, currencyCode, currenciesMap, decimals = 0) {
+  const meta = getCurrencyMeta(currencyCode, currenciesMap);
+  const num = Number(amount) || 0;
+  const formatted = num.toLocaleString('en-US', {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+  return meta.position === 'before'
+    ? `${meta.symbol}${formatted}`
+    : `${formatted} ${meta.symbol}`;
+}
+
+/**
+ * Formats an amount in the active display currency AND preserves its original
+ * currency/price tag whenever the campaign was entered in another currency.
+ */
+export function formatDualMoney(amount, originalCode, displayMode, currenciesMap, decimals = 0) {
+  const orig = (originalCode || 'EGP').toUpperCase();
+  if (displayMode === 'ORIGINAL') {
+    const primary = formatMoney(amount, orig, currenciesMap, decimals);
+    const egpVal = convertAmount(amount, orig, 'EGP', currenciesMap);
+    const secondary = orig !== 'EGP' ? `≈ ${formatMoney(egpVal, 'EGP', currenciesMap, decimals)}` : '';
+    return { primary, secondary, convertedValue: amount };
+  }
+
+  const converted = convertAmount(amount, orig, displayMode, currenciesMap);
+  const primary = formatMoney(converted, displayMode, currenciesMap, decimals);
+  const secondary = orig !== displayMode ? `الأصل: ${formatMoney(amount, orig, currenciesMap, decimals)}` : '';
+  return { primary, secondary, convertedValue: converted };
 }
 
 export function escapeHtml(str = '') {
@@ -132,11 +169,6 @@ export function escapeHtml(str = '') {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-export function formatCurrency(amount, symbol = '$') {
-  const num = Number(amount) || 0;
-  return `${symbol}${Math.round(num).toLocaleString('en-US')}`;
 }
 
 export function formatCompactNumber(amount) {

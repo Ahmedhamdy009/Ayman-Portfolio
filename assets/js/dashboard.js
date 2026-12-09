@@ -1,6 +1,9 @@
 import {
+  convertAmount,
+  escapeHtml,
   formatCompactNumber,
-  formatCurrency,
+  formatDualMoney,
+  formatMoney,
   formatPercent,
   formatRoas,
 } from './data-adapter.js';
@@ -17,12 +20,13 @@ const PLATFORM_NAMES = {
   snapchat: 'Snapchat Ads',
 };
 
-export function initDashboard(siteData) {
+export function initDashboard(siteData, getDisplayCurrency) {
   const { campaigns, config } = siteData;
-  const currency = config?.brand?.currencySymbol || '$';
+  const currenciesMap = config?.currency?.currencies || {};
   const state = {
     platform: 'all',
     niche: 'all',
+    viewMode: 'charts',
   };
 
   const heroCanvas = document.getElementById('hero-spark-canvas');
@@ -32,27 +36,43 @@ export function initDashboard(siteData) {
   const platformTooltip = document.getElementById('platform-chart-tooltip');
   const kpiGrid = document.getElementById('dashboard-kpi-grid');
   const funnelContainer = document.getElementById('dashboard-funnel-steps');
+  const chartsViewEl = document.getElementById('dashboard-charts-view');
+  const tableViewEl = document.getElementById('dashboard-table-view');
+  const tableBodyEl = document.getElementById('ads-manager-tbody');
   const sourceStatus = document.getElementById('data-source-status');
 
   if (sourceStatus && campaigns.sourceLabel) {
-    sourceStatus.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>مصدر البيانات: ${campaigns.sourceLabel}</span>`;
+    sourceStatus.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>${campaigns.sourceLabel}</span>`;
   }
 
-  function getFilteredSeries() {
-    return (campaigns.monthlySeries || []).filter((item) => {
+  function resolveTotalCurrency(mode) {
+    return mode === 'ORIGINAL' ? (config?.currency?.primary || 'EGP') : mode;
+  }
+
+  function convertSeries(rows, targetCur) {
+    return rows.map((row) => ({
+      ...row,
+      convSpend: convertAmount(row.spend, row.currency || 'EGP', targetCur, currenciesMap),
+      convRevenue: convertAmount(row.revenue, row.currency || 'EGP', targetCur, currenciesMap),
+    }));
+  }
+
+  function render() {
+    const displayMode = getDisplayCurrency();
+    const totalCur = resolveTotalCurrency(displayMode);
+
+    const rawSeries = (campaigns.monthlySeries || []).filter((item) => {
       const matchPlatform = state.platform === 'all' || item.platform === state.platform;
       const matchNiche = state.niche === 'all' || item.niche === state.niche;
       return matchPlatform && matchNiche;
     });
-  }
 
-  function render() {
-    const filtered = getFilteredSeries();
+    const series = convertSeries(rawSeries, totalCur);
 
-    const totals = filtered.reduce(
+    const totals = series.reduce(
       (acc, row) => {
-        acc.spend += row.spend;
-        acc.revenue += row.revenue;
+        acc.spend += row.convSpend;
+        acc.revenue += row.convRevenue;
         acc.clicks += row.clicks;
         acc.impressions += row.impressions;
         acc.conversions += row.conversions;
@@ -67,22 +87,35 @@ export function initDashboard(siteData) {
     const cpa = totals.conversions > 0 ? totals.spend / totals.conversions : 0;
     const cvr = totals.clicks > 0 ? (totals.conversions / totals.clicks) * 100 : 0;
 
+    // Update Hero Preview KPIs dynamically with currency
+    const allConverted = convertSeries(campaigns.monthlySeries || [], totalCur);
+    const last6 = allConverted.slice(-6);
+    const l6Spend = last6.reduce((s, r) => s + r.convSpend, 0);
+    const l6Rev = last6.reduce((s, r) => s + r.convRevenue, 0);
+    const l6Roas = l6Spend > 0 ? l6Rev / l6Spend : 0;
+    const pSpend = document.getElementById('preview-spend');
+    const pRev = document.getElementById('preview-revenue');
+    const pRoas = document.getElementById('preview-roas');
+    if (pSpend) pSpend.textContent = formatMoney(l6Spend, totalCur, currenciesMap);
+    if (pRev) pRev.textContent = formatMoney(l6Rev, totalCur, currenciesMap);
+    if (pRoas) pRoas.textContent = formatRoas(l6Roas);
+
     if (kpiGrid) {
       const kpis = [
-        { label: 'إجمالي الإنفاق', value: formatCurrency(totals.spend, currency), sub: 'Ad Spend' },
-        { label: 'الإيرادات المحققة', value: formatCurrency(totals.revenue, currency), sub: 'Attributed Revenue' },
-        { label: 'العائد على الإنفاق', value: formatRoas(roas), sub: 'Blended ROAS' },
+        { label: 'إجمالي الإنفاق الموحد', value: formatMoney(totals.spend, totalCur, currenciesMap), sub: `بـ ${currenciesMap[totalCur]?.name || totalCur}` },
+        { label: 'الإيرادات المحققة', value: formatMoney(totals.revenue, totalCur, currenciesMap), sub: 'مبيعات/قيمة محققة' },
+        { label: 'العائد الإجمالي ROAS', value: formatRoas(roas), sub: 'Blended ROAS' },
         { label: 'نسبة النقر CTR', value: formatPercent(ctr), sub: `${formatCompactNumber(totals.clicks)} نقرة` },
-        { label: 'متوسط تكلفة النقرة', value: `${currency}${cpc.toFixed(2)}`, sub: 'Avg. CPC' },
-        { label: 'تكلفة التحويل CPA', value: `${currency}${cpa.toFixed(2)}`, sub: `${formatCompactNumber(totals.conversions)} تحويل` },
+        { label: 'تكلفة النقرة CPC', value: formatMoney(cpc, totalCur, currenciesMap, 2), sub: 'متوسط النقرة' },
+        { label: 'تكلفة التحويل CPA', value: formatMoney(cpa, totalCur, currenciesMap, 1), sub: `${formatCompactNumber(totals.conversions)} تحويل` },
       ];
 
       kpiGrid.innerHTML = kpis
         .map(
           (k) => `
           <div class="kpi-card">
-            <span class="kpi-title"><span>${k.label}</span></span>
-            <strong class="kpi-number num">${k.value}</strong>
+            <span class="kpi-title">${k.label}</span>
+            <strong class="kpi-number egp-val">${k.value}</strong>
             <span class="kpi-sub">${k.sub}</span>
           </div>`,
         )
@@ -90,21 +123,21 @@ export function initDashboard(siteData) {
     }
 
     if (funnelContainer) {
-      const engagedClicks = Math.round(totals.conversions * 2.45);
+      const engaged = Math.round(totals.conversions * 2.4);
       const funnelData = [
         { title: 'مرات الظهور', val: formatCompactNumber(totals.impressions), sub: '100% وصول إعلاني', pct: 100 },
         { title: 'النقرات المؤهلة', val: formatCompactNumber(totals.clicks), sub: `CTR ${formatPercent(ctr)}`, pct: Math.min(100, Math.max(18, ctr * 14)) },
-        { title: 'إضافة للسلة / تفاعل', val: formatCompactNumber(engagedClicks), sub: 'نية شرائية متقدمة', pct: Math.min(100, Math.max(12, cvr * 9)) },
-        { title: 'الطلبات / العملاء', val: formatCompactNumber(totals.conversions), sub: `CVR ${formatPercent(cvr)}`, pct: Math.min(100, Math.max(8, cvr * 6)) },
+        { title: 'إضافة للسلة / تفاعل', val: formatCompactNumber(engaged), sub: 'نية شرائية قوية', pct: Math.min(100, Math.max(14, cvr * 8)) },
+        { title: 'الطلبات / العملاء', val: formatCompactNumber(totals.conversions), sub: `CVR ${formatPercent(cvr)}`, pct: Math.min(100, Math.max(8, cvr * 5.5)) },
       ];
 
       funnelContainer.innerHTML = funnelData
         .map(
           (step) => `
           <div class="funnel-step">
-            <span style="font-size:0.8rem;color:var(--text-muted);">${step.title}</span>
-            <div style="font-size:1.3rem;font-weight:800;margin-top:0.2rem;" class="num">${step.val}</div>
-            <span style="font-size:0.78rem;color:var(--color-primary);font-weight:700;">${step.sub}</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);">${step.title}</span>
+            <div style="font-size:1.25rem;font-weight:900;margin-top:0.2rem;" class="num">${step.val}</div>
+            <span style="font-size:0.76rem;color:var(--color-primary);font-weight:700;">${step.sub}</span>
             <div class="funnel-bar-track">
               <div class="funnel-bar-fill" style="width:${step.pct}%"></div>
             </div>
@@ -113,48 +146,98 @@ export function initDashboard(siteData) {
         .join('');
     }
 
-    // Group platform breakdown based on active niche filter
-    const nicheMatched = (campaigns.monthlySeries || []).filter(
-      (item) => state.niche === 'all' || item.niche === state.niche,
+    // Authentic Ads Manager Table View
+    if (tableBodyEl) {
+      const matchedCases = (campaigns.caseStudies || []).filter((c) => {
+        const matchPlat = state.platform === 'all' || (c.platforms || []).includes(state.platform);
+        const matchNiche = state.niche === 'all' || c.niche === state.niche;
+        return matchPlat && matchNiche;
+      });
+
+      tableBodyEl.innerHTML = matchedCases
+        .map((c) => {
+          const origCur = c.currency || 'EGP';
+          const spendDual = formatDualMoney(c.spend, origCur, displayMode, currenciesMap);
+          const revDual = formatDualMoney(c.revenue, origCur, displayMode, currenciesMap);
+          const cpaDual = formatDualMoney(c.cpa, origCur, displayMode, currenciesMap, 1);
+
+          return `
+            <tr>
+              <td>
+                <div style="font-weight:800;">${escapeHtml(c.title)}</div>
+                <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(c.clientType)}</div>
+              </td>
+              <td><span class="delivery-pill"><span class="delivery-dot"></span>${escapeHtml(c.status || 'Active')}</span></td>
+              <td class="ltr-val" style="font-weight:700;">${escapeHtml((c.platformLabels || []).join(' + '))}</td>
+              <td>
+                <div class="egp-val" style="font-weight:800;">${spendDual.primary}</div>
+                ${spendDual.secondary ? `<div style="font-size:0.72rem;color:var(--color-amber);">${spendDual.secondary}</div>` : ''}
+              </td>
+              <td>
+                <div class="egp-val" style="font-weight:800;color:var(--color-primary);">${revDual.primary}</div>
+                ${revDual.secondary ? `<div style="font-size:0.72rem;color:var(--color-amber);">${revDual.secondary}</div>` : ''}
+              </td>
+              <td class="num">${c.ctr}%</td>
+              <td class="egp-val">${cpaDual.primary}</td>
+              <td><span class="badge badge-roas num">${formatRoas(c.roas)}</span></td>
+            </tr>`;
+        })
+        .join('');
+    }
+
+    // Toggle Views
+    if (chartsViewEl && tableViewEl) {
+      chartsViewEl.style.display = state.viewMode === 'charts' ? 'grid' : 'none';
+      tableViewEl.style.display = state.viewMode === 'table' ? 'block' : 'none';
+    }
+
+    const nicheMatched = convertSeries(
+      (campaigns.monthlySeries || []).filter((item) => state.niche === 'all' || item.niche === state.niche),
+      totalCur,
     );
     const platformMap = Object.keys(PLATFORM_NAMES).map((key) => {
       const rows = nicheMatched.filter((r) => r.platform === key);
       return {
         platform: key,
         label: PLATFORM_NAMES[key],
-        spend: rows.reduce((s, r) => s + r.spend, 0),
-        revenue: rows.reduce((s, r) => s + r.revenue, 0),
+        spend: rows.reduce((s, r) => s + r.convSpend, 0),
+        revenue: rows.reduce((s, r) => s + r.convRevenue, 0),
       };
     });
 
-    drawHeroSparkChart(heroCanvas, campaigns.monthlySeries || []);
-    drawTrendChart(trendCanvas, trendTooltip, filtered, currency);
-    drawPlatformChart(platformCanvas, platformTooltip, platformMap, currency);
+    drawHeroSparkChart(heroCanvas, allConverted);
+    if (state.viewMode === 'charts') {
+      drawTrendChart(trendCanvas, trendTooltip, series, totalCur, currenciesMap);
+      drawPlatformChart(platformCanvas, platformTooltip, platformMap, totalCur, currenciesMap);
+    }
   }
 
-  // Bind Filter Events
-  const pillsContainer = document.getElementById('platform-filter-pills');
-  if (pillsContainer) {
-    pillsContainer.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-platform]');
-      if (!btn) return;
-      state.platform = btn.dataset.platform;
-      pillsContainer.querySelectorAll('.filter-pill').forEach((el) => {
-        el.classList.toggle('is-active', el === btn);
-      });
-      render();
+  document.getElementById('platform-filter-pills')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-platform]');
+    if (!btn) return;
+    state.platform = btn.dataset.platform;
+    document.querySelectorAll('#platform-filter-pills .filter-pill').forEach((el) => {
+      el.classList.toggle('is-active', el === btn);
     });
-  }
+    render();
+  });
 
-  const nicheSelect = document.getElementById('niche-filter-select');
-  if (nicheSelect) {
-    nicheSelect.addEventListener('change', (e) => {
-      state.niche = e.target.value;
-      render();
+  document.getElementById('niche-filter-select')?.addEventListener('change', (e) => {
+    state.niche = e.target.value;
+    render();
+  });
+
+  document.getElementById('dashboard-view-switch')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-view]');
+    if (!btn) return;
+    state.viewMode = btn.dataset.view;
+    document.querySelectorAll('#dashboard-view-switch .view-mode-btn').forEach((el) => {
+      el.classList.toggle('is-active', el === btn);
     });
-  }
+    render();
+  });
 
-  // Re-render smoothly on theme switch or viewport resize
+  window.addEventListener('currencychange', render);
   window.addEventListener('themechange', render);
   window.addEventListener('resize', render);
 

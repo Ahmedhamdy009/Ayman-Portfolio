@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تفاصيل دراسة الحالة | أيمن — Media Buyer</title>
-  <meta name="description" content="دراسة حالة تفصيلية لحملة إعلانات ممولة مع مقارنة الأداء قبل وبعد التحسين." />
+  <meta name="description" content="دراسة حالة تفصيلية لحملة إعلانات ممولة في السوق المصري مع دعم تعدد العملات." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -23,24 +23,28 @@
         <span class="brand-mark" id="brand-monogram">AY</span>
         <span>
           <span id="brand-name">أيمن</span>
-          <span class="brand-sub" id="brand-role">Performance Media Buyer</span>
+          <span class="brand-sub" id="brand-role">خبير إعلانات الأداء في مصر</span>
         </span>
       </a>
 
       <nav aria-label="التنقل الرئيسي">
         <ul class="nav-links" id="nav-links">
-          <li><a href="index.html#analytics-dashboard">لوحة النتائج</a></li>
-          <li><a href="portfolio.html" class="is-active">البورتفوليو</a></li>
-          <li><a href="index.html#services">الخدمات</a></li>
-          <li><a href="index.html#contact">تواصل معي</a></li>
+          <li><a href="index.html#analytics-dashboard">غرفة النتائج</a></li>
+          <li><a href="index.html#profit-simulator">حاسبة الأرباح</a></li>
+          <li><a href="portfolio.html" class="is-active">كل المشاريع</a></li>
+          <li><a href="index.html#contact">تواصل</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
+        <div class="currency-switcher-wrap">
+          <label for="currency-display-select">العملة:</label>
+          <select id="currency-display-select" class="currency-select" aria-label="اختيار عملة العرض"></select>
+        </div>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر">
           <span id="theme-icon" aria-hidden="true">☀</span>
         </button>
-        <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta-desktop">احجز تحليل حسابك</a>
+        <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta-desktop">احجز فحص حسابك</a>
         <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="فتح القائمة">
           <span aria-hidden="true">☰</span>
         </button>
@@ -52,7 +56,7 @@
     <section class="section">
       <div class="container">
         <div style="margin-bottom:1.25rem;">
-          <a href="portfolio.html" class="btn btn-ghost btn-sm">← العودة إلى معرض الأعمال</a>
+          <a href="portfolio.html" class="btn btn-ghost btn-sm">← العودة إلى أرشيف المشاريع</a>
         </div>
 
         <div id="case-study-root"></div>
@@ -65,7 +69,7 @@
     <div class="container">
       <div class="footer-bottom" style="border-top:0;padding-top:0;">
         <span id="footer-copyright">© 2026 جميع الحقوق محفوظة.</span>
-        <a href="index.html#contact" class="btn btn-primary btn-sm">اطلب نتائج مشابهة لمشروعك</a>
+        <a href="index.html#contact" class="btn btn-primary btn-sm">اطلب نتائج مشابهة لمشروعك في مصر</a>
       </div>
     </div>
   </footer>

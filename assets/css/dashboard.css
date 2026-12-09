@@ -1,12 +1,13 @@
 /* ==========================================================================
-   Analytics Dashboard, Filters, Charts & Case Study Detail Styles
+   Analytics Cockpit, Ads Manager Table, Egyptian COD Profit Simulator,
+   & Case Study Detail Styles
    ========================================================================== */
 
 .dashboard-shell {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: clamp(1.2rem, 3vw, 2rem);
+  padding: clamp(1.15rem, 3vw, 1.9rem);
   box-shadow: var(--shadow-lg);
 }
 
@@ -15,32 +16,32 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1.5rem;
+  gap: 0.9rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.35rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .filter-groups {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem 1.25rem;
+  gap: 0.75rem 1rem;
   align-items: center;
 }
 
 .filter-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .filter-pill {
-  padding: 0.45rem 0.9rem;
+  padding: 0.42rem 0.85rem;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-secondary);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   transition: all var(--transition-fast);
 }
@@ -57,40 +58,51 @@
 }
 
 .filter-select {
-  padding: 0.5rem 0.95rem;
+  padding: 0.46rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
-.data-source-pill {
+.view-mode-switch {
   display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--radius-full);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.78rem;
-  color: var(--text-secondary);
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.22rem;
+  gap: 0.22rem;
 }
 
-/* KPI Strip inside Dashboard */
+.view-mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0.4rem 0.85rem;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.view-mode-btn.is-active {
+  background: var(--color-primary);
+  color: var(--text-on-primary);
+}
+
+/* KPI Grid */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.85rem;
-  margin-bottom: 1.5rem;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
 }
 
 .kpi-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1rem;
-  transition: border-color var(--transition-fast);
+  padding: 0.95rem;
 }
 
 .kpi-card:hover {
@@ -98,24 +110,22 @@
 }
 
 .kpi-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.78rem;
+  display: block;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
 }
 
 .kpi-number {
-  font-size: 1.32rem;
-  font-weight: 800;
-  color: var(--text-primary);
+  display: block;
+  font-size: 1.24rem;
+  font-weight: 900;
 }
 
 .kpi-sub {
   display: block;
-  margin-top: 0.25rem;
-  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--color-primary);
 }
@@ -124,15 +134,15 @@
 .charts-grid {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
 }
 
 .chart-panel {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.2rem;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
 }
@@ -142,21 +152,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   flex-wrap: wrap;
 }
 
 .chart-panel-head h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 800;
 }
 
 .chart-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  font-size: 0.78rem;
+  gap: 0.8rem;
+  font-size: 0.76rem;
   color: var(--text-secondary);
 }
 
@@ -194,62 +204,170 @@
   box-shadow: var(--shadow-md);
   opacity: 0;
   transition: opacity 120ms ease;
-  z-index: 20;
-  min-width: 145px;
+  z-index: 25;
+  min-width: 160px;
 }
 
 .chart-tooltip.is-visible {
   opacity: 1;
 }
 
-/* Funnel Breakdown Bar */
+/* Ads Manager Authentic Table View */
+.ads-table-wrap {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  margin-bottom: 1.2rem;
+}
+
+.ads-manager-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+  font-size: 0.85rem;
+}
+
+.ads-manager-table th,
+.ads-manager-table td {
+  padding: 0.85rem 0.95rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ads-manager-table th {
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ads-manager-table tbody tr:hover {
+  background: rgba(0, 229, 153, 0.04);
+}
+
+.delivery-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.delivery-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+/* Funnel */
 .funnel-panel {
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.2rem;
+  padding: 1.15rem;
 }
 
 .funnel-steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.9rem;
-  margin-top: 0.9rem;
+  gap: 0.85rem;
+  margin-top: 0.85rem;
 }
 
 .funnel-step {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.95rem;
-  position: relative;
+  padding: 0.9rem;
 }
 
 .funnel-bar-track {
   height: 6px;
-  background: var(--bg-elevated);
+  background: var(--bg-input);
   border-radius: var(--radius-full);
   overflow: hidden;
-  margin-top: 0.65rem;
+  margin-top: 0.6rem;
 }
 
 .funnel-bar-fill {
   height: 100%;
   border-radius: var(--radius-full);
-  background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
-  transition: width 450ms var(--ease-out);
+  background: linear-gradient(90deg, var(--color-cyan), var(--color-primary));
+  transition: width 420ms var(--ease-out);
 }
 
-/* Portfolio Archive Toolbar */
+/* Egyptian COD & Break-Even Profit Simulator */
+.simulator-shell {
+  background: linear-gradient(145deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.3rem, 3vw, 2.2rem);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.75rem;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+}
+
+.sim-sliders {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.sim-control {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+}
+
+.sim-control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.sim-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.sim-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.sim-result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.1rem;
+}
+
+.sim-result-card--highlight {
+  grid-column: 1 / -1;
+  border-color: var(--border-accent);
+  background: linear-gradient(135deg, rgba(0, 229, 153, 0.1), rgba(0, 210, 255, 0.06));
+}
+
+/* Archive & Single Case Study */
 .archive-controls {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.25rem;
+  padding: 1.2rem;
   display: grid;
   grid-template-columns: 1.3fr repeat(3, 0.7fr);
   gap: 0.85rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .archive-summary {
@@ -258,7 +376,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
   padding: 0.9rem 1.2rem;
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
@@ -266,13 +384,12 @@
   font-size: 0.9rem;
 }
 
-/* Case Study Single Page */
 .case-hero-card {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 3.5vw, 2.5rem);
-  margin-bottom: 2rem;
+  padding: clamp(1.4rem, 3.5vw, 2.3rem);
+  margin-bottom: 1.8rem;
 }
 
 .before-after-table {
@@ -286,14 +403,14 @@
 
 .before-after-table th,
 .before-after-table td {
-  padding: 0.95rem 1.1rem;
+  padding: 0.88rem 1rem;
   border-bottom: 1px solid var(--border-subtle);
   text-align: right;
 }
 
 .before-after-table th {
   background: var(--bg-elevated);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--text-secondary);
 }
 
@@ -304,16 +421,16 @@
 
 .case-detail-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 1.5rem;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.4rem;
 }
 
 .detail-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.5rem;
-  margin-bottom: 1.25rem;
+  padding: 1.4rem;
+  margin-bottom: 1.2rem;
 }
 
 .detail-card h2,
@@ -326,6 +443,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
   .charts-grid,
+  .simulator-shell,
   .case-detail-grid {
     grid-template-columns: 1fr;
   }
@@ -335,9 +453,8 @@
 }
 
 @media (max-width: 680px) {
-  .kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .kpi-grid,
+  .sim-results-grid,
   .funnel-steps,
   .archive-controls {
     grid-template-columns: 1fr;
