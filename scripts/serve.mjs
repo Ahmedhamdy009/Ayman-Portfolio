@@ -19,10 +19,48 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
 };
 
+const clients = new Set();
+const LIVE_RELOAD_SNIPPET = `
+<script>
+(() => {
+  const es = new EventSource('/__live-reload');
+  es.onmessage = (e) => { if (e.data === 'reload') location.reload(); };
+})();
+</script></body>`;
+
+let debounceTimer = null;
+for (const dir of ['.', 'data', 'assets/css', 'assets/js']) {
+  const full = path.join(ROOT, dir);
+  if (fs.existsSync(full)) {
+    fs.watch(full, (_event, filename) => {
+      if (!filename || filename.startsWith('.git')) return;
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        for (const res of clients) {
+          res.write('data: reload\n\n');
+        }
+      }, 120);
+    });
+  }
+}
+
 const server = http.createServer((req, res) => {
   const reqPath = (req.url || '/').split('?')[0];
+
+  if (reqPath === '/__live-reload') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      Connection: 'keep-alive',
+    });
+    res.write('retry: 1000\n\n');
+    clients.add(res);
+    req.on('close', () => clients.delete(res));
+    return;
+  }
+
   const safePath = path.normalize(reqPath).replace(/^(\.\.[/\\])+/, '');
-  let filePath = path.join(ROOT, safePath === '/' || safePath === '\\' ? 'index.html' : safePath);
+  const filePath = path.join(ROOT, safePath === '/' || safePath === '\\' ? 'index.html' : safePath);
 
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
@@ -38,11 +76,18 @@ const server = http.createServer((req, res) => {
     }
 
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+    if (ext === '.html') {
+      const html = fs.readFileSync(filePath, 'utf8').replace('</body>', LIVE_RELOAD_SNIPPET);
+      res.writeHead(200, { 'Content-Type': MIME_TYPES[ext], 'Cache-Control': 'no-store' });
+      res.end(html);
+      return;
+    }
+
+    res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
     fs.createReadStream(filePath).pipe(res);
   });
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Local server running at http://127.0.0.1:${PORT}`);
+  console.log(`Local live-reload server running at http://127.0.0.1:${PORT}`);
 });
