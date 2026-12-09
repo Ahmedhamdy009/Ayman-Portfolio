@@ -3,15 +3,21 @@
     "name": "أيمن",
     "fullName": "أيمن — Media Buyer للسوق المصري",
     "monogram": "AY",
-    "roleBadge": "خبير إعلانات الأداء والتجارة الإلكترونية في مصر",
-    "availabilityText": "متاح حالياً لاستلام حسابين إعلانيين في مصر لهذا الشهر",
-    "defaultTheme": "dark",
+    "roleBadge": "خبير شراء مساحات إعلانية — مصر",
+    "availabilityText": "متاح حالياً لاستلام حسابين إعلانيين في مصر",
+    "defaultTheme": "light",
     "copyrightYear": "2026"
+  },
+  "owner": {
+    "photoUrl": "assets/images/owner-placeholder.svg",
+    "photoAlt": "صورة أيمن — متخصص الإعلانات الممولة في مصر",
+    "city": "القاهرة، مصر",
+    "experience": "+5 سنوات في السوق المصري",
+    "specialty": "Meta • TikTok • Google Ads"
   },
   "currency": {
     "primary": "EGP",
     "defaultDisplay": "EGP",
-    "showOriginalTag": true,
     "currencies": {
       "EGP": { "code": "EGP", "symbol": "ج.م", "name": "جنيه مصري", "rateToEgp": 1, "position": "after" },
       "USD": { "code": "USD", "symbol": "$", "name": "دولار أمريكي", "rateToEgp": 50, "position": "before" },
@@ -24,7 +30,7 @@
     "email": "ayman.media@example.com",
     "whatsappNumber": "201000000000",
     "whatsappDisplay": "+20 100 000 0000",
-    "location": "القاهرة، مصر — إدارة حملات البراندات والمتاجر والشركات في جميع المحافظات",
+    "location": "القاهرة، مصر — إدارة حملات البراندات والشركات في جميع المحافظات",
     "socials": [
       { "label": "LinkedIn", "url": "https://linkedin.com" },
       { "label": "Facebook", "url": "https://facebook.com" },

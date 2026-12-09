@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أرشيف المشاريع ودراسات الحالة في مصر | أيمن — Media Buyer</title>
-  <meta name="description" content="استعرض كافة دراسات الحالة والحملات الإعلانية في السوق المصري مع دعم تعدد العملات والتحويل التلقائي للجنيه المصري." />
+  <title>كل المشاريع ودراسات الحالة | أيمن — Media Buyer</title>
+  <meta name="description" content="استعرض كافة دراسات الحالة والحملات الإعلانية في السوق المصري مع دعم تعدد العملات." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="assets/css/dashboard.css" />
 </head>
 <body data-page="portfolio">
-  <a class="skip-link" href="#main-content">تخطي إلى المحتوى الرئيسي</a>
+  <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 
   <!-- WP_PART: header -->
   <header class="site-header">
@@ -23,15 +23,15 @@
         <span class="brand-mark" id="brand-monogram">AY</span>
         <span>
           <span id="brand-name">أيمن</span>
-          <span class="brand-sub" id="brand-role">خبير إعلانات الأداء في مصر</span>
+          <span class="brand-sub" id="brand-role">خبير شراء مساحات إعلانية — مصر</span>
         </span>
       </a>
 
       <nav aria-label="التنقل الرئيسي">
         <ul class="nav-links" id="nav-links">
-          <li><a href="index.html#analytics-dashboard">غرفة النتائج</a></li>
-          <li><a href="index.html#profit-simulator">حاسبة الأرباح</a></li>
+          <li><a href="index.html#analytics-dashboard">الشغل والأرقام</a></li>
           <li><a href="portfolio.html" class="is-active">كل المشاريع</a></li>
+          <li><a href="index.html#profit-simulator">حاسبة الأرباح</a></li>
           <li><a href="index.html#contact">تواصل</a></li>
         </ul>
       </nav>
@@ -42,10 +42,10 @@
           <select id="currency-display-select" class="currency-select" aria-label="اختيار عملة العرض"></select>
         </div>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="تبديل المظهر">
-          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-icon" aria-hidden="true">☾</span>
         </button>
-        <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta-desktop">احجز فحص حسابك</a>
-        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="فتح القائمة">
+        <a href="index.html#contact" class="btn btn-primary btn-sm nav-cta-desktop">تواصل للشغل</a>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="القائمة">
           <span aria-hidden="true">☰</span>
         </button>
       </div>
@@ -53,14 +53,16 @@
   </header>
 
   <main id="main-content">
-    <section class="section" style="padding-bottom:2rem;">
+    <section class="section" style="border-bottom:0;">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">سجل الحملات في السوق المصري</span>
-          <h1 class="section-title">أرشيف دراسات الحالة الكامل</h1>
-          <p class="section-subtitle">
-            بدّل عملة العرض من الأعلى في أي لحظة لمشاهدة المشاريع بعملتها الأصلية أو موحدة بالكامل بالجنيه المصري.
-          </p>
+          <div>
+            <span class="section-eyebrow">سجل الشغل الكامل</span>
+            <h1 class="section-title">جميع دراسات الحالة في السوق المصري</h1>
+            <p class="section-subtitle">
+              صفّ المشاريع حسب المنصة أو القطاع، وبدّل عملة العرض لمشاهدة السعر الأصلي أو الموحد بالجنيه المصري.
+            </p>
+          </div>
         </div>
 
         <div class="archive-controls">
@@ -85,7 +87,7 @@
             <select id="portfolio-niche">
               <option value="all">جميع القطاعات</option>
               <option value="ecommerce">تجارة إلكترونية</option>
-              <option value="leadgen">توليد عملاء</option>
+              <option value="leadgen">عقارات وتوليد عملاء</option>
               <option value="saas">برمجيات SaaS</option>
               <option value="local">عيادات وخدمات محلية</option>
             </select>
@@ -107,13 +109,12 @@
     </section>
   </main>
 
-  <!-- Quick Case Study X-Ray Modal -->
   <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <div id="modal-case-badges" style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.45rem;"></div>
-          <h3 id="modal-case-title" style="margin:0;">فحص سريع لدراسة الحالة</h3>
+          <div id="modal-case-badges" style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;"></div>
+          <h3 id="modal-case-title" style="margin:0;">تفاصيل سريعة</h3>
         </div>
         <button class="icon-btn" id="modal-close-btn" type="button" aria-label="إغلاق">✕</button>
       </div>
@@ -123,11 +124,9 @@
 
   <!-- WP_PART: footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom" style="border-top:0;padding-top:0;">
-        <span id="footer-copyright">© 2026 جميع الحقوق محفوظة.</span>
-        <a href="index.html" class="btn btn-ghost btn-sm">العودة للصفحة الرئيسية</a>
-      </div>
+    <div class="container footer-row">
+      <span id="footer-copyright">© 2026 أيمن — القاهرة، مصر</span>
+      <div class="footer-links-inline" id="footer-links-inline"></div>
     </div>
   </footer>
 

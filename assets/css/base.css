@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base Styles, Telemetry Backdrop & RTL/LTR Numeric Precision
+   Base Styles - Clean Editorial Grid & Crisp RTL/LTR Numeric Formatting
    ========================================================================== */
 
 *,
@@ -19,35 +19,9 @@ body {
   font-family: var(--font-ar);
   background-color: var(--bg-page);
   color: var(--text-primary);
-  line-height: 1.7;
+  line-height: 1.65;
   overflow-x: hidden;
   transition: background-color var(--transition-base), color var(--transition-base);
-}
-
-/* Telemetry Ambient Aura & Micro-Grid */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background-image:
-    radial-gradient(circle at 12% 10%, rgba(0, 229, 153, 0.11), transparent 36%),
-    radial-gradient(circle at 88% 18%, rgba(0, 210, 255, 0.09), transparent 34%),
-    radial-gradient(circle at 50% 85%, rgba(124, 92, 255, 0.07), transparent 42%);
-  pointer-events: none;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    radial-gradient(var(--border-strong) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 85% 65% at 50% 8%, #000 35%, transparent 100%);
-  opacity: 0.45;
-  pointer-events: none;
 }
 
 img,
@@ -75,7 +49,7 @@ button {
 
 :focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 .skip-link {
@@ -84,8 +58,8 @@ button {
   right: 1rem;
   background: var(--color-primary);
   color: var(--text-on-primary);
-  padding: 0.65rem 1.1rem;
-  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-xs);
   font-weight: 700;
   z-index: 9999;
 }
@@ -101,49 +75,44 @@ button {
 
 .section {
   padding-block: var(--section-py);
-  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .section-header {
-  max-width: 760px;
-  margin-bottom: 2.5rem;
-}
-
-.section-header--center {
-  margin-inline: auto;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2rem;
 }
 
 .section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.32rem 0.9rem;
-  border-radius: var(--radius-full);
-  background: var(--color-primary-soft);
-  border: 1px solid var(--border-accent);
-  color: var(--color-primary);
-  font-size: 0.82rem;
+  display: inline-block;
+  font-size: 0.78rem;
   font-weight: 800;
-  margin-bottom: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.45rem;
 }
 
 .section-title {
-  margin: 0 0 0.7rem;
-  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
-  line-height: 1.24;
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.22;
   font-weight: 900;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .section-subtitle {
-  margin: 0;
+  margin: 0.45rem 0 0;
   color: var(--text-secondary);
-  font-size: clamp(0.98rem, 1.45vw, 1.1rem);
+  font-size: 0.98rem;
+  max-width: 60ch;
 }
 
 .num,
-.metric-val,
 .ltr-val {
   direction: ltr;
   unicode-bidi: isolate;
@@ -164,13 +133,6 @@ button {
   unicode-bidi: isolate;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-cyan) 52%, var(--color-secondary) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -184,8 +146,8 @@ button {
 
 [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
 }
 
 [data-reveal].is-visible {

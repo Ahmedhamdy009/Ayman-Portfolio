@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 528" fill="none">
+  <rect width="480" height="528" fill="#E6E1D6"/>
+  <rect x="20" y="20" width="440" height="488" rx="14" stroke="#CFC7B8" stroke-width="1.5"/>
+  <circle cx="240" cy="186" r="64" fill="#D5CEC0" stroke="#115E46" stroke-width="2"/>
+  <path d="M128 410C128 338 178 290 240 290C302 290 352 338 352 410" fill="#D5CEC0" stroke="#115E46" stroke-width="2"/>
+  <text x="240" y="198" text-anchor="middle" fill="#115E46" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="800">AY</text>
+  <text x="240" y="452" text-anchor="middle" fill="#4A5058" font-family="Cairo, Arial, sans-serif" font-size="16" font-weight="700">مساحة صورة صاحب الموقع (أيمن)</text>
+  <text x="240" y="476" text-anchor="middle" fill="#767C85" font-family="Inter, Arial, sans-serif" font-size="12">assets/images/owner.jpg</text>
+</svg>

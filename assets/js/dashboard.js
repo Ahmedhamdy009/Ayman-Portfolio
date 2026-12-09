@@ -8,7 +8,6 @@ import {
   formatRoas,
 } from './data-adapter.js';
 import {
-  drawHeroSparkChart,
   drawPlatformChart,
   drawTrendChart,
 } from './charts.js';
@@ -29,21 +28,14 @@ export function initDashboard(siteData, getDisplayCurrency) {
     viewMode: 'charts',
   };
 
-  const heroCanvas = document.getElementById('hero-spark-canvas');
   const trendCanvas = document.getElementById('trend-chart-canvas');
   const trendTooltip = document.getElementById('trend-chart-tooltip');
   const platformCanvas = document.getElementById('platform-chart-canvas');
   const platformTooltip = document.getElementById('platform-chart-tooltip');
   const kpiGrid = document.getElementById('dashboard-kpi-grid');
-  const funnelContainer = document.getElementById('dashboard-funnel-steps');
   const chartsViewEl = document.getElementById('dashboard-charts-view');
   const tableViewEl = document.getElementById('dashboard-table-view');
   const tableBodyEl = document.getElementById('ads-manager-tbody');
-  const sourceStatus = document.getElementById('data-source-status');
-
-  if (sourceStatus && campaigns.sourceLabel) {
-    sourceStatus.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span>${campaigns.sourceLabel}</span>`;
-  }
 
   function resolveTotalCurrency(mode) {
     return mode === 'ORIGINAL' ? (config?.currency?.primary || 'EGP') : mode;
@@ -83,31 +75,30 @@ export function initDashboard(siteData, getDisplayCurrency) {
 
     const roas = totals.spend > 0 ? totals.revenue / totals.spend : 0;
     const ctr = totals.impressions > 0 ? (totals.clicks / totals.impressions) * 100 : 0;
-    const cpc = totals.clicks > 0 ? totals.spend / totals.clicks : 0;
     const cpa = totals.conversions > 0 ? totals.spend / totals.conversions : 0;
-    const cvr = totals.clicks > 0 ? (totals.conversions / totals.clicks) * 100 : 0;
-
-    // Update Hero Preview KPIs dynamically with currency
-    const allConverted = convertSeries(campaigns.monthlySeries || [], totalCur);
-    const last6 = allConverted.slice(-6);
-    const l6Spend = last6.reduce((s, r) => s + r.convSpend, 0);
-    const l6Rev = last6.reduce((s, r) => s + r.convRevenue, 0);
-    const l6Roas = l6Spend > 0 ? l6Rev / l6Spend : 0;
-    const pSpend = document.getElementById('preview-spend');
-    const pRev = document.getElementById('preview-revenue');
-    const pRoas = document.getElementById('preview-roas');
-    if (pSpend) pSpend.textContent = formatMoney(l6Spend, totalCur, currenciesMap);
-    if (pRev) pRev.textContent = formatMoney(l6Rev, totalCur, currenciesMap);
-    if (pRoas) pRoas.textContent = formatRoas(l6Roas);
 
     if (kpiGrid) {
       const kpis = [
-        { label: 'إجمالي الإنفاق الموحد', value: formatMoney(totals.spend, totalCur, currenciesMap), sub: `بـ ${currenciesMap[totalCur]?.name || totalCur}` },
-        { label: 'الإيرادات المحققة', value: formatMoney(totals.revenue, totalCur, currenciesMap), sub: 'مبيعات/قيمة محققة' },
-        { label: 'العائد الإجمالي ROAS', value: formatRoas(roas), sub: 'Blended ROAS' },
-        { label: 'نسبة النقر CTR', value: formatPercent(ctr), sub: `${formatCompactNumber(totals.clicks)} نقرة` },
-        { label: 'تكلفة النقرة CPC', value: formatMoney(cpc, totalCur, currenciesMap, 2), sub: 'متوسط النقرة' },
-        { label: 'تكلفة التحويل CPA', value: formatMoney(cpa, totalCur, currenciesMap, 1), sub: `${formatCompactNumber(totals.conversions)} تحويل` },
+        {
+          label: 'الإنفاق الإعلاني الموحد',
+          value: formatMoney(totals.spend, totalCur, currenciesMap),
+          sub: `محوّل بالكامل إلى ${currenciesMap[totalCur]?.name || totalCur}`,
+        },
+        {
+          label: 'المبيعات / العائد المحقق',
+          value: formatMoney(totals.revenue, totalCur, currenciesMap),
+          sub: `${formatCompactNumber(totals.conversions)} تحويل مؤكد`,
+        },
+        {
+          label: 'متوسط العائد (ROAS)',
+          value: formatRoas(roas),
+          sub: 'صافي العائد على الإنفاق',
+        },
+        {
+          label: 'متوسط تكلفة النتيجة (CPA)',
+          value: formatMoney(cpa, totalCur, currenciesMap, 1),
+          sub: `CTR ${formatPercent(ctr)}`,
+        },
       ];
 
       kpiGrid.innerHTML = kpis
@@ -122,31 +113,6 @@ export function initDashboard(siteData, getDisplayCurrency) {
         .join('');
     }
 
-    if (funnelContainer) {
-      const engaged = Math.round(totals.conversions * 2.4);
-      const funnelData = [
-        { title: 'مرات الظهور', val: formatCompactNumber(totals.impressions), sub: '100% وصول إعلاني', pct: 100 },
-        { title: 'النقرات المؤهلة', val: formatCompactNumber(totals.clicks), sub: `CTR ${formatPercent(ctr)}`, pct: Math.min(100, Math.max(18, ctr * 14)) },
-        { title: 'إضافة للسلة / تفاعل', val: formatCompactNumber(engaged), sub: 'نية شرائية قوية', pct: Math.min(100, Math.max(14, cvr * 8)) },
-        { title: 'الطلبات / العملاء', val: formatCompactNumber(totals.conversions), sub: `CVR ${formatPercent(cvr)}`, pct: Math.min(100, Math.max(8, cvr * 5.5)) },
-      ];
-
-      funnelContainer.innerHTML = funnelData
-        .map(
-          (step) => `
-          <div class="funnel-step">
-            <span style="font-size:0.78rem;color:var(--text-muted);">${step.title}</span>
-            <div style="font-size:1.25rem;font-weight:900;margin-top:0.2rem;" class="num">${step.val}</div>
-            <span style="font-size:0.76rem;color:var(--color-primary);font-weight:700;">${step.sub}</span>
-            <div class="funnel-bar-track">
-              <div class="funnel-bar-fill" style="width:${step.pct}%"></div>
-            </div>
-          </div>`,
-        )
-        .join('');
-    }
-
-    // Authentic Ads Manager Table View
     if (tableBodyEl) {
       const matchedCases = (campaigns.caseStudies || []).filter((c) => {
         const matchPlat = state.platform === 'all' || (c.platforms || []).includes(state.platform);
@@ -171,11 +137,11 @@ export function initDashboard(siteData, getDisplayCurrency) {
               <td class="ltr-val" style="font-weight:700;">${escapeHtml((c.platformLabels || []).join(' + '))}</td>
               <td>
                 <div class="egp-val" style="font-weight:800;">${spendDual.primary}</div>
-                ${spendDual.secondary ? `<div style="font-size:0.72rem;color:var(--color-amber);">${spendDual.secondary}</div>` : ''}
+                ${spendDual.secondary ? `<div style="font-size:0.72rem;color:var(--color-copper);font-weight:700;">${spendDual.secondary}</div>` : ''}
               </td>
               <td>
                 <div class="egp-val" style="font-weight:800;color:var(--color-primary);">${revDual.primary}</div>
-                ${revDual.secondary ? `<div style="font-size:0.72rem;color:var(--color-amber);">${revDual.secondary}</div>` : ''}
+                ${revDual.secondary ? `<div style="font-size:0.72rem;color:var(--color-copper);font-weight:700;">${revDual.secondary}</div>` : ''}
               </td>
               <td class="num">${c.ctr}%</td>
               <td class="egp-val">${cpaDual.primary}</td>
@@ -185,7 +151,6 @@ export function initDashboard(siteData, getDisplayCurrency) {
         .join('');
     }
 
-    // Toggle Views
     if (chartsViewEl && tableViewEl) {
       chartsViewEl.style.display = state.viewMode === 'charts' ? 'grid' : 'none';
       tableViewEl.style.display = state.viewMode === 'table' ? 'block' : 'none';
@@ -205,7 +170,6 @@ export function initDashboard(siteData, getDisplayCurrency) {
       };
     });
 
-    drawHeroSparkChart(heroCanvas, allConverted);
     if (state.viewMode === 'charts') {
       drawTrendChart(trendCanvas, trendTooltip, series, totalCur, currenciesMap);
       drawPlatformChart(platformCanvas, platformTooltip, platformMap, totalCur, currenciesMap);

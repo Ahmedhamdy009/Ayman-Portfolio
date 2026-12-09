@@ -1,5 +1,5 @@
 /**
- * Interactive High-DPI Canvas Charts (Multi-Currency & Theme-Reactive)
+ * Editorial Financial Canvas Charts (Multi-Currency & Light/Dark Theme Reactive)
  */
 
 import { formatMoney } from './data-adapter.js';
@@ -7,14 +7,13 @@ import { formatMoney } from './data-adapter.js';
 function getThemeColors() {
   const styles = getComputedStyle(document.documentElement);
   return {
-    primary: styles.getPropertyValue('--color-primary').trim() || '#00e599',
-    cyan: styles.getPropertyValue('--color-cyan').trim() || '#00d2ff',
-    secondary: styles.getPropertyValue('--color-secondary').trim() || '#7c5cff',
-    amber: styles.getPropertyValue('--color-amber').trim() || '#ffb020',
-    text: styles.getPropertyValue('--text-primary').trim() || '#f8fafc',
-    muted: styles.getPropertyValue('--text-muted').trim() || '#64748b',
-    grid: styles.getPropertyValue('--border-subtle').trim() || 'rgba(148,163,184,0.14)',
-    card: styles.getPropertyValue('--bg-card').trim() || '#101624',
+    primary: styles.getPropertyValue('--color-primary').trim() || '#115e46',
+    secondary: styles.getPropertyValue('--color-secondary').trim() || '#1e293b',
+    copper: styles.getPropertyValue('--color-copper').trim() || '#b45309',
+    text: styles.getPropertyValue('--text-primary').trim() || '#141619',
+    muted: styles.getPropertyValue('--text-muted').trim() || '#767c85',
+    grid: styles.getPropertyValue('--border-subtle').trim() || '#e2ddd3',
+    card: styles.getPropertyValue('--bg-card').trim() || '#ffffff',
   };
 }
 
@@ -22,7 +21,7 @@ function setupCanvas(canvas) {
   if (!canvas || !canvas.parentElement) return null;
   const rect = canvas.parentElement.getBoundingClientRect();
   const width = Math.max(240, Math.floor(rect.width));
-  const height = Math.max(140, Math.floor(rect.height));
+  const height = Math.max(150, Math.floor(rect.height));
   const dpr = window.devicePixelRatio || 1;
   canvas.width = width * dpr;
   canvas.height = height * dpr;
@@ -39,67 +38,6 @@ function compactMoneyAxis(val, currencyCode, currenciesMap) {
   return `${Math.round(val)} ${sym}`;
 }
 
-export function drawHeroSparkChart(canvas, convertedSeries) {
-  const setup = setupCanvas(canvas);
-  if (!setup || !convertedSeries?.length) return;
-  const { ctx, width, height } = setup;
-  const colors = getThemeColors();
-  const slice = convertedSeries.slice(-6);
-
-  const pad = { top: 16, right: 16, bottom: 24, left: 16 };
-  const plotW = width - pad.left - pad.right;
-  const plotH = height - pad.top - pad.bottom;
-  const maxRev = Math.max(...slice.map((d) => d.convRevenue), 1) * 1.12;
-
-  const pts = slice.map((d, idx) => ({
-    x: pad.left + (idx / Math.max(1, slice.length - 1)) * plotW,
-    y: pad.top + plotH - (d.convRevenue / maxRev) * plotH,
-    label: d.month,
-  }));
-
-  ctx.strokeStyle = colors.grid;
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 3; i += 1) {
-    const y = pad.top + (plotH / 3) * i;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, y);
-    ctx.lineTo(width - pad.right, y);
-    ctx.stroke();
-  }
-
-  const grad = ctx.createLinearGradient(0, pad.top, 0, height - pad.bottom);
-  grad.addColorStop(0, 'rgba(0, 229, 153, 0.36)');
-  grad.addColorStop(1, 'rgba(0, 229, 153, 0.0)');
-
-  ctx.beginPath();
-  ctx.moveTo(pts[0].x, height - pad.bottom);
-  pts.forEach((p) => ctx.lineTo(p.x, p.y));
-  ctx.lineTo(pts[pts.length - 1].x, height - pad.bottom);
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
-
-  ctx.beginPath();
-  pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-  ctx.strokeStyle = colors.primary;
-  ctx.lineWidth = 2.6;
-  ctx.stroke();
-
-  ctx.font = '600 11px Cairo, sans-serif';
-  ctx.textAlign = 'center';
-  pts.forEach((p) => {
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2);
-    ctx.fillStyle = colors.card;
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = colors.primary;
-    ctx.stroke();
-    ctx.fillStyle = colors.muted;
-    ctx.fillText(p.label, p.x, height - 6);
-  });
-}
-
 export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, currenciesMap) {
   const setup = setupCanvas(canvas);
   if (!setup) return;
@@ -114,7 +52,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
     return;
   }
 
-  const pad = { top: 24, right: 20, bottom: 34, left: 68 };
+  const pad = { top: 24, right: 18, bottom: 34, left: 68 };
   const plotW = width - pad.left - pad.right;
   const plotH = height - pad.top - pad.bottom;
   const maxVal = Math.max(...series.map((d) => Math.max(d.convRevenue, d.convSpend)), 1) * 1.15;
@@ -147,12 +85,12 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
 
     ctx.fillStyle = colors.secondary;
     ctx.beginPath();
-    ctx.roundRect(cx - barW - 2, pad.top + plotH - spendH, barW, spendH, [4, 4, 0, 0]);
+    ctx.roundRect(cx - barW - 2, pad.top + plotH - spendH, barW, spendH, [3, 3, 0, 0]);
     ctx.fill();
 
     ctx.fillStyle = colors.primary;
     ctx.beginPath();
-    ctx.roundRect(cx + 2, pad.top + plotH - revH, barW, revH, [4, 4, 0, 0]);
+    ctx.roundRect(cx + 2, pad.top + plotH - revH, barW, revH, [3, 3, 0, 0]);
     ctx.fill();
 
     ctx.fillStyle = colors.muted;
@@ -175,7 +113,7 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
     if (idx === 0) ctx.moveTo(cx, ry);
     else ctx.lineTo(cx, ry);
   });
-  ctx.strokeStyle = colors.amber;
+  ctx.strokeStyle = colors.copper;
   ctx.lineWidth = 2.2;
   ctx.stroke();
 
@@ -184,8 +122,8 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
     const roas = d.convSpend > 0 ? d.convRevenue / d.convSpend : 0;
     const ry = pad.top + plotH - (roas / maxRoas) * plotH;
     ctx.beginPath();
-    ctx.arc(cx, ry, 3.6, 0, Math.PI * 2);
-    ctx.fillStyle = colors.amber;
+    ctx.arc(cx, ry, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = colors.copper;
     ctx.fill();
   });
 
@@ -202,13 +140,13 @@ export function drawTrendChart(canvas, tooltipEl, series, displayCurrency, curre
       const d = hit.data;
       const roas = d.convSpend > 0 ? (d.convRevenue / d.convSpend).toFixed(2) : '0.00';
       const origNote = d.currency !== displayCurrency
-        ? `<div style="color:var(--color-amber);font-size:0.72rem;margin-top:2px;">الأصل: ${formatMoney(d.spend, d.currency, currenciesMap)}</div>`
+        ? `<div style="color:var(--color-copper);font-size:0.72rem;margin-top:2px;">الأصل: ${formatMoney(d.spend, d.currency, currenciesMap)}</div>`
         : '';
       tooltipEl.innerHTML = `
         <div style="font-weight:800;margin-bottom:4px;">${d.month}</div>
         <div>الإنفاق: <span class="num">${formatMoney(d.convSpend, displayCurrency, currenciesMap)}</span></div>
         <div>الإيرادات: <span class="num" style="color:var(--color-primary)">${formatMoney(d.convRevenue, displayCurrency, currenciesMap)}</span></div>
-        <div>العائد: <span class="num" style="color:var(--color-amber)">${roas}x ROAS</span></div>
+        <div>العائد: <span class="num" style="color:var(--color-copper)">${roas}x ROAS</span></div>
         ${origNote}
       `;
       tooltipEl.style.left = `${Math.min(width - 175, Math.max(8, mx - 75))}px`;
@@ -237,10 +175,10 @@ export function drawPlatformChart(canvas, tooltipEl, platformTotals, displayCurr
   }
 
   const palette = {
-    meta: '#3b82f6',
-    tiktok: '#00d2ff',
-    google: '#00e599',
-    snapchat: '#ffb020',
+    meta: '#1d4ed8',
+    tiktok: '#0f766e',
+    google: '#115e46',
+    snapchat: '#b45309',
   };
 
   const cx = width < 360 ? width / 2 : width * 0.34;
@@ -280,7 +218,7 @@ export function drawPlatformChart(canvas, tooltipEl, platformTotals, displayCurr
       const pct = ((item.revenue / grandTotal) * 100).toFixed(1);
       ctx.fillStyle = palette[item.platform] || colors.secondary;
       ctx.beginPath();
-      ctx.roundRect(lx, ly - 9, 10, 10, 3);
+      ctx.roundRect(lx, ly - 9, 10, 10, 2);
       ctx.fill();
 
       ctx.textAlign = 'left';
@@ -372,12 +310,12 @@ export function drawWeeklyCaseChart(canvas, weeklyTrend = [], origCurrency, disp
 
     ctx.fillStyle = colors.primary;
     ctx.beginPath();
-    ctx.roundRect(cx - barW / 2, pad.top + plotH - revH, barW, revH, [5, 5, 0, 0]);
+    ctx.roundRect(cx - barW / 2, pad.top + plotH - revH, barW, revH, [4, 4, 0, 0]);
     ctx.fill();
 
     ctx.fillStyle = colors.secondary;
     ctx.beginPath();
-    ctx.roundRect(cx - barW / 2, pad.top + plotH - spendH, barW, spendH, [3, 3, 0, 0]);
+    ctx.roundRect(cx - barW / 2, pad.top + plotH - spendH, barW, spendH, [2, 2, 0, 0]);
     ctx.fill();
 
     ctx.fillStyle = colors.text;
