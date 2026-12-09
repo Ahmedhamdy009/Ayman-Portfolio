@@ -147,13 +147,14 @@ function populateBrandAndFooter(siteData) {
   }
 }
 
-function formatCompactMoney(amount, currencyCode, currenciesMap) {
+function formatCompactMoney(amount, currencyCode, currenciesMap, prefix = '') {
   const meta = currenciesMap?.[currencyCode] || { symbol: currencyCode, position: 'after' };
   let txt = '';
   if (amount >= 1_000_000) txt = `${(amount / 1_000_000).toFixed(1)}M`;
   else if (amount >= 1_000) txt = `${Math.round(amount / 1_000)}K`;
   else txt = Math.round(amount).toLocaleString('en-US');
-  return meta.position === 'before' ? `${meta.symbol}${txt}` : `${txt} ${meta.symbol}`;
+  const moneyStr = meta.position === 'before' ? `${meta.symbol}${txt}` : `${txt} ${meta.symbol}`;
+  return `${prefix}${moneyStr}`;
 }
 
 function renderDynamicCurrencyText(siteData, getDisplayCurrency) {
@@ -169,7 +170,7 @@ function renderDynamicCurrencyText(siteData, getDisplayCurrency) {
         let displayVal = item.value || '';
         if (item.type === 'money') {
           const converted = convertAmount(item.amount, item.currency || 'EGP', targetCur, currenciesMap);
-          displayVal = `${formatCompactMoney(converted, targetCur, currenciesMap)}${item.suffix || ''}`;
+          displayVal = formatCompactMoney(converted, targetCur, currenciesMap, item.suffix === '+' ? '+' : '');
         }
         return `
           <div class="bezel-shell">
@@ -252,8 +253,10 @@ function renderHomeSections(siteData, getDisplayCurrency) {
   const creativeGrid = document.getElementById('creative-lab-grid');
   if (creativeGrid) {
     creativeGrid.innerHTML = (profile?.creativeLab || [])
-      .map(
-        (item) => `
+      .map((item) => {
+        const hookPct = Math.min(100, Math.max(12, parseFloat(item.hookRate) || 35));
+        const holdPct = Math.min(100, Math.max(10, parseFloat(item.holdRate) || 20));
+        return `
         <article class="bezel-shell bezel-shell--interactive">
           <div class="bezel-core ad-mockup-core">
             <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
@@ -272,15 +275,28 @@ function renderHomeSections(siteData, getDisplayCurrency) {
               <div class="deck-mini-box">
                 <span class="mini-kpi-label">Hook Rate</span>
                 <strong class="num" style="color:var(--color-primary-bright)">${escapeHtml(item.hookRate)}</strong>
+                <div class="meter-track"><div class="meter-fill" style="width:${hookPct}%"></div></div>
               </div>
               <div class="deck-mini-box">
                 <span class="mini-kpi-label">Hold Rate</span>
                 <strong class="num" style="color:var(--text-primary)">${escapeHtml(item.holdRate)}</strong>
+                <div class="meter-track"><div class="meter-fill" style="width:${holdPct}%"></div></div>
               </div>
             </div>
+            ${item.bodyScript ? `
+            <details class="reel-playbook">
+              <summary>
+                <span>هيكل الفيديو والفلترة (Body + CTA)</span>
+                <span aria-hidden="true">⌄</span>
+              </summary>
+              <div class="reel-playbook-body">
+                <div><strong style="color:var(--text-primary);">جسم الإعلان:</strong> ${escapeHtml(item.bodyScript)}</div>
+                <div><strong style="color:var(--color-primary-bright);">الدعوة للشراء:</strong> ${escapeHtml(item.ctaFilter || '')}</div>
+              </div>
+            </details>` : ''}
           </div>
-        </article>`,
-      )
+        </article>`;
+      })
       .join('');
   }
 
@@ -329,9 +345,61 @@ function renderHomeSections(siteData, getDisplayCurrency) {
   }
 }
 
+function initMicroInteractions() {
+  const progressBar = document.getElementById('scroll-progress-bar');
+  if (progressBar) {
+    let ticking = false;
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const scrollable = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+      progressBar.style.transform = `scaleX(${ratio})`;
+      ticking = false;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateProgress);
+        }
+      },
+      { passive: true },
+    );
+    updateProgress();
+  }
+
+  // Subtle GPU spotlight glare on interactive Double-Bezel shells
+  if (window.matchMedia?.('(hover: hover)').matches) {
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target.closest?.('.bezel-shell--interactive');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      },
+      { passive: true },
+    );
+  }
+}
+
+function applyConsultQueryPrefill(siteData) {
+  const params = new URLSearchParams(window.location.search);
+  const consultId = params.get('consult');
+  if (!consultId) return;
+  const item = (siteData.campaigns?.caseStudies || []).find((c) => c.id === consultId);
+  const goalField = document.getElementById('lead-goal');
+  if (item && goalField) {
+    goalField.value = `أرغب في خطة إعلانية مشابهة لمشروع: ${item.title} (${item.roas.toFixed(2)}x ROAS)`;
+  }
+}
+
 async function bootstrap() {
   initNavigation();
   initCairoClock();
+  initMicroInteractions();
 
   try {
     const siteData = await loadSiteData();
@@ -345,6 +413,7 @@ async function bootstrap() {
       initDashboard(siteData, getDisplayCurrency);
       initFeaturedCases(siteData, getDisplayCurrency);
       initProfitSimulator(siteData);
+      applyConsultQueryPrefill(siteData);
     } else if (page === 'portfolio') {
       initPortfolioArchive(siteData, getDisplayCurrency);
     } else if (page === 'case-study') {

@@ -1,5 +1,6 @@
 import {
   convertAmount,
+  copyToClipboard,
   escapeHtml,
   formatCompactNumber,
   formatDualMoney,
@@ -33,6 +34,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
   };
 
   const heroCanvas = document.getElementById('hero-deck-canvas');
+  const heroTooltip = document.getElementById('hero-deck-tooltip');
   const trendCanvas = document.getElementById('trend-chart-canvas');
   const trendTooltip = document.getElementById('trend-chart-tooltip');
   const platformCanvas = document.getElementById('platform-chart-canvas');
@@ -42,6 +44,9 @@ export function initDashboard(siteData, getDisplayCurrency) {
   const funnelContainer = document.getElementById('dashboard-funnel-steps');
   const tableBodyEl = document.getElementById('ads-manager-tbody');
   const usdRateInput = document.getElementById('live-usd-rate');
+  const fxLabel = document.getElementById('live-fx-label');
+  const platformSelectEl = document.getElementById('platform-filter-select');
+  const copyReportBtn = document.getElementById('copy-report-btn');
 
   const tabPanels = {
     overview: document.getElementById('tab-panel-overview'),
@@ -49,12 +54,32 @@ export function initDashboard(siteData, getDisplayCurrency) {
     funnel: document.getElementById('tab-panel-funnel'),
   };
 
-  if (usdRateInput && currenciesMap.USD) {
-    usdRateInput.value = currenciesMap.USD.rateToEgp;
+  function getActiveEditableCurrency() {
+    const mode = getDisplayCurrency();
+    if (mode !== 'EGP' && mode !== 'ORIGINAL' && currenciesMap[mode]) {
+      return mode;
+    }
+    return currenciesMap.USD ? 'USD' : Object.keys(currenciesMap).find((k) => k !== 'EGP') || 'USD';
+  }
+
+  function syncFxInput() {
+    if (!usdRateInput) return;
+    const fxCode = getActiveEditableCurrency();
+    const meta = currenciesMap[fxCode];
+    if (!meta) return;
+    usdRateInput.value = meta.rateToEgp;
+    if (fxLabel) {
+      fxLabel.textContent = `1 ${meta.symbol} =`;
+    }
+  }
+
+  if (usdRateInput) {
+    syncFxInput();
     usdRateInput.addEventListener('input', () => {
+      const fxCode = getActiveEditableCurrency();
       const val = Number(usdRateInput.value);
-      if (val >= 10 && val <= 200) {
-        currenciesMap.USD.rateToEgp = val;
+      if (currenciesMap[fxCode] && val >= 1 && val <= 500) {
+        currenciesMap[fxCode].rateToEgp = val;
         window.dispatchEvent(new CustomEvent('currencychange', { detail: { currency: getDisplayCurrency() } }));
       }
     });
@@ -79,19 +104,29 @@ export function initDashboard(siteData, getDisplayCurrency) {
   }
 
   let latestPayload = null;
+  let latestSummaryText = '';
 
   function redrawCharts(payload) {
     if (!payload) return;
-    drawHeroDeckChart(heroCanvas, payload.allConverted);
+    drawHeroDeckChart(heroCanvas, payload.allConverted, heroTooltip, payload.totalCur, currenciesMap);
     if (state.activeTab === 'overview') {
       drawTrendChart(trendCanvas, trendTooltip, payload.series, payload.totalCur, currenciesMap);
-      drawPlatformChart(platformCanvas, platformLegend, platformTooltip, payload.platformMap, payload.totalCur, currenciesMap);
+      drawPlatformChart(
+        platformCanvas,
+        platformLegend,
+        platformTooltip,
+        payload.platformMap,
+        payload.totalCur,
+        currenciesMap,
+        state.platform,
+      );
     }
   }
 
   function render() {
     const displayMode = getDisplayCurrency();
     const totalCur = resolveTotalCurrency(displayMode);
+    syncFxInput();
 
     const periodRows = applyPeriodSlice(campaigns.monthlySeries || []);
     const rawSeries = periodRows.filter((item) => {
@@ -133,6 +168,16 @@ export function initDashboard(siteData, getDisplayCurrency) {
     if (hSpend) hSpend.textContent = formatMoney(l6Spend, totalCur, currenciesMap);
     if (hRev) hRev.textContent = formatMoney(l6Rev, totalCur, currenciesMap);
     if (hRoas) hRoas.textContent = formatRoas(l6Roas);
+
+    latestSummaryText = [
+      `ملخص نتائج الحملات — ${config?.brand?.name || 'أيمن'}`,
+      `المنصة: ${PLATFORM_NAMES[state.platform] || 'كل المنصات'} | العملة: ${totalCur}`,
+      `• إجمالي الإنفاق: ${formatMoney(totals.spend, totalCur, currenciesMap)}`,
+      `• المبيعات المحققة: ${formatMoney(totals.revenue, totalCur, currenciesMap)}`,
+      `• العائد على الإنفاق (ROAS): ${formatRoas(roas)}`,
+      `• متوسط تكلفة التحويل (CPA): ${formatMoney(cpa, totalCur, currenciesMap, 1)}`,
+      `• إجمالي التحويلات المؤكدة: ${Math.round(totals.conversions).toLocaleString('en-US')}`,
+    ].join('\n');
 
     if (kpiGrid) {
       const kpis = [
@@ -265,8 +310,18 @@ export function initDashboard(siteData, getDisplayCurrency) {
     requestAnimationFrame(() => redrawCharts(latestPayload));
   }
 
-  document.getElementById('platform-filter-select')?.addEventListener('change', (e) => {
+  platformSelectEl?.addEventListener('change', (e) => {
     state.platform = e.target.value;
+    render();
+  });
+
+  // Click a platform slice legend to toggle filtering directly
+  platformLegend?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-filter-platform]');
+    if (!btn) return;
+    const plat = btn.dataset.filterPlatform;
+    state.platform = state.platform === plat ? 'all' : plat;
+    if (platformSelectEl) platformSelectEl.value = state.platform;
     render();
   });
 
@@ -303,6 +358,12 @@ export function initDashboard(siteData, getDisplayCurrency) {
       btn.classList.add('is-sorted');
       render();
     });
+  });
+
+  copyReportBtn?.addEventListener('click', () => {
+    if (latestSummaryText) {
+      copyToClipboard(latestSummaryText, '✓ تم نسخ ملخص الأرقام جاهزاً للمشاركة');
+    }
   });
 
   if ('ResizeObserver' in window) {

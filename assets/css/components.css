@@ -430,7 +430,8 @@
 }
 
 .deck-canvas-box {
-  height: 160px;
+  position: relative;
+  height: 168px;
   background: var(--bg-input);
   border: 1px solid var(--border-core);
   border-radius: var(--radius-sm);
@@ -671,6 +672,52 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.7rem;
   margin-top: auto;
+}
+
+.meter-track {
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--bg-shell);
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+}
+
+.reel-playbook {
+  border-top: 1px dashed var(--border-core);
+  padding-top: 0.75rem;
+}
+
+.reel-playbook summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-secondary);
+}
+
+.reel-playbook summary::-webkit-details-marker {
+  display: none;
+}
+
+.reel-playbook-body {
+  margin-top: 0.65rem;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.72rem;
+  border-radius: var(--radius-xs);
+  background: var(--bg-input);
+  border: 1px solid var(--border-core);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
 }
 
 /* Testimonials */

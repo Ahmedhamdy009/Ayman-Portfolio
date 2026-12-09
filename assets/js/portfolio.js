@@ -1,9 +1,11 @@
 import {
   convertAmount,
+  copyToClipboard,
   escapeHtml,
   formatDualMoney,
   formatMoney,
   formatRoas,
+  showToast,
 } from './data-adapter.js';
 import { drawWeeklyCaseChart } from './charts.js';
 
@@ -125,7 +127,10 @@ function setupInspectorDrawer(cases, getDisplayCurrency, currenciesMap) {
   const drawerBody = document.getElementById('drawer-case-body');
 
   if (!drawer) return;
-  const closeDrawer = () => drawer.classList.remove('is-open');
+  const closeDrawer = () => {
+    drawer.classList.remove('is-open');
+    document.body.style.overflow = '';
+  };
   closeBtn?.addEventListener('click', closeDrawer);
   drawer.addEventListener('click', (e) => {
     if (e.target === drawer) closeDrawer();
@@ -135,6 +140,45 @@ function setupInspectorDrawer(cases, getDisplayCurrency, currenciesMap) {
   });
 
   document.addEventListener('click', (e) => {
+    const copyTrigger = e.target.closest('[data-copy-case]');
+    if (copyTrigger) {
+      const item = cases.find((c) => c.id === copyTrigger.dataset.copyCase);
+      if (item) {
+        const displayMode = getDisplayCurrency();
+        const origCur = item.currency || 'EGP';
+        const spendDual = formatDualMoney(item.spend, origCur, displayMode, currenciesMap);
+        const revDual = formatDualMoney(item.revenue, origCur, displayMode, currenciesMap);
+        const brief = [
+          `دراسة حالة: ${item.title}`,
+          `القطاع: ${item.nicheLabel} | المنصات: ${(item.platformLabels || []).join(' + ')}`,
+          `• الإنفاق: ${spendDual.primary}${spendDual.secondary ? ` (${spendDual.secondary})` : ''}`,
+          `• المبيعات: ${revDual.primary}${revDual.secondary ? ` (${revDual.secondary})` : ''}`,
+          `• العائد: ${formatRoas(item.roas)} ROAS`,
+        ].join('\n');
+        copyToClipboard(brief, '✓ تم نسخ ملخص دراسة الحالة');
+      }
+      return;
+    }
+
+    const consultTrigger = e.target.closest('[data-consult-case]');
+    if (consultTrigger) {
+      const item = cases.find((c) => c.id === consultTrigger.dataset.consultCase);
+      if (item) {
+        const summaryNote = `أرغب في خطة إعلانية مشابهة لمشروع: ${item.title} (${formatRoas(item.roas)} ROAS)`;
+        const goalField = document.getElementById('lead-goal');
+        if (goalField) {
+          closeDrawer();
+          goalField.value = summaryNote;
+          showToast('✓ تم تجهيز طلب الاستشارة لهذا النموذج');
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('lead-name')?.focus();
+        } else {
+          window.location.href = `index.html?consult=${encodeURIComponent(item.id)}#contact`;
+        }
+      }
+      return;
+    }
+
     const trigger = e.target.closest('[data-open-drawer]');
     if (!trigger) return;
     const item = cases.find((c) => c.id === trigger.dataset.openDrawer);
@@ -209,12 +253,23 @@ function setupInspectorDrawer(cases, getDisplayCurrency, currenciesMap) {
         </div>
       ` : ''}
 
-      <a class="btn btn-primary" style="width:100%;" href="case-study.html?id=${encodeURIComponent(item.id)}">
-        فتح صفحة الدراسة الكاملة ←
-      </a>
+      <div style="display:grid;gap:0.65rem;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+          <button type="button" class="btn btn-secondary btn-sm" data-consult-case="${escapeHtml(item.id)}">
+            اطلب خطة مشابهة
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-case="${escapeHtml(item.id)}">
+            نسخ ملخص الدراسة
+          </button>
+        </div>
+        <a class="btn btn-primary" style="width:100%;" href="case-study.html?id=${encodeURIComponent(item.id)}">
+          فتح صفحة الدراسة الكاملة ←
+        </a>
+      </div>
     `;
 
     drawer.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
 
     if (item.weeklyTrend?.length) {
       requestAnimationFrame(() => {
@@ -424,8 +479,9 @@ export function initSingleCaseStudy(siteData, getDisplayCurrency) {
         </div>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:1.5rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem;">
         <a class="btn btn-secondary" href="case-study.html?id=${encodeURIComponent(prevItem.id)}">→ المشروع السابق: ${escapeHtml(prevItem.nicheLabel)}</a>
+        <a class="btn btn-secondary" href="index.html?consult=${encodeURIComponent(item.id)}#contact">اطلب خطة مشابهة لنشاطك</a>
         <a class="btn btn-primary" href="case-study.html?id=${encodeURIComponent(nextItem.id)}">المشروع التالي: ${escapeHtml(nextItem.nicheLabel)} ←</a>
       </div>
     `;

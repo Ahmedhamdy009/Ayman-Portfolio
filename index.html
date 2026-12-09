@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="assets/css/dashboard.css" />
 </head>
 <body data-page="home">
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">تخطي إلى المحتوى</a>
 
   <!-- WP_PART: header -->
@@ -130,6 +131,7 @@
 
               <div class="deck-canvas-box">
                 <canvas id="hero-deck-canvas"></canvas>
+                <div class="chart-tooltip" id="hero-deck-tooltip"></div>
               </div>
             </div>
           </div>
@@ -204,11 +206,15 @@
                   <option value="q4">الربع الأخير Q4</option>
                 </select>
 
-                <div class="fx-inline-editor" title="سعر صرف الدولار أمام الجنيه المصري">
-                  <label for="live-usd-rate">$1 =</label>
-                  <input id="live-usd-rate" type="number" min="10" max="200" step="0.5" value="50" />
+                <div class="fx-inline-editor" title="تعديل سعر صرف العملة الأجنبية أمام الجنيه المصري">
+                  <label id="live-fx-label" for="live-usd-rate">$1 =</label>
+                  <input id="live-usd-rate" type="number" min="1" max="500" step="0.25" value="50" />
                   <span>ج.م</span>
                 </div>
+
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-report-btn" title="نسخ ملخص نتائج الفلتر الحالي">
+                  نسخ التقرير
+                </button>
               </div>
             </div>
 
@@ -339,6 +345,11 @@
         <div class="bezel-shell">
           <div class="bezel-core simulator-core">
             <div class="sim-sliders">
+              <div class="sim-currency-bar">
+                <label for="sim-ad-currency">عملة حساب الإعلانات</label>
+                <select id="sim-ad-currency" class="currency-select" aria-label="عملة الميزانية الإعلانية"></select>
+              </div>
+
               <div class="sim-control">
                 <div class="sim-control-head">
                   <label for="sim-aov">متوسط سعر الأوردر (ج.م)</label>

@@ -144,6 +144,7 @@ button {
 
 /* Double-Bezel Machined Hardware Shell + Inner Core */
 .bezel-shell {
+  position: relative;
   background: var(--bg-shell);
   border: 1px solid var(--border-shell);
   border-radius: var(--radius-shell);
@@ -152,6 +153,8 @@ button {
 }
 
 .bezel-core {
+  position: relative;
+  z-index: 1;
   background: var(--bg-core);
   border: 1px solid var(--border-core);
   border-radius: var(--radius-core);
@@ -162,6 +165,68 @@ button {
 .bezel-shell--interactive:hover {
   transform: translateY(-4px);
   border-color: var(--border-accent);
+}
+
+@media (hover: hover) {
+  .bezel-shell--interactive::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(52, 211, 153, 0.14),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bezel-shell--interactive:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Hairline Top Scroll Progress & Floating Glass Toast */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 250;
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-primary-bright));
+  transform: scaleX(0);
+  transform-origin: right center;
+  pointer-events: none;
+}
+
+.app-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  z-index: 600;
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-accent);
+  color: var(--text-primary);
+  padding: 0.72rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 800;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), var(--inner-sheen);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-spring), transform 260ms var(--ease-spring);
+}
+
+.app-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .num,

@@ -185,3 +185,50 @@ export function formatRoas(value) {
 export function formatPercent(value) {
   return `${(Number(value) || 0).toFixed(2)}%`;
 }
+
+let toastTimer = null;
+export function showToast(message) {
+  if (typeof document === 'undefined' || !message) return;
+  let toast = document.getElementById('app-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'app-toast';
+    toast.className = 'app-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 2800);
+}
+
+export async function copyToClipboard(text, successMessage = 'تم النسخ بنجاح') {
+  if (typeof navigator === 'undefined' && typeof document === 'undefined') return false;
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      showToast(successMessage);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast(successMessage);
+    return true;
+  } catch {
+    return false;
+  }
+}
