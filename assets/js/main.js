@@ -8,7 +8,7 @@ import {
 import { initProfitSimulator } from './simulator.js';
 
 function initTheme(defaultTheme = 'light') {
-  const saved = localStorage.getItem('ayman_portfolio_theme_v3');
+  const saved = localStorage.getItem('ayman_portfolio_theme_v4');
   const initial = saved || defaultTheme;
   const apply = (theme) => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -22,7 +22,7 @@ function initTheme(defaultTheme = 'light') {
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'light';
     const next = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('ayman_portfolio_theme_v3', next);
+    localStorage.setItem('ayman_portfolio_theme_v4', next);
     apply(next);
   });
 }
@@ -67,6 +67,36 @@ function initNavigation() {
       navToggle.setAttribute('aria-expanded', 'false');
     }
   });
+}
+
+function initSpotlightTracking() {
+  document.addEventListener('mousemove', (e) => {
+    const card = e.target.closest('.spotlight-card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+  });
+}
+
+function initCairoClock() {
+  const el = document.getElementById('owner-cairo-time');
+  if (!el) return;
+  const update = () => {
+    try {
+      const now = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      }).format(new Date());
+      el.textContent = `القاهرة ${now}`;
+    } catch {
+      el.textContent = 'القاهرة، مصر';
+    }
+  };
+  update();
+  setInterval(update, 30000);
 }
 
 function initScrollReveal() {
@@ -124,7 +154,6 @@ function renderHomeSections(siteData) {
     if (el && val) el.textContent = val;
   };
 
-  // Hero & Owner Portrait
   const hero = profile?.hero || {};
   setText('hero-availability', config?.brand?.availabilityText);
   setText('hero-headline-prefix', hero.headlinePrefix);
@@ -157,13 +186,12 @@ function renderHomeSections(siteData) {
       .join('');
   }
 
-  // Testimonials
   const testGrid = document.getElementById('testimonials-grid');
   if (testGrid) {
     testGrid.innerHTML = (testimonials?.testimonials || [])
       .map(
         (t) => `
-        <blockquote class="testimonial-card" style="margin:0;">
+        <blockquote class="testimonial-card spotlight-card" style="margin:0;">
           <p style="margin:0;font-size:0.93rem;">"${escapeHtml(t.quote)}"</p>
           <footer class="testimonial-meta">
             <div>
@@ -177,7 +205,6 @@ function renderHomeSections(siteData) {
       .join('');
   }
 
-  // Contact Form -> Direct WhatsApp
   const form = document.getElementById('lead-contact-form');
   const feedback = document.getElementById('contact-form-feedback');
   if (form && feedback) {
@@ -202,6 +229,8 @@ function renderHomeSections(siteData) {
 async function bootstrap() {
   initNavigation();
   initScrollReveal();
+  initSpotlightTracking();
+  initCairoClock();
 
   try {
     const siteData = await loadSiteData();

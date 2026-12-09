@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Performance Work Dashboard, Ads Manager Ledger, Compact Profit Tool,
-   & Case Study Detail Styles
+   Performance Cockpit v4: KPI Sparklines, Ads Manager Ledger,
+   Profit Health Gauge Simulator & Case Study Detail Styles
    ========================================================================== */
 
 .dashboard-shell {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: clamp(1.1rem, 2.8vw, 1.75rem);
-  box-shadow: var(--shadow-sm);
+  padding: clamp(1.2rem, 3vw, 1.9rem);
+  box-shadow: var(--shadow-md);
 }
 
 .dashboard-toolbar {
@@ -16,9 +16,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding-bottom: 1.1rem;
-  margin-bottom: 1.25rem;
+  gap: 0.9rem;
+  padding-bottom: 1.15rem;
+  margin-bottom: 1.35rem;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -32,33 +32,12 @@
 .filter-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.filter-pill {
-  padding: 0.4rem 0.82rem;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  font-weight: 700;
-}
-
-.filter-pill:hover {
-  border-color: var(--text-primary);
-  color: var(--text-primary);
-}
-
-.filter-pill.is-active {
-  background: var(--text-primary);
-  border-color: var(--text-primary);
-  color: var(--bg-page);
+  gap: 0.4rem;
 }
 
 .filter-select {
-  padding: 0.44rem 0.85rem;
-  border-radius: var(--radius-xs);
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--bg-input);
   font-size: 0.84rem;
@@ -69,17 +48,17 @@
   display: inline-flex;
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-xs);
-  padding: 0.2rem;
-  gap: 0.2rem;
+  border-radius: var(--radius-sm);
+  padding: 0.22rem;
+  gap: 0.22rem;
 }
 
 .view-mode-btn {
   border: 0;
   background: transparent;
   color: var(--text-secondary);
-  padding: 0.38rem 0.8rem;
-  border-radius: 4px;
+  padding: 0.42rem 0.9rem;
+  border-radius: 7px;
   font-size: 0.8rem;
   font-weight: 800;
 }
@@ -90,55 +69,83 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* 4 Focused High-Signal KPIs */
+/* KPI Cards with Inline SVG Sparklines */
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.85rem;
-  margin-bottom: 1.25rem;
+  gap: 0.9rem;
+  margin-bottom: 1.35rem;
 }
 
 .kpi-card {
-  background: var(--bg-elevated);
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.95rem 1rem;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.kpi-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .kpi-title {
-  display: block;
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-muted);
-  margin-bottom: 0.3rem;
+}
+
+.kpi-delta-chip {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 
 .kpi-number {
-  display: block;
-  font-size: 1.32rem;
+  font-size: 1.38rem;
   font-weight: 900;
 }
 
-.kpi-sub {
-  display: block;
+.kpi-spark-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   margin-top: 0.2rem;
-  font-size: 0.74rem;
+}
+
+.kpi-sub {
+  font-size: 0.73rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--text-secondary);
+}
+
+.kpi-spark-svg {
+  width: 72px;
+  height: 22px;
+  flex-shrink: 0;
 }
 
 /* Charts */
 .charts-grid {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
-  gap: 1.1rem;
+  gap: 1.15rem;
 }
 
 .chart-panel {
-  background: var(--bg-elevated);
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 1.1rem;
+  padding: 1.15rem;
 }
 
 .chart-panel-head {
@@ -173,13 +180,13 @@
 .legend-swatch {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .chart-canvas-wrap {
   position: relative;
   width: 100%;
-  height: 270px;
+  height: 275px;
 }
 
 .chart-canvas-wrap canvas {
@@ -206,7 +213,7 @@
   opacity: 1;
 }
 
-/* Ads Manager Ledger Table */
+/* Ads Manager Table */
 .ads-table-wrap {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -217,13 +224,13 @@
 .ads-manager-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 820px;
-  font-size: 0.85rem;
+  min-width: 860px;
+  font-size: 0.84rem;
 }
 
 .ads-manager-table th,
 .ads-manager-table td {
-  padding: 0.85rem 0.95rem;
+  padding: 0.88rem 0.95rem;
   text-align: right;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -231,12 +238,17 @@
 .ads-manager-table th {
   background: var(--bg-elevated);
   color: var(--text-secondary);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
 }
 
+.ads-manager-table tbody tr {
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
 .ads-manager-table tbody tr:hover {
-  background: var(--bg-card-hover);
+  background: var(--color-primary-soft);
 }
 
 .delivery-pill {
@@ -255,16 +267,16 @@
   background: var(--color-primary);
 }
 
-/* Compact Egyptian Profit & COD Simulator */
+/* Profit Simulator with Live Health Gauge */
 .simulator-shell {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 2.2rem);
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  box-shadow: var(--shadow-sm);
+  gap: 1.75rem;
+  box-shadow: var(--shadow-md);
 }
 
 .sim-sliders {
@@ -273,10 +285,10 @@
 }
 
 .sim-control {
-  background: var(--bg-elevated);
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
-  padding: 0.78rem 0.95rem;
+  padding: 0.8rem 0.95rem;
 }
 
 .sim-control-head {
@@ -302,16 +314,45 @@
 }
 
 .sim-result-card {
-  background: var(--bg-elevated);
+  background: var(--bg-input);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   padding: 1rem;
 }
 
 .sim-result-card--highlight {
   grid-column: 1 / -1;
   border-color: var(--border-accent);
-  background: var(--color-primary-soft);
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-copper-soft));
+}
+
+.sim-health-bar-box {
+  grid-column: 1 / -1;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+}
+
+.health-track {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #c82333 0%, #c27828 45%, #0f6b4e 100%);
+  position: relative;
+  margin-block: 0.65rem 0.4rem;
+}
+
+.health-marker {
+  position: absolute;
+  top: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--bg-obsidian);
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-sm);
+  transition: left 180ms ease;
 }
 
 .mini-kpi-label {
@@ -321,16 +362,17 @@
   margin-bottom: 0.25rem;
 }
 
-/* Archive & Single Case Study */
+/* Archive & Case Study Detail */
 .archive-controls {
   background: var(--bg-card);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
-  padding: 1.15rem;
+  padding: 1.2rem;
   display: grid;
   grid-template-columns: 1.3fr repeat(3, 0.7fr);
   gap: 0.85rem;
   margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .archive-summary {
@@ -340,7 +382,7 @@
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1.35rem;
-  padding: 0.85rem 1.15rem;
+  padding: 0.9rem 1.2rem;
   border-radius: var(--radius-sm);
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -353,6 +395,7 @@
   border-radius: var(--radius-lg);
   padding: clamp(1.35rem, 3.2vw, 2.2rem);
   margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-md);
 }
 
 .before-after-table {
@@ -366,7 +409,7 @@
 
 .before-after-table th,
 .before-after-table td {
-  padding: 0.82rem 0.95rem;
+  padding: 0.85rem 0.95rem;
   border-bottom: 1px solid var(--border-subtle);
   text-align: right;
 }
@@ -394,6 +437,7 @@
   border-radius: var(--radius-md);
   padding: 1.35rem;
   margin-bottom: 1.15rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .detail-card h2,

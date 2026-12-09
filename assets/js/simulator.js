@@ -1,7 +1,5 @@
 /**
- * Egyptian Market Break-Even ROAS & COD Profit Simulator
- * Calculates Break-Even ROAS, Max Profitable CPA, Expected Delivered Orders,
- * and Net Monthly Profit in EGP after shipping/COD return rate.
+ * Egyptian Market Break-Even ROAS & COD Profit Simulator + Live Health Gauge
  */
 
 import { formatMoney } from './data-adapter.js';
@@ -48,6 +46,25 @@ export function initProfitSimulator(siteData) {
     const netEl = document.getElementById('sim-res-netprofit');
     netEl.textContent = formatMoney(netProfit, 'EGP', currenciesMap);
     netEl.style.color = netProfit >= 0 ? 'var(--color-primary)' : 'var(--color-danger)';
+
+    // Update ROAS Health Gauge Marker
+    const ratio = breakEvenRoas > 0 ? targetRoas / breakEvenRoas : 1;
+    const markerPct = Math.min(96, Math.max(4, ((ratio - 0.5) / 1.5) * 100));
+    const marker = document.getElementById('sim-health-marker');
+    const healthLabel = document.getElementById('sim-health-status');
+    if (marker) marker.style.left = `${markerPct}%`;
+    if (healthLabel) {
+      if (ratio < 1) {
+        healthLabel.textContent = 'منطقة خسارة — العائد أقل من نقطة التعادل';
+        healthLabel.style.color = 'var(--color-danger)';
+      } else if (ratio < 1.25) {
+        healthLabel.textContent = 'هامش أمان ضيق — قريب من التعادل';
+        healthLabel.style.color = 'var(--color-copper)';
+      } else {
+        healthLabel.textContent = 'منطقة نمو ربحي آمن للتوسع في الميزانية';
+        healthLabel.style.color = 'var(--color-primary)';
+      }
+    }
   }
 
   [priceEl, marginEl, codEl, budgetEl, roasEl].forEach((input) => {

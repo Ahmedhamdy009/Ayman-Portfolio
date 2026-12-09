@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base Styles - Clean Editorial Grid & Crisp RTL/LTR Numeric Formatting
+   Base Layer - Tactile Grain, Architectural Grid & Editorial Typography
    ========================================================================== */
 
 *,
@@ -22,6 +22,30 @@ body {
   line-height: 1.65;
   overflow-x: hidden;
   transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+/* Subtle Architectural Grid + Tactile Film Grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 10%, #000 20%, transparent 100%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 img,
@@ -75,7 +99,7 @@ button {
 
 .section {
   padding-block: var(--section-py);
-  border-bottom: 1px solid var(--border-subtle);
+  position: relative;
 }
 
 .section-header {
@@ -84,29 +108,39 @@ button {
   align-items: flex-end;
   justify-content: space-between;
   gap: 1rem 2rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.25rem;
 }
 
-.section-eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
+.section-index-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-index-num {
   color: var(--color-primary);
-  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
 }
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.65rem, 3vw, 2.35rem);
-  line-height: 1.22;
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  line-height: 1.2;
   font-weight: 900;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .section-subtitle {
-  margin: 0.45rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--text-secondary);
   font-size: 0.98rem;
   max-width: 60ch;
@@ -144,10 +178,34 @@ button {
   border: 0;
 }
 
+/* Interactive Card Spotlight Base */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(15, 107, 78, 0.08),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
 [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  transform: translateY(18px);
+  transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
 }
 
 [data-reveal].is-visible {

@@ -7,7 +7,7 @@
   <meta name="description" content="استعرض كافة دراسات الحالة والحملات الإعلانية في السوق المصري مع دعم تعدد العملات." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/base.css" />
   <link rel="stylesheet" href="assets/css/components.css" />
@@ -53,11 +53,11 @@
   </header>
 
   <main id="main-content">
-    <section class="section" style="border-bottom:0;">
+    <section class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-eyebrow">سجل الشغل الكامل</span>
+            <span class="section-index-tag"><span class="section-index-num">ARCHIVE</span><span>سجل الشغل الكامل</span></span>
             <h1 class="section-title">جميع دراسات الحالة في السوق المصري</h1>
             <p class="section-subtitle">
               صفّ المشاريع حسب المنصة أو القطاع، وبدّل عملة العرض لمشاهدة السعر الأصلي أو الموحد بالجنيه المصري.
@@ -109,21 +109,21 @@
     </section>
   </main>
 
-  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
-    <div class="modal-dialog">
-      <div class="modal-header">
+  <div class="drawer-backdrop" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-case-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
         <div>
-          <div id="modal-case-badges" style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;"></div>
-          <h3 id="modal-case-title" style="margin:0;">تفاصيل سريعة</h3>
+          <div id="drawer-case-badges" style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;"></div>
+          <h3 id="drawer-case-title" style="margin:0;font-size:1.15rem;">تفاصيل الحملة</h3>
         </div>
-        <button class="icon-btn" id="modal-close-btn" type="button" aria-label="إغلاق">✕</button>
+        <button class="icon-btn" id="drawer-close-btn" type="button" aria-label="إغلاق">✕</button>
       </div>
-      <div id="modal-case-body"></div>
+      <div id="drawer-case-body"></div>
     </div>
   </div>
 
   <!-- WP_PART: footer -->
-  <footer class="site-footer">
+  <footer class="site-footer" style="padding-bottom:2rem;">
     <div class="container footer-row">
       <span id="footer-copyright">© 2026 أيمن — القاهرة، مصر</span>
       <div class="footer-links-inline" id="footer-links-inline"></div>

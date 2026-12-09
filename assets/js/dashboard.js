@@ -19,6 +19,28 @@ const PLATFORM_NAMES = {
   snapchat: 'Snapchat Ads',
 };
 
+function buildSparklineSvg(values = [], strokeColor = 'var(--color-primary)') {
+  if (!values.length) return '';
+  const ptsSource = values.length === 1 ? [values[0], values[0]] : values;
+  const min = Math.min(...ptsSource);
+  const max = Math.max(...ptsSource);
+  const range = max - min || 1;
+  const w = 72;
+  const h = 22;
+
+  const coords = ptsSource.map((v, i) => {
+    const x = (i / (ptsSource.length - 1)) * w;
+    const y = h - 3 - ((v - min) / range) * (h - 6);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+
+  return `
+    <svg class="kpi-spark-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+      <polyline fill="none" stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}" />
+    </svg>
+  `;
+}
+
 export function initDashboard(siteData, getDisplayCurrency) {
   const { campaigns, config } = siteData;
   const currenciesMap = config?.currency?.currencies || {};
@@ -78,36 +100,55 @@ export function initDashboard(siteData, getDisplayCurrency) {
     const cpa = totals.conversions > 0 ? totals.spend / totals.conversions : 0;
 
     if (kpiGrid) {
+      const spendSpark = series.map((s) => s.convSpend);
+      const revSpark = series.map((s) => s.convRevenue);
+      const roasSpark = series.map((s) => (s.convSpend > 0 ? s.convRevenue / s.convSpend : 0));
+      const cpaSpark = series.map((s) => (s.conversions > 0 ? s.convSpend / s.conversions : 0));
+
       const kpis = [
         {
           label: 'الإنفاق الإعلاني الموحد',
           value: formatMoney(totals.spend, totalCur, currenciesMap),
-          sub: `محوّل بالكامل إلى ${currenciesMap[totalCur]?.name || totalCur}`,
+          chip: currenciesMap[totalCur]?.code || totalCur,
+          sub: `${series.length} فترات نشطة`,
+          spark: buildSparklineSvg(spendSpark, 'var(--color-secondary)'),
         },
         {
           label: 'المبيعات / العائد المحقق',
           value: formatMoney(totals.revenue, totalCur, currenciesMap),
-          sub: `${formatCompactNumber(totals.conversions)} تحويل مؤكد`,
+          chip: '+تحصيل مؤكد',
+          sub: `${formatCompactNumber(totals.conversions)} أوردر/عميل`,
+          spark: buildSparklineSvg(revSpark, 'var(--color-primary)'),
         },
         {
           label: 'متوسط العائد (ROAS)',
           value: formatRoas(roas),
-          sub: 'صافي العائد على الإنفاق',
+          chip: 'عائد صافي',
+          sub: 'متوسط كافة القنوات',
+          spark: buildSparklineSvg(roasSpark, 'var(--color-copper)'),
         },
         {
           label: 'متوسط تكلفة النتيجة (CPA)',
           value: formatMoney(cpa, totalCur, currenciesMap, 1),
-          sub: `CTR ${formatPercent(ctr)}`,
+          chip: `CTR ${formatPercent(ctr)}`,
+          sub: `${formatCompactNumber(totals.clicks)} نقرة مؤهلة`,
+          spark: buildSparklineSvg(cpaSpark, 'var(--color-primary)'),
         },
       ];
 
       kpiGrid.innerHTML = kpis
         .map(
           (k) => `
-          <div class="kpi-card">
-            <span class="kpi-title">${k.label}</span>
+          <div class="kpi-card spotlight-card">
+            <div class="kpi-head-row">
+              <span class="kpi-title">${k.label}</span>
+              <span class="kpi-delta-chip">${k.chip}</span>
+            </div>
             <strong class="kpi-number egp-val">${k.value}</strong>
-            <span class="kpi-sub">${k.sub}</span>
+            <div class="kpi-spark-row">
+              <span class="kpi-sub">${k.sub}</span>
+              ${k.spark}
+            </div>
           </div>`,
         )
         .join('');
@@ -128,7 +169,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
           const cpaDual = formatDualMoney(c.cpa, origCur, displayMode, currenciesMap, 1);
 
           return `
-            <tr>
+            <tr data-open-drawer="${escapeHtml(c.id)}" title="اضغط لفتح الفحص التفصيلي للحملة">
               <td>
                 <div style="font-weight:800;">${escapeHtml(c.title)}</div>
                 <div style="font-size:0.74rem;color:var(--text-muted);">${escapeHtml(c.clientType)}</div>
@@ -180,7 +221,7 @@ export function initDashboard(siteData, getDisplayCurrency) {
     const btn = e.target.closest('[data-platform]');
     if (!btn) return;
     state.platform = btn.dataset.platform;
-    document.querySelectorAll('#platform-filter-pills .filter-pill').forEach((el) => {
+    document.querySelectorAll('#platform-filter-pills .platform-pill-btn').forEach((el) => {
       el.classList.toggle('is-active', el === btn);
     });
     render();
